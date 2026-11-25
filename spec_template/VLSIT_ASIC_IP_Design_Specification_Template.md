@@ -311,6 +311,7 @@ Workbook requirements:
 - `Table - Configuration` sets `Module Name`, `Protocol` (APB), `Data Width` (32), `Address Width` (16), `Write Strobe` (4), and `Asynchronous` (0 or 1). The protocol, widths, and strobe are fixed by the CSR template.
 - `Table - Register Definition` uses the columns REGISTER, OFFSET, BIT NAME, FIELD WIDTH, BIT TYPE, RESET VALUE, and DESCRIPTION. A register row (name, offset, reset value) is followed by one row per field (bit name, bit range such as `[31]` or `[28:27]`, bit type, reset value, description).
 - BIT TYPE is one of `rw`, `ro`, `rwi`, `w1c`, `w0c`, `w2c`, or `r2c`, as defined on the `Register_Description` sheet. Reserved bits use the bit name `reserved`.
+- If software-visible registers exist, reserve byte offset 0x0 for the 32-bit read-only version register named <prefix>_version. Bits [31:16] encode major and [15:0] encode minor. The initial default is 0x00010000 unless the designer supplies a version. An IP without software-visible registers does not need a version CSR.
 - Every software-visible register and field shall be declared in the workbook. The CSR RTL is generated from the workbook and shall comply with REF-003.
 - Names and descriptions follow the register conventions of the specification skill: every register is `<prefix>_<function>` with fewer than 30 characters and every field name has at most 20 characters; the register description is one line `Full name. Main meaning.`; the field description gives the explanation, `Usage:`, a `Values:` block of hexadecimal value lines, `Unit:` and `Limits:` with a blank line between the parts; a reserved field has a fixed description; the enable, injection and status interrupt registers carry the same fields as the raw interrupt register.
 - The register RTL is built by APB-CSR-Generator from the workbook, never written by hand. Register and field names are lower-case identifiers, because they become port names (`o_<reg>_<field>`, `i_<reg>_<field>`, `i_hw_wdata_<reg>_<field>`, `i_hw_we_<reg>_<field>`); the fields of a register cover bits 31..0 once, and a field named `reserved` is type `ro`.
@@ -318,7 +319,40 @@ Workbook requirements:
 
 ### 11.2 Software sequences
 
-Use register and field names exactly as written in the workbook. Document initialization, enable/disable, interrupt service, error clearing, safe reconfiguration, ordering, completion polling, and updates while active.
+Document separate initialization, interrupt service and Direct Memory Access (DMA) sequences, followed by one separate sequence for each of at least five distinct supported operating modes. Show reset and basic configuration through enable and readiness for initialization. For interrupt service, show setup, cause detection, servicing and acknowledgement. For DMA, show ownership, buffer or descriptor setup as applicable, trigger, completion and error handling. For each mode, give its selection, operation, completion and exit or mode-switch conditions where applicable. Ask the designer about gaps. Keep an explicit applicability entry for unsupported interrupts or DMA. If fewer than five modes exist, document all supported modes and the designer-approved shortfall.
+
+Give each sequence its own numbered level-four subsection under 11.2. Within each applicable subsection, put its scope, entry prerequisites and limitations before its step table. For an unsupported sequence, keep its subsection and explain why it does not apply. Document the exact interface action and register or field references. Use N/A with a reason for non-register actions. Keep the basic Mermaid overview and its matching table. Use the same six columns for each additional sequence table.
+
+Use register and field names exactly as written in the workbook. Describe error clearing, safe reconfiguration, ordering, completion polling, and updates while active when applicable.
+
+This subsection must contain at least one Mermaid programming/use flowchart and a matching step-by-step table, even when the IP has no CSR; in that case explain why the CSR column is N/A and describe the normal interface-use sequence.
+
+#### 11.2.1 Common programming overview
+
+Mark every flowchart node with a unique step ID and `[M]` or `[O]`, and use the same ID and option in the table. `M` means mandatory for the shown operating path; `O` means optional or conditional, with its selection condition shown in the flowchart. The Interface column names the master-facing protocol and action. The CSR column names the exact workbook register/field and software write/read/poll value or action, or `N/A` with a reason for any step without a register access. The Description column explains the purpose and role of the step.
+
+```mermaid
+flowchart TD
+    S01["S01 [M] <mandatory programming/use action>"]
+```
+
+| No. | Step | Option (M/O) | Interface | CSR | Description |
+|---|---|---|---|---|---|
+| S01 | <Action from the flowchart> | M | <Master-facing protocol and action> | <Exact workbook register.field and write/read/poll value, or N/A with reason> | <Purpose and role of this step> |
+
+The table and flowchart must agree one-to-one. Use exact register/field names and values from the CSR workbook. When no software-visible CSR exists, explain that in the CSR cell and identify the IP's actual usage interface in the Interface cell. Explain the purpose of every step; do not leave a placeholder in a completed specification.
+
+Repeat the subsection structure for each sequence. Replace the heading, scope, limitations and sample step with specification-derived content.
+
+#### 11.2.2 Initialization
+
+**Scope and prerequisites:** Identify the supported configuration and required entry state.
+
+**Limitations:** Describe the restrictions on this sequence or state that no sequence-specific restrictions apply.
+
+| No. | Step | Option (M/O) | Interface | CSR | Description |
+|---|---|---|---|---|---|
+| Sequence step ID | Step name | M or O | Protocol and action | Register.field, access and value, or N/A with reason | Purpose and observable effect |
 
 ### 11.3 CSR connection to the design
 

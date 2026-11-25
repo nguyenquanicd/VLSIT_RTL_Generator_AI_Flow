@@ -15,3 +15,5 @@ Require approved schemas/verification_contract.json and matching specification/c
 5. Present each property and its expected behavior, REQ-ID mapping, uncheckable requirements, and compile status. Use .agents/skills/decision_prompt_standard.md for Gate 3b review. Record approval in schemas/rtm.json only after the user accepts the reviewed properties.
 
 At DUT integration, inspect RTL only for adapter compatibility. A mismatch is an integration failure; do not change the oracle or assertions to match the implementation.
+
+Apply VER-02 to the full authoring context and return to that context for changes after DUT integration. See spec_template/VLSIT_Verification_Rule.md.

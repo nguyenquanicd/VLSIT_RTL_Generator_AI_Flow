@@ -235,3 +235,9 @@ For each function, describe / Với mỗi function, mô tả:
 **EN:** Release the HDS only when every required section is populated or explicitly marked `N/A` with rationale; every `TBD` has an owner and disposition; normative requirements are testable and traceable; protocol and product claims have evidence; interface and configuration tables agree; DV/DFT/PD assumptions are reviewed by their owners; PPA and timing data state their conditions; and the release manifest matches the actual package. Record unresolved risks and approved waivers; do not silently convert them into guarantees.
 
 **VI:** Chỉ phát hành HDS khi mọi mục bắt buộc đã có nội dung hoặc được ghi `N/A` kèm lý do; mỗi `TBD` có người phụ trách và hướng xử lý; requirement chuẩn tắc kiểm thử/truy vết được; tuyên bố về protocol và sản phẩm có bằng chứng; bảng interface/cấu hình thống nhất; giả định DV/DFT/PD được chủ sở hữu review; dữ liệu PPA/timing ghi điều kiện đo; manifest khớp gói bàn giao thực tế. Ghi rủi ro và waiver đã duyệt; không âm thầm biến chúng thành cam kết.
+
+## Section 11.2 software sequences / Trình tự phần mềm mục 11.2
+
+**EN** — Use one numbered subsection per sequence. Record its scope, prerequisites, limitations and steps. Cover initialization, interrupts, DMA and at least five distinct supported modes, or record the designer-approved reason for fewer. Check the register actions against the workbook and identify platform-owned operations.
+
+**VI** — Mỗi trình tự là một mục con đánh số, có phạm vi, điều kiện, giới hạn và bảng bước. Mô tả khởi tạo, ngắt, DMA và ít nhất năm chế độ được hỗ trợ, hoặc ghi lý do đã được designer duyệt khi có ít hơn. Đối chiếu thao tác thanh ghi với workbook và chỉ rõ thao tác do nền tảng quản lý.

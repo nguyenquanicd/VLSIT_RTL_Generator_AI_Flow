@@ -55,6 +55,10 @@
             "string",
             "null"
           ]
+        },
+        "quality_policy_version": {
+          "const": 2,
+          "description": "Required by Phase 5 for new reports. Historical reports may omit this marker."
         }
       }
     },
@@ -833,6 +837,468 @@
           }
         }
       }
+    },
+    "testcase_quality": {
+      "type": "object",
+      "required": [
+        "status",
+        "cases",
+        "incidents"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "ready",
+            "INTEGRITY_HOLD"
+          ]
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/definitions/qualityCase"
+          }
+        },
+        "incidents": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/definitions/qualityIncident"
+          }
+        }
+      }
     }
-  }
+  },
+  "definitions": {
+    "qualityCheck": {
+      "type": "object",
+      "required": [
+        "check_id",
+        "status",
+        "observations",
+        "evidence"
+      ],
+      "properties": {
+        "check_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "unreached",
+            "vacuous",
+            "not_run"
+          ]
+        },
+        "observations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "qualityWaveform": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256",
+        "run_id",
+        "configuration",
+        "seed",
+        "source_sha256",
+        "build_sha256",
+        "scope"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "configuration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seed": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "build_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "qualityReview": {
+      "type": "object",
+      "required": [
+        "status",
+        "reviewer_role",
+        "reviewer",
+        "date",
+        "test_sha256",
+        "waveform_sha256",
+        "findings"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "approved",
+            "rejected",
+            "disputed"
+          ]
+        },
+        "reviewer_role": {
+          "const": "hardware_verification_engineer"
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1
+        },
+        "test_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "waveform_sha256": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          }
+        },
+        "findings": {
+          "type": "string"
+        }
+      }
+    },
+    "qualityCase": {
+      "type": "object",
+      "required": [
+        "tc_id",
+        "status",
+        "checks",
+        "waveforms",
+        "fault_evidence",
+        "engineer_review"
+      ],
+      "properties": {
+        "tc_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "effective",
+            "weak",
+            "invalid",
+            "not_run",
+            "not_assessed"
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/definitions/qualityCheck"
+          }
+        },
+        "waveforms": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/definitions/qualityWaveform"
+          }
+        },
+        "fault_evidence": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "detected",
+                "survived",
+                "unqualified",
+                "not_run"
+              ]
+            },
+            "check_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "baseline_run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "negative_run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            },
+            "method": {
+              "type": "string",
+              "enum": [
+                "fault_injection",
+                "known_bad_observation"
+              ]
+            },
+            "injection_limitation": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "engineer_review": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/definitions/qualityReview"
+            }
+          ]
+        }
+      }
+    },
+    "qualityIncident": {
+      "type": "object",
+      "required": [
+        "id",
+        "status",
+        "description",
+        "affected_tc_ids",
+        "retracted_claims",
+        "preserved_evidence",
+        "fresh_run_ids"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "resolved"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affected_tc_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "retracted_claims": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "preserved_evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "fresh_run_ids": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "required": [
+              "quality_policy_version"
+            ],
+            "properties": {
+              "quality_policy_version": {
+                "const": 2
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "testcase_quality"
+        ]
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "metadata": {
+                "required": [
+                  "quality_policy_version"
+                ],
+                "properties": {
+                  "quality_policy_version": {
+                    "const": 2
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "metadata": {
+                "properties": {
+                  "gate_5_approved": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "testcase_quality": {
+            "properties": {
+              "status": {
+                "const": "ready"
+              },
+              "cases": {
+                "minItems": 10,
+                "items": {
+                  "properties": {
+                    "status": {
+                      "const": "effective"
+                    },
+                    "checks": {
+                      "minItems": 5,
+                      "items": {
+                        "properties": {
+                          "status": {
+                            "const": "pass"
+                          },
+                          "observations": {
+                            "minimum": 1
+                          }
+                        }
+                      }
+                    },
+                    "waveforms": {
+                      "minItems": 1
+                    },
+                    "fault_evidence": {
+                      "required": [
+                        "check_id",
+                        "baseline_run_id",
+                        "negative_run_id",
+                        "evidence",
+                        "method"
+                      ],
+                      "properties": {
+                        "status": {
+                          "const": "detected"
+                        }
+                      },
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "method": {
+                                "const": "known_bad_observation"
+                              }
+                            }
+                          },
+                          "then": {
+                            "required": [
+                              "injection_limitation"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "engineer_review": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "const": "approved"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "incidents": {
+                "items": {
+                  "properties": {
+                    "status": {
+                      "const": "resolved"
+                    },
+                    "fresh_run_ids": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

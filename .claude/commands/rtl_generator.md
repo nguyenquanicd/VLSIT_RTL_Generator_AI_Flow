@@ -18,3 +18,5 @@ Require Gate 1 and Gate 2 approval. Read the approved specification, schemas/str
 ## Boundary and report
 
 The RTL may use the specification and RTL style rules. It must not read generated SVA, tests, coverage results, or RTL-derived expected behavior as a specification substitute. Report generated files, REQ-ID mapping, lint and synthesis status, unresolved requirements, and exact commands needed to reproduce checks. Lint and synthesis are implementation checkpoints, not Gate 3a or Gate 3b approvals.
+
+For full delivery, pair the generated RTL with the independent /tb_generator suite and /verification evidence. Keep the design coding rules for RTL. See spec_template/VLSIT_Verification_Rule.md.

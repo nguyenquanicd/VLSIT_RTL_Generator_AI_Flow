@@ -81,3 +81,9 @@
 **EN:** The agent creates or extends one design-root `Makefile` for lint, synthesis, compilation, tests, regression, mutation, and coverage. Use `make help` to list targets and `make -n <target>` to inspect the actual commands. Tools and PDK paths in `sourceme.sh` must be adapted to the Linux EDA host; do not run this Bash script in PowerShell. To resume, for example, enter `/autoflow spec/VLSIT_FIFO_HDS.md --from phase5`; the agent must validate saved approvals and revisions first.
 
 **VI:** Agent tạo hoặc mở rộng một `Makefile` tại root thiết kế cho lint, synthesis, compile, testcase, regression, mutation và coverage. Dùng `make help` xem target và `make -n <target>` xem lệnh thực tế. Cần điều chỉnh đường dẫn tool/PDK trong `sourceme.sh` cho máy EDA Linux; không chạy script Bash này trong PowerShell. Ví dụ tiếp tục: `/autoflow spec/VLSIT_FIFO_HDS.md --from phase5`; agent phải kiểm tra approval và revision đã lưu trước.
+
+## Quality review checkpoints / Các điểm review chất lượng
+
+**EN** — During /spec_writer, review the numbered software sequences in HDS 11.2. Before Gate 4, review the function-to-test-to-check matrix, integrated testcase count, source headers and five-check minimum. Before Gate 5, inspect the per-test outcomes, fault detection, waveforms, engineer review ledger and integrity status. Keep the Makefile replay instructions and separate run evidence under work/sim.
+
+**VI** — Khi chạy /spec_writer, review các mục con về trình tự phần mềm trong 11.2. Trước Gate 4, kiểm ma trận chức năng, số testcase tích hợp, header và mức tối thiểu năm điểm kiểm tra. Trước Gate 5, kiểm kết quả, khả năng bắt lỗi, waveform, biên bản kỹ sư review và trạng thái toàn vẹn. Giữ lệnh chạy lại trong Makefile và bằng chứng từng lượt tại work/sim.

@@ -434,3 +434,9 @@ bash src/tb/run_icarus_sim.sh
 **EN:** The script compiles and simulates into sim/, but does not run SVA. A timing test case marked N/A still increments the snapshot testbench's pass counter; inspect each test result instead of relying only on the PASS total.
 
 **VI:** Script compile và simulate vào sim/, nhưng không chạy SVA. Test timing đánh dấu N/A vẫn làm tăng bộ đếm pass trong testbench snapshot; cần xem kết quả từng test thay vì chỉ dựa vào tổng PASS.
+
+## Specification and testcase quality / Chất lượng đặc tả và testcase
+
+**EN** — The HDS template requires section 11.2 subsections for initialization, interrupt, DMA and operating modes, with scope, prerequisites, limitations and a step table per applicable sequence. Gate 4 requires at least ten distinct integrated cases covering all primary functions. Each case has a software or transaction flow header and at least five executable specification-backed checks. Gate 5 requires actual check and fault evidence, per-case waveforms and engineer review. A false PASS or misrepresented evidence triggers INTEGRITY_HOLD. See the [HDS example](spec_template/examples/digital_signature_software_sequences.md) and [verification rules](spec_template/VLSIT_Verification_Rule.md).
+
+**VI** — Mục 11.2 của đặc tả có các mục con cho khởi tạo, ngắt, DMA và chế độ sử dụng. Mỗi trình tự áp dụng ghi phạm vi, điều kiện, giới hạn và bảng bước. Gate 4 yêu cầu ít nhất 10 testcase tích hợp bao phủ mọi chức năng chính. Mỗi case có header mô tả luồng phần mềm hoặc giao dịch và ít nhất 5 điểm kiểm tra thực thi được theo đặc tả. Gate 5 yêu cầu bằng chứng thực thi, bắt lỗi, waveform riêng và kỹ sư review. PASS giả hoặc báo cáo sai bằng chứng kích hoạt INTEGRITY_HOLD.

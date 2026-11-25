@@ -35,3 +35,5 @@ Use this command after the approved baseline simulation and before Gate 5 when t
 - Keep tests under `src/tb/tests/`, update plan and file list, and keep raw databases, per-round logs, and merged reports under `work/coverage/`.
 - Update `schemas/verification_report.json` with status (`not_requested`, `not_supported`, `baseline_only`, `target_met`, or `target_unmet`), metric, baseline/final/target percentages, covered/coverable counts, scope/exclusions, simulator/version, added TC-IDs and source-file paths, iteration count, and evidence paths. Preserve functional simulation and mutation results separately.
 - Report the final measured result, target status, all generated testcase paths, and the Makefile targets the user can run to reproduce compile, regression, and coverage.
+
+Keep structural diagnosis separate from authoring. Pass specification-backed obligations to a clean VER-02 authoring context. Apply VER-14 and VER-16 to VER-18 to closure cases. Report structural hits separately from functional credit and submit new evidence for engineer review. See spec_template/VLSIT_Verification_Rule.md.
