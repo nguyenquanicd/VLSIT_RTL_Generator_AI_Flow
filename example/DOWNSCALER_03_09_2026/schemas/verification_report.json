@@ -1,59 +1,1104 @@
 {
   "metadata": {
-    "phase": 5,
     "ip_name": "axi_downscaler",
-    "gate_5_approved": true,
-    "approved_at": "2026-09-03T00:38:29+07:00",
-    "updated_at": "2026-09-03T20:35:57+07:00",
-    "update_note": "Bổ sung SVA cho REQ-008/009 (no-X check) — cả 2 giờ eligible for sign-off, chờ user xác nhận."
+    "phase": 5,
+    "quality_policy_version": 2,
+    "gate_5_approved": false,
+    "approved_at": null,
+    "dut_manifest": "work/integrated_audit/20261126_003511_534676/dut_manifest.json",
+    "dut_sha256": "57fd0e2d3f79299bf1d1eb01a7127e0d47aba95c758a59de824dd687bfcc694a",
+    "approved_baseline_sha256": "ebb03fa26ecdd0db91b35949c675a56a6198232e90335bd390344754268f47a5",
+    "gate4_baseline_status": "review candidate; not approved"
   },
   "sim_summary": {
-    "total_tc": 12,
-    "pass": 11,
+    "total_tc": 10,
+    "pass": 10,
     "fail": 0,
     "timeout": 0,
-    "na": 1,
     "sva_violations": 0,
-    "compile_log": "work/compile.log",
-    "note": "TC-009 = N/A (cần STA, không có runtime check). 11 TC còn lại PASS thật qua VCS simulation, bao gồm cả SVA bound (0 violation)."
+    "tc_results": [
+      {
+        "tc_id": "INT-001",
+        "name": "Single packet with eager sink",
+        "status": "pass",
+        "sva_violations": 0,
+        "log_file": "work/integrated_audit/20261126_003511_534676/baseline-INT-001.log",
+        "purpose": "Single packet with eager sink",
+        "req_ids": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-005",
+          "REQ-006",
+          "REQ-011"
+        ],
+        "functions": [
+          "beat_order",
+          "buffer_backpressure",
+          "byte_qualifiers",
+          "error_signaling",
+          "packet_boundary",
+          "reset",
+          "width_conversion"
+        ],
+        "receipt": "work/integrated_audit/20261126_003511_534676/INT-001/receipt.json",
+        "receipt_sha256": "bc4bce13f761f2268902d06e6132dd6163595ae36e79e3537fc7372ea9c6a813"
+      },
+      {
+        "tc_id": "INT-002",
+        "name": "Multi-word packet with source gaps",
+        "status": "pass",
+        "sva_violations": 0,
+        "log_file": "work/integrated_audit/20261126_003511_534676/baseline-INT-002.log",
+        "purpose": "Multi-word packet with source gaps",
+        "req_ids": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-005",
+          "REQ-006",
+          "REQ-011"
+        ],
+        "functions": [
+          "beat_order",
+          "buffer_backpressure",
+          "byte_qualifiers",
+          "error_signaling",
+          "packet_boundary",
+          "reset",
+          "width_conversion"
+        ],
+        "receipt": "work/integrated_audit/20261126_003511_534676/INT-002/receipt.json",
+        "receipt_sha256": "1e99f6b12984054eb6a23082d0e53880888376bbded8d8a3c59398e146fa3034"
+      },
+      {
+        "tc_id": "INT-003",
+        "name": "Successive independent packets",
+        "status": "pass",
+        "sva_violations": 0,
+        "log_file": "work/integrated_audit/20261126_003511_534676/baseline-INT-003.log",
+        "purpose": "Successive independent packets",
+        "req_ids": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-005",
+          "REQ-006",
+          "REQ-011"
+        ],
+        "functions": [
+          "beat_order",
+          "buffer_backpressure",
+          "byte_qualifiers",
+          "error_signaling",
+          "packet_boundary",
+          "reset",
+          "width_conversion"
+        ],
+        "receipt": "work/integrated_audit/20261126_003511_534676/INT-003/receipt.json",
+        "receipt_sha256": "dcfaec047d157c7b553b4290c889c818a21533150d5481bd8e9183516f278260"
+      },
+      {
+        "tc_id": "INT-004",
+        "name": "Partial last word with delayed sink",
+        "status": "pass",
+        "sva_violations": 0,
+        "log_file": "work/integrated_audit/20261126_003511_534676/baseline-INT-004.log",
+        "purpose": "Partial last word with delayed sink",
+        "req_ids": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-005",
+          "REQ-006",
+          "REQ-007",
+          "REQ-011"
+        ],
+        "functions": [
+          "beat_order",
+          "buffer_backpressure",
+          "byte_qualifiers",
+          "error_signaling",
+          "handshake",
+          "packet_boundary",
+          "reset",
+          "width_conversion"
+        ],
+        "receipt": "work/integrated_audit/20261126_003511_534676/INT-004/receipt.json",
+        "receipt_sha256": "568112d6735a445ea3742ade4192effee3acd40e2b152418d932bca8023c7e49"
+      },
+      {
+        "tc_id": "INT-005",
+        "name": "Sparse byte qualifiers with periodic sink stalls",
+        "status": "pass",
+        "sva_violations": 0,
+        "log_file": "work/integrated_audit/20261126_003511_534676/baseline-INT-005.log",
+        "purpose": "Sparse byte qualifiers with periodic sink stalls",
+        "req_ids": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-005",
+          "REQ-006",
+          "REQ-007",
+          "REQ-011"
+        ],
+        "functions": [
+          "beat_order",
+          "buffer_backpressure",
+          "byte_qualifiers",
+          "error_signaling",
+          "handshake",
+          "packet_boundary",
+          "reset",
+          "width_conversion"
+        ],
+        "receipt": "work/integrated_audit/20261126_003511_534676/INT-005/receipt.json",
+        "receipt_sha256": "6d48e3c7aa14aee1eb7d3d5ff176e883c6560e318a0496cf9871792fac77f759"
+      },
+      {
+        "tc_id": "INT-006",
+        "name": "FIFO saturation and ordered recovery",
+        "status": "pass",
+        "sva_violations": 0,
+        "log_file": "work/integrated_audit/20261126_003511_534676/baseline-INT-006.log",
+        "purpose": "FIFO saturation and ordered recovery",
+        "req_ids": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-004",
+          "REQ-005",
+          "REQ-006",
+          "REQ-007",
+          "REQ-011"
+        ],
+        "functions": [
+          "beat_order",
+          "buffer_backpressure",
+          "byte_qualifiers",
+          "error_signaling",
+          "handshake",
+          "packet_boundary",
+          "reset",
+          "width_conversion"
+        ],
+        "receipt": "work/integrated_audit/20261126_003511_534676/INT-006/receipt.json",
+        "receipt_sha256": "3f6441f11bdafe47d78509ae7e9806607aa6382af3de9e15ff965c99d086363e"
+      },
+      {
+        "tc_id": "INT-007",
+        "name": "Source gaps and independent sink stalls",
+        "status": "pass",
+        "sva_violations": 0,
+        "log_file": "work/integrated_audit/20261126_003511_534676/baseline-INT-007.log",
+        "purpose": "Source gaps and independent sink stalls",
+        "req_ids": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-005",
+          "REQ-006",
+          "REQ-007",
+          "REQ-011"
+        ],
+        "functions": [
+          "beat_order",
+          "buffer_backpressure",
+          "byte_qualifiers",
+          "error_signaling",
+          "handshake",
+          "packet_boundary",
+          "reset",
+          "width_conversion"
+        ],
+        "receipt": "work/integrated_audit/20261126_003511_534676/INT-007/receipt.json",
+        "receipt_sha256": "0736ee3710801418ea78afe2917bf0d6fe668ed7539e41345b675629d76e481c"
+      },
+      {
+        "tc_id": "INT-008",
+        "name": "Continuous full-rate output",
+        "status": "pass",
+        "sva_violations": 0,
+        "log_file": "work/integrated_audit/20261126_003511_534676/baseline-INT-008.log",
+        "purpose": "Continuous full-rate output",
+        "req_ids": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-005",
+          "REQ-006",
+          "REQ-011",
+          "REQ-014"
+        ],
+        "functions": [
+          "beat_order",
+          "buffer_backpressure",
+          "byte_qualifiers",
+          "error_signaling",
+          "handshake",
+          "packet_boundary",
+          "reset",
+          "width_conversion"
+        ],
+        "receipt": "work/integrated_audit/20261126_003511_534676/INT-008/receipt.json",
+        "receipt_sha256": "d665f50f98b3abf59b581a5e016da162c2660735dc786384484d5833d2d8099d"
+      },
+      {
+        "tc_id": "INT-009",
+        "name": "Fresh operation after a reset between packets",
+        "status": "pass",
+        "sva_violations": 0,
+        "log_file": "work/integrated_audit/20261126_003511_534676/baseline-INT-009.log",
+        "purpose": "Fresh operation after a reset between packets",
+        "req_ids": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-005",
+          "REQ-006",
+          "REQ-011"
+        ],
+        "functions": [
+          "beat_order",
+          "buffer_backpressure",
+          "byte_qualifiers",
+          "error_signaling",
+          "packet_boundary",
+          "reset",
+          "width_conversion"
+        ],
+        "receipt": "work/integrated_audit/20261126_003511_534676/INT-009/receipt.json",
+        "receipt_sha256": "44131d89b002d0ef32c3ff1a29ad5328ca63b9e721ee38ae9ea761751ec9e460"
+      },
+      {
+        "tc_id": "INT-010",
+        "name": "Accepted empty transfers through backpressure",
+        "status": "pass",
+        "sva_violations": 0,
+        "log_file": "work/integrated_audit/20261126_003511_534676/baseline-INT-010.log",
+        "purpose": "Accepted empty transfers through backpressure",
+        "req_ids": [
+          "REQ-001",
+          "REQ-002",
+          "REQ-003",
+          "REQ-004",
+          "REQ-005",
+          "REQ-006",
+          "REQ-007",
+          "REQ-011"
+        ],
+        "functions": [
+          "beat_order",
+          "buffer_backpressure",
+          "byte_qualifiers",
+          "error_signaling",
+          "handshake",
+          "packet_boundary",
+          "reset",
+          "width_conversion"
+        ],
+        "receipt": "work/integrated_audit/20261126_003511_534676/INT-010/receipt.json",
+        "receipt_sha256": "83e1591e67000c63a2289ad24171bc3eb36d8fe355926d53327b565ac64d25ce"
+      }
+    ],
+    "note": "Integrated scoreboard run only. Separate SVA regression was not run."
   },
   "mutation_summary": {
-    "total_req_ids": 4,
-    "total_modules_tested": 4,
-    "module_scores": {
-      "axi_downscaler_fifo": 1.0,
-      "axi_downscaler_m_axis_if": 1.0,
-      "axi_downscaler_top": 0.917,
-      "axi_downscaler_width_split": 0.875
-    },
-    "above_threshold": 4,
+    "total_req_ids": 2,
+    "above_threshold": 0,
     "below_threshold": 0,
     "na": 0,
-    "threshold": 0.85,
-    "note": "Mutation testing chạy theo MODULE (4 module RTL), không theo per-REQ-ID; vì vậy total_req_ids, above_threshold và below_threshold đếm module (khác template RV32IM 18-module gốc). axi_downscaler_width_split.sv ban đầu chỉ 75% — đã cải thiện lên 87.5% bằng cách: (1) thêm TC-012 với data pattern đa dạng + case tlast=0 (bắt được 2 gap test thật: stuck-at bit20/29, thiếu coverage tlast=0), (2) sửa RTL loại bỏ cast int'(...) dư thừa trong phép tính địa chỉ slice (loại bỏ dead logic thật). 3 mutation còn sống được xác định là equivalent mutant (logic FSM 1-bit không thể kích hoạt với N=2)."
+    "total_mutations": 2,
+    "total_killed": 2,
+    "note": "Two controlled mutations. No per-requirement mutation closure score claimed."
   },
   "rtm_summary": {
     "total_req_ids": 16,
-    "signed_off": 12,
+    "signed_off": 0,
     "pending": 0,
-    "locked": 4,
-    "locked_req_ids": [
-      "REQ-012",
-      "REQ-013",
-      "REQ-015",
-      "REQ-016"
+    "locked": 16
+  },
+  "testcase_quality": {
+    "status": "pending",
+    "cases": [
+      {
+        "tc_id": "INT-001",
+        "status": "effective",
+        "checks": [
+          {
+            "check_id": "CK-COUNT",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-001.log"
+          },
+          {
+            "check_id": "CK-DATA",
+            "status": "pass",
+            "observations": 2,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-001.log"
+          },
+          {
+            "check_id": "CK-LAST",
+            "status": "pass",
+            "observations": 2,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-001.log"
+          },
+          {
+            "check_id": "CK-KEEP",
+            "status": "pass",
+            "observations": 2,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-001.log"
+          },
+          {
+            "check_id": "CK-FIFO",
+            "status": "pass",
+            "observations": 4,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-001.log"
+          },
+          {
+            "check_id": "CK-RESET",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-001.log"
+          },
+          {
+            "check_id": "CK-PROTO",
+            "status": "pass",
+            "observations": 5,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-001.log"
+          }
+        ],
+        "waveforms": [
+          {
+            "path": "work/integrated_audit/20261126_003511_534676/INT-001/wave.vcd",
+            "sha256": "494f1cf5fb4cc72303536d372e28a1dabd8f8ac3cbb51c90d33591a5d32a5ec5",
+            "run_id": "20261126_003511_534676-INT-001-baseline",
+            "configuration": "64/32/FIFO16",
+            "seed": "deterministic",
+            "source_sha256": "a8b52d59a4e67d36790db320abf4712cc6cf165bbf8c01216d7d43d7213e1e7e",
+            "build_sha256": "3143abb29a952c3f13153b45090c4f42e5a97b1b784f87a0dd5750a614991c82",
+            "scope": "Case-specific waveform with reset, warning and AXI4-Stream signals"
+          }
+        ],
+        "fault_evidence": {
+          "status": "detected",
+          "method": "fault_injection",
+          "check_id": "CK-LAST",
+          "baseline_run_id": "20261126_003511_534676-INT-001-baseline",
+          "negative_run_id": "20261126_003511_534676-INT-001-tlast",
+          "receipt": "work/integrated_audit/20261126_003511_534676/negative/INT-001/receipt.json",
+          "receipt_sha256": "8a97be8a4013b5a94c198e0fe05fa0b260a43d9e603279521a6a0762c9ec940e",
+          "evidence": "work/integrated_audit/20261126_003511_534676/negative/fault-INT-001.log"
+        },
+        "engineer_review": null
+      },
+      {
+        "tc_id": "INT-002",
+        "status": "effective",
+        "checks": [
+          {
+            "check_id": "CK-COUNT",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-002.log"
+          },
+          {
+            "check_id": "CK-DATA",
+            "status": "pass",
+            "observations": 8,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-002.log"
+          },
+          {
+            "check_id": "CK-LAST",
+            "status": "pass",
+            "observations": 8,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-002.log"
+          },
+          {
+            "check_id": "CK-KEEP",
+            "status": "pass",
+            "observations": 8,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-002.log"
+          },
+          {
+            "check_id": "CK-FIFO",
+            "status": "pass",
+            "observations": 13,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-002.log"
+          },
+          {
+            "check_id": "CK-RESET",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-002.log"
+          },
+          {
+            "check_id": "CK-PROTO",
+            "status": "pass",
+            "observations": 14,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-002.log"
+          }
+        ],
+        "waveforms": [
+          {
+            "path": "work/integrated_audit/20261126_003511_534676/INT-002/wave.vcd",
+            "sha256": "7d1ed40d978939c4f06b0be5933de7ce2676084b7847685eb9d3fbbb339b14c2",
+            "run_id": "20261126_003511_534676-INT-002-baseline",
+            "configuration": "64/32/FIFO16",
+            "seed": "deterministic",
+            "source_sha256": "159bee8c1a8bc16446eb5af8efaa6581b2cf15b34015431f71b6e1d3ac970101",
+            "build_sha256": "3143abb29a952c3f13153b45090c4f42e5a97b1b784f87a0dd5750a614991c82",
+            "scope": "Case-specific waveform with reset, warning and AXI4-Stream signals"
+          }
+        ],
+        "fault_evidence": {
+          "status": "detected",
+          "method": "fault_injection",
+          "check_id": "CK-LAST",
+          "baseline_run_id": "20261126_003511_534676-INT-002-baseline",
+          "negative_run_id": "20261126_003511_534676-INT-002-tlast",
+          "receipt": "work/integrated_audit/20261126_003511_534676/negative/INT-002/receipt.json",
+          "receipt_sha256": "aa3d44cdc3954c5a0c64c50ef285c16015ffb091c2adccf8a48702eab3034d18",
+          "evidence": "work/integrated_audit/20261126_003511_534676/negative/fault-INT-002.log"
+        },
+        "engineer_review": null
+      },
+      {
+        "tc_id": "INT-003",
+        "status": "effective",
+        "checks": [
+          {
+            "check_id": "CK-COUNT",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-003.log"
+          },
+          {
+            "check_id": "CK-DATA",
+            "status": "pass",
+            "observations": 10,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-003.log"
+          },
+          {
+            "check_id": "CK-LAST",
+            "status": "pass",
+            "observations": 10,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-003.log"
+          },
+          {
+            "check_id": "CK-KEEP",
+            "status": "pass",
+            "observations": 10,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-003.log"
+          },
+          {
+            "check_id": "CK-FIFO",
+            "status": "pass",
+            "observations": 12,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-003.log"
+          },
+          {
+            "check_id": "CK-RESET",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-003.log"
+          },
+          {
+            "check_id": "CK-PROTO",
+            "status": "pass",
+            "observations": 13,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-003.log"
+          }
+        ],
+        "waveforms": [
+          {
+            "path": "work/integrated_audit/20261126_003511_534676/INT-003/wave.vcd",
+            "sha256": "40e195a589876500fa889057b8da0268ccd84a95de302b0212ba10b490015a7b",
+            "run_id": "20261126_003511_534676-INT-003-baseline",
+            "configuration": "64/32/FIFO16",
+            "seed": "deterministic",
+            "source_sha256": "06e34deaaf386ca00982c0333c7ca1c8a32c196a020843b1294fc19b1c24f3cf",
+            "build_sha256": "3143abb29a952c3f13153b45090c4f42e5a97b1b784f87a0dd5750a614991c82",
+            "scope": "Case-specific waveform with reset, warning and AXI4-Stream signals"
+          }
+        ],
+        "fault_evidence": {
+          "status": "detected",
+          "method": "fault_injection",
+          "check_id": "CK-LAST",
+          "baseline_run_id": "20261126_003511_534676-INT-003-baseline",
+          "negative_run_id": "20261126_003511_534676-INT-003-tlast",
+          "receipt": "work/integrated_audit/20261126_003511_534676/negative/INT-003/receipt.json",
+          "receipt_sha256": "f3e21554a4bad83a626d84b4aed52e75840d2ad42ad6b9043dc9e1bfc6dc3e19",
+          "evidence": "work/integrated_audit/20261126_003511_534676/negative/fault-INT-003.log"
+        },
+        "engineer_review": null
+      },
+      {
+        "tc_id": "INT-004",
+        "status": "effective",
+        "checks": [
+          {
+            "check_id": "CK-COUNT",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-004.log"
+          },
+          {
+            "check_id": "CK-DATA",
+            "status": "pass",
+            "observations": 6,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-004.log"
+          },
+          {
+            "check_id": "CK-LAST",
+            "status": "pass",
+            "observations": 6,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-004.log"
+          },
+          {
+            "check_id": "CK-KEEP",
+            "status": "pass",
+            "observations": 6,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-004.log"
+          },
+          {
+            "check_id": "CK-FIFO",
+            "status": "pass",
+            "observations": 13,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-004.log"
+          },
+          {
+            "check_id": "CK-RESET",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-004.log"
+          },
+          {
+            "check_id": "CK-PROTO",
+            "status": "pass",
+            "observations": 14,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-004.log"
+          },
+          {
+            "check_id": "CK-HOLD",
+            "status": "pass",
+            "observations": 5,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-004.log"
+          }
+        ],
+        "waveforms": [
+          {
+            "path": "work/integrated_audit/20261126_003511_534676/INT-004/wave.vcd",
+            "sha256": "de71615460a4420254c5c8dfc5efe14c59eaa999f5525ad70b341a029bbfc086",
+            "run_id": "20261126_003511_534676-INT-004-baseline",
+            "configuration": "64/32/FIFO16",
+            "seed": "deterministic",
+            "source_sha256": "dc1b60a662d0977d3778d9ef4e833dfc8315b950f4cccc77789a55110613eef3",
+            "build_sha256": "3143abb29a952c3f13153b45090c4f42e5a97b1b784f87a0dd5750a614991c82",
+            "scope": "Case-specific waveform with reset, warning and AXI4-Stream signals"
+          }
+        ],
+        "fault_evidence": {
+          "status": "detected",
+          "method": "fault_injection",
+          "check_id": "CK-LAST",
+          "baseline_run_id": "20261126_003511_534676-INT-004-baseline",
+          "negative_run_id": "20261126_003511_534676-INT-004-tlast",
+          "receipt": "work/integrated_audit/20261126_003511_534676/negative/INT-004/receipt.json",
+          "receipt_sha256": "affeb3544a4bb11c475d6c5f9d2a5820e1a50971ae3e1ec863cf4816f68a7475",
+          "evidence": "work/integrated_audit/20261126_003511_534676/negative/fault-INT-004.log"
+        },
+        "engineer_review": null
+      },
+      {
+        "tc_id": "INT-005",
+        "status": "effective",
+        "checks": [
+          {
+            "check_id": "CK-COUNT",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-005.log"
+          },
+          {
+            "check_id": "CK-DATA",
+            "status": "pass",
+            "observations": 10,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-005.log"
+          },
+          {
+            "check_id": "CK-LAST",
+            "status": "pass",
+            "observations": 10,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-005.log"
+          },
+          {
+            "check_id": "CK-KEEP",
+            "status": "pass",
+            "observations": 10,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-005.log"
+          },
+          {
+            "check_id": "CK-FIFO",
+            "status": "pass",
+            "observations": 22,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-005.log"
+          },
+          {
+            "check_id": "CK-RESET",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-005.log"
+          },
+          {
+            "check_id": "CK-PROTO",
+            "status": "pass",
+            "observations": 23,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-005.log"
+          },
+          {
+            "check_id": "CK-HOLD",
+            "status": "pass",
+            "observations": 10,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-005.log"
+          }
+        ],
+        "waveforms": [
+          {
+            "path": "work/integrated_audit/20261126_003511_534676/INT-005/wave.vcd",
+            "sha256": "ca6b638f160aee96bc7e87822266704bdb3ffc07b21b66e6ecf6535e4509a4d8",
+            "run_id": "20261126_003511_534676-INT-005-baseline",
+            "configuration": "64/32/FIFO16",
+            "seed": "deterministic",
+            "source_sha256": "a371155071a145afdb56aa3a6a35f835251a1319ccf08df31ec3649a9d5f4aa7",
+            "build_sha256": "3143abb29a952c3f13153b45090c4f42e5a97b1b784f87a0dd5750a614991c82",
+            "scope": "Case-specific waveform with reset, warning and AXI4-Stream signals"
+          }
+        ],
+        "fault_evidence": {
+          "status": "detected",
+          "method": "fault_injection",
+          "check_id": "CK-LAST",
+          "baseline_run_id": "20261126_003511_534676-INT-005-baseline",
+          "negative_run_id": "20261126_003511_534676-INT-005-tlast",
+          "receipt": "work/integrated_audit/20261126_003511_534676/negative/INT-005/receipt.json",
+          "receipt_sha256": "050b03850667af0d8448956cfa164277c6f2b8173878a6ddfba0974f0ae535e2",
+          "evidence": "work/integrated_audit/20261126_003511_534676/negative/fault-INT-005.log"
+        },
+        "engineer_review": null
+      },
+      {
+        "tc_id": "INT-006",
+        "status": "effective",
+        "checks": [
+          {
+            "check_id": "CK-COUNT",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-006.log"
+          },
+          {
+            "check_id": "CK-DATA",
+            "status": "pass",
+            "observations": 28,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-006.log"
+          },
+          {
+            "check_id": "CK-LAST",
+            "status": "pass",
+            "observations": 28,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-006.log"
+          },
+          {
+            "check_id": "CK-KEEP",
+            "status": "pass",
+            "observations": 28,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-006.log"
+          },
+          {
+            "check_id": "CK-FIFO",
+            "status": "pass",
+            "observations": 88,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-006.log"
+          },
+          {
+            "check_id": "CK-RESET",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-006.log"
+          },
+          {
+            "check_id": "CK-PROTO",
+            "status": "pass",
+            "observations": 89,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-006.log"
+          },
+          {
+            "check_id": "CK-HOLD",
+            "status": "pass",
+            "observations": 58,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-006.log"
+          },
+          {
+            "check_id": "CK-PRESSURE",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-006.log"
+          }
+        ],
+        "waveforms": [
+          {
+            "path": "work/integrated_audit/20261126_003511_534676/INT-006/wave.vcd",
+            "sha256": "9fff1dabd78e98f3065cc098009441ca296a56c8c4afe130741a989da7633f67",
+            "run_id": "20261126_003511_534676-INT-006-baseline",
+            "configuration": "64/32/FIFO16",
+            "seed": "deterministic",
+            "source_sha256": "6d355d45c7a1ec5c47794364c8f90a3ba30cb7c4e0cb82ba14070f57eb941380",
+            "build_sha256": "3143abb29a952c3f13153b45090c4f42e5a97b1b784f87a0dd5750a614991c82",
+            "scope": "Case-specific waveform with reset, warning and AXI4-Stream signals"
+          }
+        ],
+        "fault_evidence": {
+          "status": "detected",
+          "method": "fault_injection",
+          "check_id": "CK-LAST",
+          "baseline_run_id": "20261126_003511_534676-INT-006-baseline",
+          "negative_run_id": "20261126_003511_534676-INT-006-tlast",
+          "receipt": "work/integrated_audit/20261126_003511_534676/negative/INT-006/receipt.json",
+          "receipt_sha256": "07ecd313439b0a92fc1c736d9effc319fc117b3cd5724c38e3b31728344bcba4",
+          "evidence": "work/integrated_audit/20261126_003511_534676/negative/fault-INT-006.log"
+        },
+        "engineer_review": null
+      },
+      {
+        "tc_id": "INT-007",
+        "status": "effective",
+        "checks": [
+          {
+            "check_id": "CK-COUNT",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-007.log"
+          },
+          {
+            "check_id": "CK-DATA",
+            "status": "pass",
+            "observations": 12,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-007.log"
+          },
+          {
+            "check_id": "CK-LAST",
+            "status": "pass",
+            "observations": 12,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-007.log"
+          },
+          {
+            "check_id": "CK-KEEP",
+            "status": "pass",
+            "observations": 12,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-007.log"
+          },
+          {
+            "check_id": "CK-FIFO",
+            "status": "pass",
+            "observations": 23,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-007.log"
+          },
+          {
+            "check_id": "CK-RESET",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-007.log"
+          },
+          {
+            "check_id": "CK-PROTO",
+            "status": "pass",
+            "observations": 24,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-007.log"
+          },
+          {
+            "check_id": "CK-HOLD",
+            "status": "pass",
+            "observations": 9,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-007.log"
+          }
+        ],
+        "waveforms": [
+          {
+            "path": "work/integrated_audit/20261126_003511_534676/INT-007/wave.vcd",
+            "sha256": "aad01532327450bc9c2baa21112cafe9a18d9398afee9c11c7cf5d84024ef049",
+            "run_id": "20261126_003511_534676-INT-007-baseline",
+            "configuration": "64/32/FIFO16",
+            "seed": "deterministic",
+            "source_sha256": "071cb125844ae7a820ac67a55c1e07cafabb8158a5543464096f6d5e563cb23a",
+            "build_sha256": "3143abb29a952c3f13153b45090c4f42e5a97b1b784f87a0dd5750a614991c82",
+            "scope": "Case-specific waveform with reset, warning and AXI4-Stream signals"
+          }
+        ],
+        "fault_evidence": {
+          "status": "detected",
+          "method": "fault_injection",
+          "check_id": "CK-LAST",
+          "baseline_run_id": "20261126_003511_534676-INT-007-baseline",
+          "negative_run_id": "20261126_003511_534676-INT-007-tlast",
+          "receipt": "work/integrated_audit/20261126_003511_534676/negative/INT-007/receipt.json",
+          "receipt_sha256": "1b71db05df496b265060290eebb365ccd92aedde54c3ed1210368cb0e5f0a018",
+          "evidence": "work/integrated_audit/20261126_003511_534676/negative/fault-INT-007.log"
+        },
+        "engineer_review": null
+      },
+      {
+        "tc_id": "INT-008",
+        "status": "effective",
+        "checks": [
+          {
+            "check_id": "CK-COUNT",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-008.log"
+          },
+          {
+            "check_id": "CK-DATA",
+            "status": "pass",
+            "observations": 32,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-008.log"
+          },
+          {
+            "check_id": "CK-LAST",
+            "status": "pass",
+            "observations": 32,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-008.log"
+          },
+          {
+            "check_id": "CK-KEEP",
+            "status": "pass",
+            "observations": 32,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-008.log"
+          },
+          {
+            "check_id": "CK-FIFO",
+            "status": "pass",
+            "observations": 34,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-008.log"
+          },
+          {
+            "check_id": "CK-RESET",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-008.log"
+          },
+          {
+            "check_id": "CK-PROTO",
+            "status": "pass",
+            "observations": 35,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-008.log"
+          },
+          {
+            "check_id": "CK-RATE",
+            "status": "pass",
+            "observations": 31,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-008.log"
+          }
+        ],
+        "waveforms": [
+          {
+            "path": "work/integrated_audit/20261126_003511_534676/INT-008/wave.vcd",
+            "sha256": "026efc6f444433fbae795aed722e8b5ea722c8af05194e686daa48d9bb33eb6b",
+            "run_id": "20261126_003511_534676-INT-008-baseline",
+            "configuration": "64/32/FIFO16",
+            "seed": "deterministic",
+            "source_sha256": "515750c0132ebbeb35300b19a29c3f763933a3652cfad93b8608b36efa8b880a",
+            "build_sha256": "3143abb29a952c3f13153b45090c4f42e5a97b1b784f87a0dd5750a614991c82",
+            "scope": "Case-specific waveform with reset, warning and AXI4-Stream signals"
+          }
+        ],
+        "fault_evidence": {
+          "status": "detected",
+          "method": "fault_injection",
+          "check_id": "CK-LAST",
+          "baseline_run_id": "20261126_003511_534676-INT-008-baseline",
+          "negative_run_id": "20261126_003511_534676-INT-008-tlast",
+          "receipt": "work/integrated_audit/20261126_003511_534676/negative/INT-008/receipt.json",
+          "receipt_sha256": "a054471e98e721ff371917bd12cfd568c4ab6329e32d1f7e5b93fc7fa4eda44f",
+          "evidence": "work/integrated_audit/20261126_003511_534676/negative/fault-INT-008.log"
+        },
+        "engineer_review": null
+      },
+      {
+        "tc_id": "INT-009",
+        "status": "effective",
+        "checks": [
+          {
+            "check_id": "CK-COUNT",
+            "status": "pass",
+            "observations": 2,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-009.log"
+          },
+          {
+            "check_id": "CK-DATA",
+            "status": "pass",
+            "observations": 4,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-009.log"
+          },
+          {
+            "check_id": "CK-LAST",
+            "status": "pass",
+            "observations": 4,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-009.log"
+          },
+          {
+            "check_id": "CK-KEEP",
+            "status": "pass",
+            "observations": 4,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-009.log"
+          },
+          {
+            "check_id": "CK-FIFO",
+            "status": "pass",
+            "observations": 8,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-009.log"
+          },
+          {
+            "check_id": "CK-RESET",
+            "status": "pass",
+            "observations": 2,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-009.log"
+          },
+          {
+            "check_id": "CK-PROTO",
+            "status": "pass",
+            "observations": 10,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-009.log"
+          }
+        ],
+        "waveforms": [
+          {
+            "path": "work/integrated_audit/20261126_003511_534676/INT-009/wave.vcd",
+            "sha256": "7835e4dd5616b432b743be69fa385bccf0e908eba7dc3ce3409f4dc6044a727e",
+            "run_id": "20261126_003511_534676-INT-009-baseline",
+            "configuration": "64/32/FIFO16",
+            "seed": "deterministic",
+            "source_sha256": "c581d831e6cafc5f495f587498887ce94d13e9822668986f0b520ec7418e2d0c",
+            "build_sha256": "3143abb29a952c3f13153b45090c4f42e5a97b1b784f87a0dd5750a614991c82",
+            "scope": "Case-specific waveform with reset, warning and AXI4-Stream signals"
+          }
+        ],
+        "fault_evidence": {
+          "status": "detected",
+          "method": "fault_injection",
+          "check_id": "CK-LAST",
+          "baseline_run_id": "20261126_003511_534676-INT-009-baseline",
+          "negative_run_id": "20261126_003511_534676-INT-009-tlast",
+          "receipt": "work/integrated_audit/20261126_003511_534676/negative/INT-009/receipt.json",
+          "receipt_sha256": "13e416f3db567ee935c429410dafec4983b327d7e8c377facb28cc1a7e91c9a6",
+          "evidence": "work/integrated_audit/20261126_003511_534676/negative/fault-INT-009.log"
+        },
+        "engineer_review": null
+      },
+      {
+        "tc_id": "INT-010",
+        "status": "effective",
+        "checks": [
+          {
+            "check_id": "CK-COUNT",
+            "status": "pass",
+            "observations": 3,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-010.log"
+          },
+          {
+            "check_id": "CK-DATA",
+            "status": "pass",
+            "observations": 4,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-010.log"
+          },
+          {
+            "check_id": "CK-LAST",
+            "status": "pass",
+            "observations": 36,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-010.log"
+          },
+          {
+            "check_id": "CK-KEEP",
+            "status": "pass",
+            "observations": 36,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-010.log"
+          },
+          {
+            "check_id": "CK-FIFO",
+            "status": "pass",
+            "observations": 101,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-010.log"
+          },
+          {
+            "check_id": "CK-RESET",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-010.log"
+          },
+          {
+            "check_id": "CK-PROTO",
+            "status": "pass",
+            "observations": 31,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-010.log"
+          },
+          {
+            "check_id": "CK-HOLD",
+            "status": "pass",
+            "observations": 58,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-010.log"
+          },
+          {
+            "check_id": "CK-PRESSURE",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-010.log"
+          },
+          {
+            "check_id": "CK-ERR-ACCEPT",
+            "status": "pass",
+            "observations": 16,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-010.log"
+          },
+          {
+            "check_id": "CK-ERR-STALL",
+            "status": "pass",
+            "observations": 57,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-010.log"
+          },
+          {
+            "check_id": "CK-ERR-STALL-HIT",
+            "status": "pass",
+            "observations": 1,
+            "evidence": "work/integrated_audit/20261126_003511_534676/baseline-INT-010.log"
+          }
+        ],
+        "waveforms": [
+          {
+            "path": "work/integrated_audit/20261126_003511_534676/INT-010/wave.vcd",
+            "sha256": "22a7f83483f255f7a4447b46b0fdb82fbb622ccdcc26cd3f879ad3f214a3f494",
+            "run_id": "20261126_003511_534676-INT-010-baseline",
+            "configuration": "64/32/FIFO16",
+            "seed": "deterministic",
+            "source_sha256": "5066ca7be723e94e01e2d205474a45be4da3db8a4351c7e1422c1b71c57c1d76",
+            "build_sha256": "3143abb29a952c3f13153b45090c4f42e5a97b1b784f87a0dd5750a614991c82",
+            "scope": "Case-specific waveform with reset, warning and AXI4-Stream signals"
+          }
+        ],
+        "fault_evidence": {
+          "status": "detected",
+          "method": "fault_injection",
+          "check_id": "CK-ERR-STALL",
+          "baseline_run_id": "20261126_003511_534676-INT-010-baseline",
+          "negative_run_id": "20261126_003511_534676-INT-010-warning",
+          "receipt": "work/integrated_audit/20261126_003511_534676/warning_mutant/INT-010/receipt.json",
+          "receipt_sha256": "e5bba08359c312e30e2929e202ad043df17a5d525fc27a60d32833d4c292f73d",
+          "evidence": "work/integrated_audit/20261126_003511_534676/warning_mutant/warning-INT-010.log"
+        },
+        "engineer_review": null
+      }
     ],
-    "locked_reason_summary": "REQ-012 structural (không thể assert 'port không tồn tại'); REQ-013 cần STA; REQ-015/016 theo quyết định Gate 1 (soft guideline / DV-only)."
-  },
-  "tool_versions": {
-    "vcs": "${VCS_VERSION}",
-    "yosys": "0.58+35",
-    "verilator": "5.041",
-    "pdk": "GF180MCU TT 025C 1v80 / SS 125C 1v62",
-    "pdk_lib_full": "/tools/PDK/GF180/globalfoundries-pdk-libs-gf180mcu_fd_sc_mcu7t5v0/build/synopsys/gf180mcu_fd_sc_mcu7t5v0__{tt_025C_1v80,ss_125C_1v62}_full.lib"
-  },
-  "known_caveats": [
-    "REQ-013 (target clock 800MHz-2GHz) chưa được verify bằng STA — chỉ mới qua Yosys cell-mapping/synthesis, không có timing closure check. GF180MCU 180nm khó khả thi ở tần số này với logic hiện tại, cần review lại target hoặc redesign pipeline.",
-    "REQ-016 (WIDTH_IN=N*WIDTH_OUT) chỉ verify với N=2 (default config WIDTH_IN=64/WIDTH_OUT=32) trong suite này — các tỷ lệ N khác cần regression riêng ngoài phạm vi Phase 4/5 hiện tại."
-  ]
+    "incidents": []
+  }
 }

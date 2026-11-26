@@ -1,0 +1,2 @@
+src/sva/axi_downscaler_gate3b_checks.sv
+src/sva/axi_downscaler_gate3b_integrated.sv

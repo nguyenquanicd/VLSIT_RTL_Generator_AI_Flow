@@ -74,8 +74,8 @@ module axi_downscaler_width_split #(
   assign o_s_axis_tready = !i_fifo_full && ((reg_state == ST_IDLE) || w_finishing); // REQ-004
   assign w_accept        = i_s_axis_tvalid && o_s_axis_tready;
 
-  // ---- REQ-006: protocol error — empty beat marked valid ----
-  assign o_err_protocol = i_s_axis_tvalid && (i_s_axis_tkeep == '0);
+  // ---- REQ-006: empty-beat warning on acceptance — empty beat marked valid ----
+  assign o_err_protocol = w_accept && (i_s_axis_tkeep == '0);
 
   // ---- REQ-002: LSB-first slice selection ----
   // Intermediate results are assigned to explicitly LP_ADDR_W-sized wires

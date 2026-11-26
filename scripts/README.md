@@ -43,3 +43,18 @@ python scripts/split_fsm_current_state.py common_rtl/006_AXI2APB_Bridge/rtl comm
 ```
 
 **EN:** Export commands refuse to replace existing files unless `--force` is supplied. Write math as `$...$` or `$$...$$`; relative image paths resolve from the Markdown file's directory.
+
+## Gate 4 and Gate 5 evidence
+
+Run these commands against the design root and keep the original tool logs. An exit status of zero confirms structural consistency of the records.
+
+- Gate 4: python <flow-repo>/scripts/check_verification_gate.py gate4 --root <design-root>
+- Reuse an approved Gate 4 baseline: python <flow-repo>/scripts/check_verification_gate.py gate4-approved --root <design-root>
+- Gate 5 readiness: python <flow-repo>/scripts/check_verification_gate.py gate5 --root <design-root>
+- Delivery: python <flow-repo>/scripts/check_verification_gate.py delivery --root <design-root>
+
+In schemas/selected_testplan.json, use metadata.quality_policy_version = 2 and metadata.spec_path. Record baseline_inputs as a map of project-relative source paths to SHA-256 hashes, including the approved specification, final configuration and verification contract. The plan and contract carry the same primary_functions list. Each base entry in test_cases has tc_id, selected, test_type, file, source_sha256, req_ids, functions and checks. Each check records check_id, requirement, functions, trigger, expected, checker, deadline and failure. Combined cases identify interaction_check_id. Closure cases use the same evidence fields and unique IDs under coverage_closure.test_cases. The compile_check records status, exit_code, log_file, log_sha256, sources (selected testcase IDs to source hashes) and the same baseline_inputs. After Gate 4 approval, set metadata.gate_4_approved and save the checker output as metadata.approved_baseline_sha256.
+
+At Gate 5 carry the approved baseline hash and quality policy version in the report metadata. metadata.dut_manifest points to a JSON map of DUT/build input paths to hashes and metadata.dut_sha256 is the manifest hash. Actual tool commands in the Makefile must preserve raw logs and emit a per-run JSON receipt with tc_id, run_id, source_sha256, exit_code, log_file and log_sha256. A baseline receipt also has dut_sha256, build_sha256, configuration, seed, waveforms (capture paths to hashes) and per-check checks (check_id, status, observations). A controlled negative receipt records termination = check_failure and failed_check_id, and binds the attempt to baseline_dut_sha256 and baseline_run_id. Use result.receipt and result.receipt_sha256 under sim_summary.tc_results for baseline receipts, and corresponding fields under testcase_quality.cases[].fault_evidence for negative receipts. Keep both raw logs. The testbench reports check activity during execution and the runner preserves the actual process exit status. Summaries cannot substitute for run receipts. Complete the quality, waveform and engineer review fields in the report schema.
+
+Save the readiness hash as metadata.approved_evidence_sha256 only upon explicit sign-off, then run delivery. The checker compares records, paths, hashes and counts. It cannot establish whether evidence was deliberately fabricated, a checker is semantically correct or a reviewer actually inspected a waveform. Before sign-off the engineer verifies the original logs, waveform content and reported scope. A current report is mandatory for delivery. Historical reports remain readable as archives.

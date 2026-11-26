@@ -37,3 +37,5 @@ Use this command after the approved baseline simulation and before Gate 5 when t
 - Report the final measured result, target status, all generated testcase paths, and the Makefile targets the user can run to reproduce compile, regression, and coverage.
 
 Keep structural diagnosis separate from authoring. Pass specification-backed obligations to a clean VER-02 authoring context. Apply VER-14 and VER-16 to VER-18 to closure cases. Report structural hits separately from functional credit and submit new evidence for engineer review. See spec_template/VLSIT_Verification_Rule.md.
+
+After changing the selected cases or evidence, invalidate any Gate 5 approval in both the verification report and RTM. Reconcile base and coverage-closure evidence using the shared Gate 5 checker.

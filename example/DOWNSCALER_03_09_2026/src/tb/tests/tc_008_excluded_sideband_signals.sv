@@ -4,6 +4,6 @@
 //              list itself (successful elaboration/compile of the DUT with
 //              only the basic AXI4-Stream signal set IS the verification).
 task automatic tc_008_excluded_sideband_signals();
-  $display("[PASS] TC-008 excluded_sideband_signals (structural — verified via DUT elaboration, no TSTRB/TUSER/TID/TDEST ports exist)");
-  tb_pass_count++;
+  $display("[REVIEW] TC-008: structural review required; a named-port instance does not rule out extra DUT ports");
+  tb_unchecked_count++;
 endtask

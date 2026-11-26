@@ -22,4 +22,6 @@ Write the design HDS as the authoritative Markdown file `spec/VLSIT_<DESIGN_FUNC
 
 Write equations as TeX math in Markdown: `$...$` for inline equations and `$$...$$` on separate lines for display equations. For example, write `$f_{out}=f_{clk}/N$` inline. For a display equation, place `$$` on its own line before and after `T_{frame}=N_{cycles}/f_{clk}`. Keep display equations outside Markdown tables. Store figures beside the HDS under `spec/figures/` and link them with relative Markdown image paths. The `.md` remains the editable source; DOCX/PDF are generated later from approved final documentation.
 
+Before presenting the HDS for approval, reconcile the numbered 11.2 subsections with the feature/profile tables and CSR workbook. Verify that each table has six columns, each supplied action is supported, and overview step IDs and optional branches agree with the Mermaid flowchart. Identify DMA, interrupt and other platform-owned actions separately. Record unsupported paths, designer-approved mode shortfalls and unresolved behavior explicitly. The bundled example illustrates structure and cannot substitute for another IP specification.
+
 Review the draft with the user, apply corrections, and obtain explicit approval before Gate 1 parsing. Report the path and unresolved items. Do not create RTL, SVA, or a testbench in this phase.

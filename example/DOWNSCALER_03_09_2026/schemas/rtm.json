@@ -6,7 +6,12 @@
     "vcs_compile": "pass",
     "vcs_run_with_tb": "pass — 0 assertion failures, 2 cover properties matched (26, 22 hits)",
     "phase": 5,
-    "gate_5_approved": true,
+    "gate_5_approved": false,
+    "gate_3a_approved": true,
+    "gate_3a_at": "2026-11-26T00:34:39+07:00",
+    "gate_3b_approved": false,
+    "gate_3b_review_packet": "docs/gate3b_assertion_review.md",
+    "current_gate_note": "Older VCS and requirement approvals are historical. The current contract has Gate 3a approval. Gate 3b and Gate 5 remain pending.",
     "vcs_sim_run_with_tb": "pass — 12/12 TC, 0 SVA violations, 2 cover matched",
     "updated_at": "2026-09-03T20:35:57+07:00",
     "update_note": "Bổ sung SVA cho REQ-008 (S_AXIS no-X check) và REQ-009 (M_AXIS no-X check) theo yêu cầu người dùng — REQ-012 không thể có SVA (không thể assert 'port không tồn tại')."

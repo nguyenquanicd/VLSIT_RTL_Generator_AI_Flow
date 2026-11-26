@@ -21,3 +21,5 @@ Accept a specification path, --describe to invoke /spec_writer, or --from <phase
 Create or reuse one design-root Makefile during preflight. All lint, synthesis, contract-shell compilation, DUT compilation, test execution, regression, mutation, and coverage commands belong in documented recipes. Save every generated test case and execution log. Make help explains targets, tools, versions, inputs, and outputs; make -n shows commands.
 
 Report progress after each phase. Never represent an unavailable, skipped, or failed check as a pass. Do not automatically sign Gate 1, Gate 3a, Gate 3b, or Gate 5. Do not proceed past unresolved technical ambiguities or revision mismatches. Use .agents/skills/decision_prompt_standard.md for every choice.
+
+On resume, rerun the same gate checker used by the individual commands before reusing Gate 4 or Gate 5 evidence. A historical approval flag is insufficient. Clear stale approval and return to the affected gate.

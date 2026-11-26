@@ -37,3 +37,5 @@ Initialize or reuse one design-root Makefile before either branch runs; each bra
 The integration adapter maps the approved logical interface to the DUT after both branches have artifacts. RTL may be inspected only for interface conformance and connectivity. A missing/mismatched port or parameter is an integration failure; do not modify the contract, testbench, SVA, or oracle to match RTL. Keep one design-root Makefile and extend it for all EDA and verification commands.
 
 Apply VER-01 to VER-03. Record the primary functions and specification-backed interaction obligations in the contract for Gate 4. See spec_template/VLSIT_Verification_Rule.md.
+
+Store primary_functions as an array of stable unique function IDs at the contract root. Include the corresponding specification references in the requirement records.

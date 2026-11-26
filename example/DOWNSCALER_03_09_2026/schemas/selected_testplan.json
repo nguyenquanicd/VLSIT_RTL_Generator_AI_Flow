@@ -1,45 +1,1950 @@
 {
   "metadata": {
+    "quality_policy_version": 2,
     "phase": 4,
     "ip_name": "axi_downscaler",
+    "spec_path": "spec/axi_downscaler_spec.md",
     "gate_4_approved": true,
-    "approved_at": "2026-09-02T23:04:39+07:00"
+    "approved_at": "2026-11-26T07:26:25+07:00",
+    "approved_baseline_sha256": "ebb03fa26ecdd0db91b35949c675a56a6198232e90335bd390344754268f47a5",
+    "approval_note": "Explicit designer approval of the reviewed Gate 4 baseline."
+  },
+  "primary_functions": [
+    "beat_order",
+    "buffer_backpressure",
+    "byte_qualifiers",
+    "error_signaling",
+    "handshake",
+    "packet_boundary",
+    "reset",
+    "width_conversion"
+  ],
+  "baseline_inputs": {
+    "spec/axi_downscaler_spec.md": "558d8b95c031db6aaa9d036bbdcfc8cd0b4db8cb4f5b6f77e8e3506d45fe68b3",
+    "schemas/final_config.json": "19b6199c46302e191285852c3f2df3654d11f89eccf111b3ebca6ac1a145782a",
+    "schemas/structured_spec.json": "edb15e9e6b830ab58df3c4d6408a45e901fa9b05d99884b33616ee0151d96c08",
+    "schemas/verification_contract.json": "38554afbcc1fe24ac855a73e35e2c6916574fc40a033fe46c01ce474bf6f2b09",
+    "src/tb/integrated/dispatch.svh": "e127982cbb29996a626070d21c609a000fba96e53f10050c1558c7d359670c1c",
+    "src/tb/integrated/int_001.svh": "a8b52d59a4e67d36790db320abf4712cc6cf165bbf8c01216d7d43d7213e1e7e",
+    "src/tb/integrated/int_002.svh": "159bee8c1a8bc16446eb5af8efaa6581b2cf15b34015431f71b6e1d3ac970101",
+    "src/tb/integrated/int_003.svh": "06e34deaaf386ca00982c0333c7ca1c8a32c196a020843b1294fc19b1c24f3cf",
+    "src/tb/integrated/int_004.svh": "dc1b60a662d0977d3778d9ef4e833dfc8315b950f4cccc77789a55110613eef3",
+    "src/tb/integrated/int_005.svh": "a371155071a145afdb56aa3a6a35f835251a1319ccf08df31ec3649a9d5f4aa7",
+    "src/tb/integrated/int_006.svh": "6d355d45c7a1ec5c47794364c8f90a3ba30cb7c4e0cb82ba14070f57eb941380",
+    "src/tb/integrated/int_007.svh": "071cb125844ae7a820ac67a55c1e07cafabb8158a5543464096f6d5e563cb23a",
+    "src/tb/integrated/int_008.svh": "515750c0132ebbeb35300b19a29c3f763933a3652cfad93b8608b36efa8b880a",
+    "src/tb/integrated/int_009.svh": "c581d831e6cafc5f495f587498887ce94d13e9822668986f0b520ec7418e2d0c",
+    "src/tb/integrated/int_010.svh": "5066ca7be723e94e01e2d205474a45be4da3db8a4351c7e1422c1b71c57c1d76",
+    "Makefile": "70da47d5ed25df1af2db758a32c00e36077faf24f49fe942deaf61ddd16983c1",
+    "src/tb/integrated/axi_downscaler_integrated_tb.sv": "246993f72e984a3ce99560be6e1c97c4cee011d18f92aa87a9505b0713c7c9fe",
+    "src/tb/axi_downscaler_spec_shell.sv": "349088732814bb79da9bce1ca675f8877cabeef90400b4616c1a656ef9014e31"
   },
   "test_cases": [
-    { "tc_id": "TC-001", "name": "reset_default_state",       "req_ids": ["REQ-011"],                                   "selected": true, "conditional_param": null, "file": "src/tb/tests/tc_001_reset_default_state.sv",       "compile_status": "pass", "sim_status": "PASS" },
-    { "tc_id": "TC-002", "name": "basic_downscale_transfer",   "req_ids": ["REQ-001","REQ-002","REQ-003","REQ-008","REQ-009"], "selected": true, "conditional_param": null, "file": "src/tb/tests/tc_002_basic_downscale_transfer.sv",  "compile_status": "pass", "sim_status": "PASS" },
-    { "tc_id": "TC-003", "name": "back_to_back_throughput",    "req_ids": ["REQ-001","REQ-014"],                         "selected": true, "conditional_param": null, "file": "src/tb/tests/tc_003_back_to_back_throughput.sv",   "compile_status": "pass", "sim_status": "PASS", "note": "Ban đầu FAIL, phát hiện gap-cycle bug trong axi_downscaler_width_split.sv FSM (REQ-014 vi phạm) — đã sửa RTL (chained-accept) và re-synth, giờ PASS." },
-    { "tc_id": "TC-004", "name": "m_axis_handshake_stall",     "req_ids": ["REQ-007"],                                   "selected": true, "conditional_param": null, "file": "src/tb/tests/tc_004_m_axis_handshake_stall.sv",    "compile_status": "pass", "sim_status": "PASS" },
-    { "tc_id": "TC-005", "name": "fifo_backpressure",          "req_ids": ["REQ-004"],                                   "selected": true, "conditional_param": null, "file": "src/tb/tests/tc_005_fifo_backpressure.sv",         "compile_status": "pass", "sim_status": "PASS" },
-    { "tc_id": "TC-006", "name": "no_spurious_err_fifo",       "req_ids": ["REQ-005","REQ-010"],                         "selected": true, "conditional_param": null, "file": "src/tb/tests/tc_006_no_spurious_err_fifo.sv",      "compile_status": "pass", "sim_status": "PASS" },
-    { "tc_id": "TC-007", "name": "protocol_error_detect",      "req_ids": ["REQ-006","REQ-010"],                         "selected": true, "conditional_param": null, "file": "src/tb/tests/tc_007_protocol_error_detect.sv",     "compile_status": "pass", "sim_status": "PASS" },
-    { "tc_id": "TC-008", "name": "excluded_sideband_signals",  "req_ids": ["REQ-012"],                                   "selected": true, "conditional_param": null, "file": "src/tb/tests/tc_008_excluded_sideband_signals.sv", "compile_status": "pass", "sim_status": "PASS", "note": "Structural only — verified via DUT elaboration, no runtime signal check." },
-    { "tc_id": "TC-009", "name": "clock_freq_target",          "req_ids": ["REQ-013"],                                   "selected": true, "conditional_param": null, "file": "src/tb/tests/tc_009_clock_freq_target.sv",         "compile_status": "pass", "sim_status": "N/A", "note": "Requires STA against synthesized netlist — out of scope for functional simulation." },
-    { "tc_id": "TC-010", "name": "latency_measurement",        "req_ids": ["REQ-015"],                                   "selected": true, "conditional_param": null, "file": "src/tb/tests/tc_010_latency_measurement.sv",       "compile_status": "pass", "sim_status": "PASS", "note": "Soft guideline, log-only (no SVA per Gate 1 decision). Measured 2.0 cycles, within 2-4 cycle target." },
-    { "tc_id": "TC-011", "name": "width_ratio_default",        "req_ids": ["REQ-016"],                                   "selected": true, "conditional_param": null, "file": "src/tb/tests/tc_011_width_ratio_default.sv",       "compile_status": "pass", "sim_status": "PASS", "note": "Partial — only default ratio N=2 (WIDTH_IN=64/WIDTH_OUT=32) covered by this build. Other ratios need a separate parameterized regression." },
-    { "tc_id": "TC-012", "name": "bit_toggle_coverage",        "req_ids": ["REQ-001","REQ-002","REQ-003"],               "selected": true, "conditional_param": null, "file": "src/tb/tests/tc_012_bit_toggle_coverage.sv",       "compile_status": "pass", "sim_status": "PASS", "note": "Bổ sung ở Phase 5 để tăng mutation score của axi_downscaler_width_split.sv (75%→79.2%): data pattern đa dạng (all-0, all-1, walking-bit tại bit20/29) + case tlast=0." }
-  ],
-  "coverage": {
-    "total_req_ids": 16,
-    "covered_req_ids": ["REQ-001","REQ-002","REQ-003","REQ-004","REQ-005","REQ-006","REQ-007","REQ-008","REQ-009","REQ-010","REQ-011","REQ-012","REQ-013","REQ-014","REQ-015","REQ-016"],
-    "uncovered_req_ids": [],
-    "coverage_pct": 100.0,
-    "caveats": {
-      "REQ-013": "N/A trong functional sim — cần STA riêng.",
-      "REQ-015": "Soft guideline, không có hard pass/fail SVA (quyết định Gate 1).",
-      "REQ-016": "Partial — chỉ N=2 (default config); các tỷ lệ N khác cần regression riêng."
+    {
+      "tc_id": "INT-001",
+      "name": "Single packet with eager sink",
+      "file": "src/tb/integrated/int_001.svh",
+      "source_sha256": "a8b52d59a4e67d36790db320abf4712cc6cf165bbf8c01216d7d43d7213e1e7e",
+      "selected": true,
+      "test_type": "combined",
+      "software_flow": "Reset, drive 1 input words, apply source gap 0, first sink delay 0, stall period 0, keep pattern 0, and packet rule 0. Drain and compare.",
+      "functions": [
+        "beat_order",
+        "buffer_backpressure",
+        "byte_qualifiers",
+        "error_signaling",
+        "packet_boundary",
+        "reset",
+        "width_conversion"
+      ],
+      "req_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-005",
+        "REQ-006",
+        "REQ-011"
+      ],
+      "checks": [
+        {
+          "check_id": "CK-COUNT",
+          "requirement": "REQ-001",
+          "trigger": "after draining accepted input",
+          "expected": "two accepted output beats per accepted input",
+          "functions": [
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-DATA",
+          "requirement": "REQ-002",
+          "trigger": "at each output handshake",
+          "expected": "correct LSB-first bytes qualified by TKEEP",
+          "functions": [
+            "beat_order",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-LAST",
+          "requirement": "REQ-003",
+          "trigger": "at each output handshake",
+          "expected": "TLAST only on the final slice of a terminating input",
+          "functions": [
+            "packet_boundary",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-KEEP",
+          "requirement": "REQ-001",
+          "trigger": "at each output handshake",
+          "expected": "input byte qualifiers preserved per slice",
+          "functions": [
+            "byte_qualifiers",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-FIFO",
+          "requirement": "REQ-005",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no spurious FIFO error",
+          "functions": [
+            "error_signaling",
+            "buffer_backpressure"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-RESET",
+          "requirement": "REQ-011",
+          "trigger": "after reset before any input",
+          "expected": "output valid low",
+          "functions": [
+            "reset"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-PROTO",
+          "requirement": "REQ-006",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no warning for nonempty or idle inputs",
+          "functions": [
+            "error_signaling"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        }
+      ],
+      "interaction_check_id": "CK-LAST"
+    },
+    {
+      "tc_id": "INT-002",
+      "name": "Multi-word packet with source gaps",
+      "file": "src/tb/integrated/int_002.svh",
+      "source_sha256": "159bee8c1a8bc16446eb5af8efaa6581b2cf15b34015431f71b6e1d3ac970101",
+      "selected": true,
+      "test_type": "combined",
+      "software_flow": "Reset, drive 4 input words, apply source gap 2, first sink delay 0, stall period 0, keep pattern 0, and packet rule 1. Drain and compare.",
+      "functions": [
+        "beat_order",
+        "buffer_backpressure",
+        "byte_qualifiers",
+        "error_signaling",
+        "packet_boundary",
+        "reset",
+        "width_conversion"
+      ],
+      "req_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-005",
+        "REQ-006",
+        "REQ-011"
+      ],
+      "checks": [
+        {
+          "check_id": "CK-COUNT",
+          "requirement": "REQ-001",
+          "trigger": "after draining accepted input",
+          "expected": "two accepted output beats per accepted input",
+          "functions": [
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-DATA",
+          "requirement": "REQ-002",
+          "trigger": "at each output handshake",
+          "expected": "correct LSB-first bytes qualified by TKEEP",
+          "functions": [
+            "beat_order",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-LAST",
+          "requirement": "REQ-003",
+          "trigger": "at each output handshake",
+          "expected": "TLAST only on the final slice of a terminating input",
+          "functions": [
+            "packet_boundary",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-KEEP",
+          "requirement": "REQ-001",
+          "trigger": "at each output handshake",
+          "expected": "input byte qualifiers preserved per slice",
+          "functions": [
+            "byte_qualifiers",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-FIFO",
+          "requirement": "REQ-005",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no spurious FIFO error",
+          "functions": [
+            "error_signaling",
+            "buffer_backpressure"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-RESET",
+          "requirement": "REQ-011",
+          "trigger": "after reset before any input",
+          "expected": "output valid low",
+          "functions": [
+            "reset"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-PROTO",
+          "requirement": "REQ-006",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no warning for nonempty or idle inputs",
+          "functions": [
+            "error_signaling"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        }
+      ],
+      "interaction_check_id": "CK-LAST"
+    },
+    {
+      "tc_id": "INT-003",
+      "name": "Successive independent packets",
+      "file": "src/tb/integrated/int_003.svh",
+      "source_sha256": "06e34deaaf386ca00982c0333c7ca1c8a32c196a020843b1294fc19b1c24f3cf",
+      "selected": true,
+      "test_type": "combined",
+      "software_flow": "Reset, drive 5 input words, apply source gap 0, first sink delay 0, stall period 0, keep pattern 0, and packet rule 0. Drain and compare.",
+      "functions": [
+        "beat_order",
+        "buffer_backpressure",
+        "byte_qualifiers",
+        "error_signaling",
+        "packet_boundary",
+        "reset",
+        "width_conversion"
+      ],
+      "req_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-005",
+        "REQ-006",
+        "REQ-011"
+      ],
+      "checks": [
+        {
+          "check_id": "CK-COUNT",
+          "requirement": "REQ-001",
+          "trigger": "after draining accepted input",
+          "expected": "two accepted output beats per accepted input",
+          "functions": [
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-DATA",
+          "requirement": "REQ-002",
+          "trigger": "at each output handshake",
+          "expected": "correct LSB-first bytes qualified by TKEEP",
+          "functions": [
+            "beat_order",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-LAST",
+          "requirement": "REQ-003",
+          "trigger": "at each output handshake",
+          "expected": "TLAST only on the final slice of a terminating input",
+          "functions": [
+            "packet_boundary",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-KEEP",
+          "requirement": "REQ-001",
+          "trigger": "at each output handshake",
+          "expected": "input byte qualifiers preserved per slice",
+          "functions": [
+            "byte_qualifiers",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-FIFO",
+          "requirement": "REQ-005",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no spurious FIFO error",
+          "functions": [
+            "error_signaling",
+            "buffer_backpressure"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-RESET",
+          "requirement": "REQ-011",
+          "trigger": "after reset before any input",
+          "expected": "output valid low",
+          "functions": [
+            "reset"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-PROTO",
+          "requirement": "REQ-006",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no warning for nonempty or idle inputs",
+          "functions": [
+            "error_signaling"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        }
+      ],
+      "interaction_check_id": "CK-LAST"
+    },
+    {
+      "tc_id": "INT-004",
+      "name": "Partial last word with delayed sink",
+      "file": "src/tb/integrated/int_004.svh",
+      "source_sha256": "dc1b60a662d0977d3778d9ef4e833dfc8315b950f4cccc77789a55110613eef3",
+      "selected": true,
+      "test_type": "combined",
+      "software_flow": "Reset, drive 3 input words, apply source gap 0, first sink delay 7, stall period 0, keep pattern 1, and packet rule 1. Drain and compare.",
+      "functions": [
+        "beat_order",
+        "buffer_backpressure",
+        "byte_qualifiers",
+        "error_signaling",
+        "handshake",
+        "packet_boundary",
+        "reset",
+        "width_conversion"
+      ],
+      "req_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-011"
+      ],
+      "checks": [
+        {
+          "check_id": "CK-COUNT",
+          "requirement": "REQ-001",
+          "trigger": "after draining accepted input",
+          "expected": "two accepted output beats per accepted input",
+          "functions": [
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-DATA",
+          "requirement": "REQ-002",
+          "trigger": "at each output handshake",
+          "expected": "correct LSB-first bytes qualified by TKEEP",
+          "functions": [
+            "beat_order",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-LAST",
+          "requirement": "REQ-003",
+          "trigger": "at each output handshake",
+          "expected": "TLAST only on the final slice of a terminating input",
+          "functions": [
+            "packet_boundary",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-KEEP",
+          "requirement": "REQ-001",
+          "trigger": "at each output handshake",
+          "expected": "input byte qualifiers preserved per slice",
+          "functions": [
+            "byte_qualifiers",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-FIFO",
+          "requirement": "REQ-005",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no spurious FIFO error",
+          "functions": [
+            "error_signaling",
+            "buffer_backpressure"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-RESET",
+          "requirement": "REQ-011",
+          "trigger": "after reset before any input",
+          "expected": "output valid low",
+          "functions": [
+            "reset"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-PROTO",
+          "requirement": "REQ-006",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no warning for nonempty or idle inputs",
+          "functions": [
+            "error_signaling"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-HOLD",
+          "requirement": "REQ-007",
+          "trigger": "after a stalled valid output",
+          "expected": "valid, data, keep and last stable",
+          "functions": [
+            "handshake"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        }
+      ],
+      "interaction_check_id": "CK-LAST"
+    },
+    {
+      "tc_id": "INT-005",
+      "name": "Sparse byte qualifiers with periodic sink stalls",
+      "file": "src/tb/integrated/int_005.svh",
+      "source_sha256": "a371155071a145afdb56aa3a6a35f835251a1319ccf08df31ec3649a9d5f4aa7",
+      "selected": true,
+      "test_type": "combined",
+      "software_flow": "Reset, drive 5 input words, apply source gap 0, first sink delay 0, stall period 4, keep pattern 2, and packet rule 0. Drain and compare.",
+      "functions": [
+        "beat_order",
+        "buffer_backpressure",
+        "byte_qualifiers",
+        "error_signaling",
+        "handshake",
+        "packet_boundary",
+        "reset",
+        "width_conversion"
+      ],
+      "req_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-011"
+      ],
+      "checks": [
+        {
+          "check_id": "CK-COUNT",
+          "requirement": "REQ-001",
+          "trigger": "after draining accepted input",
+          "expected": "two accepted output beats per accepted input",
+          "functions": [
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-DATA",
+          "requirement": "REQ-002",
+          "trigger": "at each output handshake",
+          "expected": "correct LSB-first bytes qualified by TKEEP",
+          "functions": [
+            "beat_order",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-LAST",
+          "requirement": "REQ-003",
+          "trigger": "at each output handshake",
+          "expected": "TLAST only on the final slice of a terminating input",
+          "functions": [
+            "packet_boundary",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-KEEP",
+          "requirement": "REQ-001",
+          "trigger": "at each output handshake",
+          "expected": "input byte qualifiers preserved per slice",
+          "functions": [
+            "byte_qualifiers",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-FIFO",
+          "requirement": "REQ-005",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no spurious FIFO error",
+          "functions": [
+            "error_signaling",
+            "buffer_backpressure"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-RESET",
+          "requirement": "REQ-011",
+          "trigger": "after reset before any input",
+          "expected": "output valid low",
+          "functions": [
+            "reset"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-PROTO",
+          "requirement": "REQ-006",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no warning for nonempty or idle inputs",
+          "functions": [
+            "error_signaling"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-HOLD",
+          "requirement": "REQ-007",
+          "trigger": "after a stalled valid output",
+          "expected": "valid, data, keep and last stable",
+          "functions": [
+            "handshake"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        }
+      ],
+      "interaction_check_id": "CK-LAST"
+    },
+    {
+      "tc_id": "INT-006",
+      "name": "FIFO saturation and ordered recovery",
+      "file": "src/tb/integrated/int_006.svh",
+      "source_sha256": "6d355d45c7a1ec5c47794364c8f90a3ba30cb7c4e0cb82ba14070f57eb941380",
+      "selected": true,
+      "test_type": "combined",
+      "software_flow": "Reset, drive 14 input words, apply source gap 0, first sink delay 60, stall period 0, keep pattern 0, and packet rule 1. Drain and compare.",
+      "functions": [
+        "beat_order",
+        "buffer_backpressure",
+        "byte_qualifiers",
+        "error_signaling",
+        "handshake",
+        "packet_boundary",
+        "reset",
+        "width_conversion"
+      ],
+      "req_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-011"
+      ],
+      "checks": [
+        {
+          "check_id": "CK-COUNT",
+          "requirement": "REQ-001",
+          "trigger": "after draining accepted input",
+          "expected": "two accepted output beats per accepted input",
+          "functions": [
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-DATA",
+          "requirement": "REQ-002",
+          "trigger": "at each output handshake",
+          "expected": "correct LSB-first bytes qualified by TKEEP",
+          "functions": [
+            "beat_order",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-LAST",
+          "requirement": "REQ-003",
+          "trigger": "at each output handshake",
+          "expected": "TLAST only on the final slice of a terminating input",
+          "functions": [
+            "packet_boundary",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-KEEP",
+          "requirement": "REQ-001",
+          "trigger": "at each output handshake",
+          "expected": "input byte qualifiers preserved per slice",
+          "functions": [
+            "byte_qualifiers",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-FIFO",
+          "requirement": "REQ-005",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no spurious FIFO error",
+          "functions": [
+            "error_signaling",
+            "buffer_backpressure"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-RESET",
+          "requirement": "REQ-011",
+          "trigger": "after reset before any input",
+          "expected": "output valid low",
+          "functions": [
+            "reset"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-PROTO",
+          "requirement": "REQ-006",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no warning for nonempty or idle inputs",
+          "functions": [
+            "error_signaling"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-HOLD",
+          "requirement": "REQ-007",
+          "trigger": "after a stalled valid output",
+          "expected": "valid, data, keep and last stable",
+          "functions": [
+            "handshake"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-PRESSURE",
+          "requirement": "REQ-004",
+          "trigger": "under extended output stall",
+          "expected": "three consecutive cycles of input backpressure",
+          "functions": [
+            "buffer_backpressure",
+            "handshake"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        }
+      ],
+      "interaction_check_id": "CK-LAST"
+    },
+    {
+      "tc_id": "INT-007",
+      "name": "Source gaps and independent sink stalls",
+      "file": "src/tb/integrated/int_007.svh",
+      "source_sha256": "071cb125844ae7a820ac67a55c1e07cafabb8158a5543464096f6d5e563cb23a",
+      "selected": true,
+      "test_type": "combined",
+      "software_flow": "Reset, drive 6 input words, apply source gap 2, first sink delay 3, stall period 5, keep pattern 0, and packet rule 2. Drain and compare.",
+      "functions": [
+        "beat_order",
+        "buffer_backpressure",
+        "byte_qualifiers",
+        "error_signaling",
+        "handshake",
+        "packet_boundary",
+        "reset",
+        "width_conversion"
+      ],
+      "req_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-011"
+      ],
+      "checks": [
+        {
+          "check_id": "CK-COUNT",
+          "requirement": "REQ-001",
+          "trigger": "after draining accepted input",
+          "expected": "two accepted output beats per accepted input",
+          "functions": [
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-DATA",
+          "requirement": "REQ-002",
+          "trigger": "at each output handshake",
+          "expected": "correct LSB-first bytes qualified by TKEEP",
+          "functions": [
+            "beat_order",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-LAST",
+          "requirement": "REQ-003",
+          "trigger": "at each output handshake",
+          "expected": "TLAST only on the final slice of a terminating input",
+          "functions": [
+            "packet_boundary",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-KEEP",
+          "requirement": "REQ-001",
+          "trigger": "at each output handshake",
+          "expected": "input byte qualifiers preserved per slice",
+          "functions": [
+            "byte_qualifiers",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-FIFO",
+          "requirement": "REQ-005",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no spurious FIFO error",
+          "functions": [
+            "error_signaling",
+            "buffer_backpressure"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-RESET",
+          "requirement": "REQ-011",
+          "trigger": "after reset before any input",
+          "expected": "output valid low",
+          "functions": [
+            "reset"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-PROTO",
+          "requirement": "REQ-006",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no warning for nonempty or idle inputs",
+          "functions": [
+            "error_signaling"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-HOLD",
+          "requirement": "REQ-007",
+          "trigger": "after a stalled valid output",
+          "expected": "valid, data, keep and last stable",
+          "functions": [
+            "handshake"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        }
+      ],
+      "interaction_check_id": "CK-LAST"
+    },
+    {
+      "tc_id": "INT-008",
+      "name": "Continuous full-rate output",
+      "file": "src/tb/integrated/int_008.svh",
+      "source_sha256": "515750c0132ebbeb35300b19a29c3f763933a3652cfad93b8608b36efa8b880a",
+      "selected": true,
+      "test_type": "combined",
+      "software_flow": "Reset, drive 16 input words, apply source gap 0, first sink delay 0, stall period 0, keep pattern 0, and packet rule 1. Drain and compare.",
+      "functions": [
+        "beat_order",
+        "buffer_backpressure",
+        "byte_qualifiers",
+        "error_signaling",
+        "handshake",
+        "packet_boundary",
+        "reset",
+        "width_conversion"
+      ],
+      "req_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-005",
+        "REQ-006",
+        "REQ-011",
+        "REQ-014"
+      ],
+      "checks": [
+        {
+          "check_id": "CK-COUNT",
+          "requirement": "REQ-001",
+          "trigger": "after draining accepted input",
+          "expected": "two accepted output beats per accepted input",
+          "functions": [
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-DATA",
+          "requirement": "REQ-002",
+          "trigger": "at each output handshake",
+          "expected": "correct LSB-first bytes qualified by TKEEP",
+          "functions": [
+            "beat_order",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-LAST",
+          "requirement": "REQ-003",
+          "trigger": "at each output handshake",
+          "expected": "TLAST only on the final slice of a terminating input",
+          "functions": [
+            "packet_boundary",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-KEEP",
+          "requirement": "REQ-001",
+          "trigger": "at each output handshake",
+          "expected": "input byte qualifiers preserved per slice",
+          "functions": [
+            "byte_qualifiers",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-FIFO",
+          "requirement": "REQ-005",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no spurious FIFO error",
+          "functions": [
+            "error_signaling",
+            "buffer_backpressure"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-RESET",
+          "requirement": "REQ-011",
+          "trigger": "after reset before any input",
+          "expected": "output valid low",
+          "functions": [
+            "reset"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-PROTO",
+          "requirement": "REQ-006",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no warning for nonempty or idle inputs",
+          "functions": [
+            "error_signaling"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-RATE",
+          "requirement": "REQ-014",
+          "trigger": "inside sustained output stream",
+          "expected": "consecutive accepted output beats",
+          "functions": [
+            "handshake",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        }
+      ],
+      "interaction_check_id": "CK-LAST"
+    },
+    {
+      "tc_id": "INT-009",
+      "name": "Fresh operation after a reset between packets",
+      "file": "src/tb/integrated/int_009.svh",
+      "source_sha256": "c581d831e6cafc5f495f587498887ce94d13e9822668986f0b520ec7418e2d0c",
+      "selected": true,
+      "test_type": "combined",
+      "software_flow": "Complete one full packet and reset. Reset, drive 1 input words, apply source gap 0, first sink delay 0, stall period 0, keep pattern 1, and packet rule 0. Drain and compare.",
+      "functions": [
+        "beat_order",
+        "buffer_backpressure",
+        "byte_qualifiers",
+        "error_signaling",
+        "packet_boundary",
+        "reset",
+        "width_conversion"
+      ],
+      "req_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-005",
+        "REQ-006",
+        "REQ-011"
+      ],
+      "checks": [
+        {
+          "check_id": "CK-COUNT",
+          "requirement": "REQ-001",
+          "trigger": "after draining accepted input",
+          "expected": "two accepted output beats per accepted input",
+          "functions": [
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-DATA",
+          "requirement": "REQ-002",
+          "trigger": "at each output handshake",
+          "expected": "correct LSB-first bytes qualified by TKEEP",
+          "functions": [
+            "beat_order",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-LAST",
+          "requirement": "REQ-003",
+          "trigger": "at each output handshake",
+          "expected": "TLAST only on the final slice of a terminating input",
+          "functions": [
+            "packet_boundary",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-KEEP",
+          "requirement": "REQ-001",
+          "trigger": "at each output handshake",
+          "expected": "input byte qualifiers preserved per slice",
+          "functions": [
+            "byte_qualifiers",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-FIFO",
+          "requirement": "REQ-005",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no spurious FIFO error",
+          "functions": [
+            "error_signaling",
+            "buffer_backpressure"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-RESET",
+          "requirement": "REQ-011",
+          "trigger": "after reset before any input",
+          "expected": "output valid low",
+          "functions": [
+            "reset"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-PROTO",
+          "requirement": "REQ-006",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no warning for nonempty or idle inputs",
+          "functions": [
+            "error_signaling"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        }
+      ],
+      "interaction_check_id": "CK-LAST"
+    },
+    {
+      "tc_id": "INT-010",
+      "name": "Accepted empty transfers through backpressure",
+      "file": "src/tb/integrated/int_010.svh",
+      "source_sha256": "5066ca7be723e94e01e2d205474a45be4da3db8a4351c7e1422c1b71c57c1d76",
+      "selected": true,
+      "test_type": "combined",
+      "software_flow": "Send two empty beats with TLAST=0 then 1; drain them. Send 14 empty beats with the sink initially stalled; hold the pending input until accepted and drain both slices per input. Send two nonempty beats without reset.",
+      "functions": [
+        "beat_order",
+        "buffer_backpressure",
+        "byte_qualifiers",
+        "error_signaling",
+        "handshake",
+        "packet_boundary",
+        "reset",
+        "width_conversion"
+      ],
+      "req_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-011"
+      ],
+      "checks": [
+        {
+          "check_id": "CK-COUNT",
+          "requirement": "REQ-001",
+          "trigger": "after draining accepted input",
+          "expected": "two accepted output beats per accepted input",
+          "functions": [
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-DATA",
+          "requirement": "REQ-002",
+          "trigger": "at each output handshake",
+          "expected": "correct LSB-first bytes qualified by TKEEP",
+          "functions": [
+            "beat_order",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-LAST",
+          "requirement": "REQ-003",
+          "trigger": "at each output handshake",
+          "expected": "TLAST only on the final slice of a terminating input",
+          "functions": [
+            "packet_boundary",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-KEEP",
+          "requirement": "REQ-006",
+          "trigger": "at each output handshake",
+          "expected": "two zero-keep slices for each accepted empty input",
+          "functions": [
+            "byte_qualifiers",
+            "width_conversion"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-FIFO",
+          "requirement": "REQ-005",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no spurious FIFO error",
+          "functions": [
+            "error_signaling",
+            "buffer_backpressure"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-RESET",
+          "requirement": "REQ-011",
+          "trigger": "after reset before any input",
+          "expected": "output valid low",
+          "functions": [
+            "reset"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-PROTO",
+          "requirement": "REQ-006",
+          "trigger": "on each legal traffic cycle",
+          "expected": "no warning for nonempty or idle inputs",
+          "functions": [
+            "error_signaling"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-HOLD",
+          "requirement": "REQ-007",
+          "trigger": "after a stalled output",
+          "expected": "valid and qualified payload stable",
+          "functions": [
+            "handshake"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-PRESSURE",
+          "requirement": "REQ-004",
+          "trigger": "while the sink is stalled",
+          "expected": "sustained input backpressure",
+          "functions": [
+            "buffer_backpressure",
+            "handshake"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-ERR-ACCEPT",
+          "requirement": "REQ-006",
+          "trigger": "empty input at VALID and READY",
+          "expected": "warning high at handshake",
+          "functions": [
+            "error_signaling",
+            "handshake"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-ERR-STALL",
+          "requirement": "REQ-006",
+          "trigger": "empty input at VALID with READY low",
+          "expected": "warning low on every stalled edge",
+          "functions": [
+            "error_signaling",
+            "handshake"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        },
+        {
+          "check_id": "CK-ERR-STALL-HIT",
+          "requirement": "REQ-006",
+          "trigger": "after the pressure phase",
+          "expected": "at least one stalled empty input was observed",
+          "functions": [
+            "error_signaling",
+            "handshake"
+          ],
+          "checker": "spec_scoreboard",
+          "deadline": "512 cycles",
+          "failure": "Mismatch or zero observations"
+        }
+      ],
+      "interaction_check_id": "CK-LAST"
     }
+  ],
+  "risk_ranked_testcase_ids": [
+    "INT-006",
+    "INT-010",
+    "INT-005",
+    "INT-008",
+    "INT-009",
+    "INT-004",
+    "INT-007",
+    "INT-002",
+    "INT-003",
+    "INT-001"
+  ],
+  "function_to_test_to_check": {
+    "beat_order": [
+      {
+        "tc_id": "INT-001",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-002",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-003",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-004",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-005",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-006",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-007",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-008",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-009",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-DATA"
+      }
+    ],
+    "buffer_backpressure": [
+      {
+        "tc_id": "INT-001",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-002",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-003",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-004",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-005",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-006",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-006",
+        "check_id": "CK-PRESSURE"
+      },
+      {
+        "tc_id": "INT-007",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-008",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-009",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-PRESSURE"
+      }
+    ],
+    "byte_qualifiers": [
+      {
+        "tc_id": "INT-001",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-002",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-003",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-004",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-005",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-006",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-007",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-008",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-009",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-KEEP"
+      }
+    ],
+    "error_signaling": [
+      {
+        "tc_id": "INT-001",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-001",
+        "check_id": "CK-PROTO"
+      },
+      {
+        "tc_id": "INT-002",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-002",
+        "check_id": "CK-PROTO"
+      },
+      {
+        "tc_id": "INT-003",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-003",
+        "check_id": "CK-PROTO"
+      },
+      {
+        "tc_id": "INT-004",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-004",
+        "check_id": "CK-PROTO"
+      },
+      {
+        "tc_id": "INT-005",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-005",
+        "check_id": "CK-PROTO"
+      },
+      {
+        "tc_id": "INT-006",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-006",
+        "check_id": "CK-PROTO"
+      },
+      {
+        "tc_id": "INT-007",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-007",
+        "check_id": "CK-PROTO"
+      },
+      {
+        "tc_id": "INT-008",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-008",
+        "check_id": "CK-PROTO"
+      },
+      {
+        "tc_id": "INT-009",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-009",
+        "check_id": "CK-PROTO"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-FIFO"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-PROTO"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-ERR-ACCEPT"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-ERR-STALL"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-ERR-STALL-HIT"
+      }
+    ],
+    "handshake": [
+      {
+        "tc_id": "INT-004",
+        "check_id": "CK-HOLD"
+      },
+      {
+        "tc_id": "INT-005",
+        "check_id": "CK-HOLD"
+      },
+      {
+        "tc_id": "INT-006",
+        "check_id": "CK-HOLD"
+      },
+      {
+        "tc_id": "INT-006",
+        "check_id": "CK-PRESSURE"
+      },
+      {
+        "tc_id": "INT-007",
+        "check_id": "CK-HOLD"
+      },
+      {
+        "tc_id": "INT-008",
+        "check_id": "CK-RATE"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-HOLD"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-PRESSURE"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-ERR-ACCEPT"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-ERR-STALL"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-ERR-STALL-HIT"
+      }
+    ],
+    "packet_boundary": [
+      {
+        "tc_id": "INT-001",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-002",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-003",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-004",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-005",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-006",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-007",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-008",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-009",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-LAST"
+      }
+    ],
+    "reset": [
+      {
+        "tc_id": "INT-001",
+        "check_id": "CK-RESET"
+      },
+      {
+        "tc_id": "INT-002",
+        "check_id": "CK-RESET"
+      },
+      {
+        "tc_id": "INT-003",
+        "check_id": "CK-RESET"
+      },
+      {
+        "tc_id": "INT-004",
+        "check_id": "CK-RESET"
+      },
+      {
+        "tc_id": "INT-005",
+        "check_id": "CK-RESET"
+      },
+      {
+        "tc_id": "INT-006",
+        "check_id": "CK-RESET"
+      },
+      {
+        "tc_id": "INT-007",
+        "check_id": "CK-RESET"
+      },
+      {
+        "tc_id": "INT-008",
+        "check_id": "CK-RESET"
+      },
+      {
+        "tc_id": "INT-009",
+        "check_id": "CK-RESET"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-RESET"
+      }
+    ],
+    "width_conversion": [
+      {
+        "tc_id": "INT-001",
+        "check_id": "CK-COUNT"
+      },
+      {
+        "tc_id": "INT-001",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-001",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-001",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-002",
+        "check_id": "CK-COUNT"
+      },
+      {
+        "tc_id": "INT-002",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-002",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-002",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-003",
+        "check_id": "CK-COUNT"
+      },
+      {
+        "tc_id": "INT-003",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-003",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-003",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-004",
+        "check_id": "CK-COUNT"
+      },
+      {
+        "tc_id": "INT-004",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-004",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-004",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-005",
+        "check_id": "CK-COUNT"
+      },
+      {
+        "tc_id": "INT-005",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-005",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-005",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-006",
+        "check_id": "CK-COUNT"
+      },
+      {
+        "tc_id": "INT-006",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-006",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-006",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-007",
+        "check_id": "CK-COUNT"
+      },
+      {
+        "tc_id": "INT-007",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-007",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-007",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-008",
+        "check_id": "CK-COUNT"
+      },
+      {
+        "tc_id": "INT-008",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-008",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-008",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-008",
+        "check_id": "CK-RATE"
+      },
+      {
+        "tc_id": "INT-009",
+        "check_id": "CK-COUNT"
+      },
+      {
+        "tc_id": "INT-009",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-009",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-009",
+        "check_id": "CK-KEEP"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-COUNT"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-DATA"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-LAST"
+      },
+      {
+        "tc_id": "INT-010",
+        "check_id": "CK-KEEP"
+      }
+    ]
   },
+  "exclusions": [
+    "REQ-005 tests absence of spurious FIFO error in legal traffic only. Reachability of actual overflow or underflow is unresolved.",
+    "REQ-008 to REQ-010 and REQ-012 require interface review, including absence of optional sidebands.",
+    "REQ-013 needs static timing analysis. REQ-015 is advisory. REQ-016 needs additional width configurations.",
+    "Gate 3a contract, Gate 3b properties and Gate 4 plan require review. These simulations are diagnostic.",
+    "Reset deassertion timing and reset with an outstanding packet still need a dedicated compliant testcase."
+  ],
   "compile_check": {
-    "tool": "VCS ${VCS_VERSION}",
     "status": "pass",
-    "error_count": 0
-  },
-  "simulation_check": {
-    "total_tc_run": 12,
-    "pass": 11,
-    "fail": 0,
-    "na": 1,
-    "note": "TC-009 counted as pass/N-A placeholder (không có runtime check); tất cả TC còn lại thực sự PASS qua VCS simulation."
+    "exit_code": 0,
+    "log_file": "work/integrated_audit/20261126_003511_534676/shell-compile.log",
+    "log_sha256": "20e7d4fd33edab3091bc9beeb1ad1bca5de02d897a87a3ec2036bd1b407f49b6",
+    "sources": {
+      "INT-001": "a8b52d59a4e67d36790db320abf4712cc6cf165bbf8c01216d7d43d7213e1e7e",
+      "INT-002": "159bee8c1a8bc16446eb5af8efaa6581b2cf15b34015431f71b6e1d3ac970101",
+      "INT-003": "06e34deaaf386ca00982c0333c7ca1c8a32c196a020843b1294fc19b1c24f3cf",
+      "INT-004": "dc1b60a662d0977d3778d9ef4e833dfc8315b950f4cccc77789a55110613eef3",
+      "INT-005": "a371155071a145afdb56aa3a6a35f835251a1319ccf08df31ec3649a9d5f4aa7",
+      "INT-006": "6d355d45c7a1ec5c47794364c8f90a3ba30cb7c4e0cb82ba14070f57eb941380",
+      "INT-007": "071cb125844ae7a820ac67a55c1e07cafabb8158a5543464096f6d5e563cb23a",
+      "INT-008": "515750c0132ebbeb35300b19a29c3f763933a3652cfad93b8608b36efa8b880a",
+      "INT-009": "c581d831e6cafc5f495f587498887ce94d13e9822668986f0b520ec7418e2d0c",
+      "INT-010": "5066ca7be723e94e01e2d205474a45be4da3db8a4351c7e1422c1b71c57c1d76"
+    },
+    "baseline_inputs": {
+      "spec/axi_downscaler_spec.md": "558d8b95c031db6aaa9d036bbdcfc8cd0b4db8cb4f5b6f77e8e3506d45fe68b3",
+      "schemas/final_config.json": "19b6199c46302e191285852c3f2df3654d11f89eccf111b3ebca6ac1a145782a",
+      "schemas/structured_spec.json": "edb15e9e6b830ab58df3c4d6408a45e901fa9b05d99884b33616ee0151d96c08",
+      "schemas/verification_contract.json": "38554afbcc1fe24ac855a73e35e2c6916574fc40a033fe46c01ce474bf6f2b09",
+      "src/tb/integrated/dispatch.svh": "e127982cbb29996a626070d21c609a000fba96e53f10050c1558c7d359670c1c",
+      "src/tb/integrated/int_001.svh": "a8b52d59a4e67d36790db320abf4712cc6cf165bbf8c01216d7d43d7213e1e7e",
+      "src/tb/integrated/int_002.svh": "159bee8c1a8bc16446eb5af8efaa6581b2cf15b34015431f71b6e1d3ac970101",
+      "src/tb/integrated/int_003.svh": "06e34deaaf386ca00982c0333c7ca1c8a32c196a020843b1294fc19b1c24f3cf",
+      "src/tb/integrated/int_004.svh": "dc1b60a662d0977d3778d9ef4e833dfc8315b950f4cccc77789a55110613eef3",
+      "src/tb/integrated/int_005.svh": "a371155071a145afdb56aa3a6a35f835251a1319ccf08df31ec3649a9d5f4aa7",
+      "src/tb/integrated/int_006.svh": "6d355d45c7a1ec5c47794364c8f90a3ba30cb7c4e0cb82ba14070f57eb941380",
+      "src/tb/integrated/int_007.svh": "071cb125844ae7a820ac67a55c1e07cafabb8158a5543464096f6d5e563cb23a",
+      "src/tb/integrated/int_008.svh": "515750c0132ebbeb35300b19a29c3f763933a3652cfad93b8608b36efa8b880a",
+      "src/tb/integrated/int_009.svh": "c581d831e6cafc5f495f587498887ce94d13e9822668986f0b520ec7418e2d0c",
+      "src/tb/integrated/int_010.svh": "5066ca7be723e94e01e2d205474a45be4da3db8a4351c7e1422c1b71c57c1d76",
+      "Makefile": "70da47d5ed25df1af2db758a32c00e36077faf24f49fe942deaf61ddd16983c1",
+      "src/tb/integrated/axi_downscaler_integrated_tb.sv": "246993f72e984a3ce99560be6e1c97c4cee011d18f92aa87a9505b0713c7c9fe",
+      "src/tb/axi_downscaler_spec_shell.sv": "349088732814bb79da9bce1ca675f8877cabeef90400b4616c1a656ef9014e31"
+    },
+    "scope": "Contract interface shell only; verified compilation and elaboration."
   }
 }

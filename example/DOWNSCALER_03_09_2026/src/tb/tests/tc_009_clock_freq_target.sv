@@ -5,6 +5,6 @@
 //              Logged here as N/A for this functional test suite; see
 //              schemas/synth_report.json caveat for the STA follow-up.
 task automatic tc_009_clock_freq_target();
-  $display("[N/A]  TC-009 clock_freq_target — requires STA, out of scope for functional simulation. See schemas/synth_report.json.");
-  tb_pass_count++;
+  $display("[N/A] TC-009: requires static timing analysis; no functional verdict");
+  tb_unchecked_count++;
 endtask

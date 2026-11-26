@@ -59,6 +59,18 @@
         "quality_policy_version": {
           "const": 2,
           "description": "Required by Phase 5 for new reports. Historical reports may omit this marker."
+        },
+        "approved_baseline_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "dut_manifest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approved_evidence_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
         }
       }
     },
@@ -229,6 +241,14 @@
                     ]
                   }
                 }
+              },
+              "receipt": {
+                "type": "string",
+                "minLength": 1
+              },
+              "receipt_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-fA-F]{64}$"
               }
             }
           }
@@ -1083,6 +1103,14 @@
             "injection_limitation": {
               "type": "string",
               "minLength": 1
+            },
+            "receipt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "receipt_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{64}$"
             }
           }
         },
@@ -1179,38 +1207,29 @@
       "then": {
         "required": [
           "testcase_quality"
-        ]
+        ],
+        "properties": {
+          "metadata": {
+            "required": [
+              "approved_baseline_sha256",
+              "dut_manifest",
+              "dut_sha256"
+            ]
+          }
+        }
       }
     },
     {
       "if": {
-        "allOf": [
-          {
+        "properties": {
+          "metadata": {
             "properties": {
-              "metadata": {
-                "required": [
-                  "quality_policy_version"
-                ],
-                "properties": {
-                  "quality_policy_version": {
-                    "const": 2
-                  }
-                }
-              }
-            }
-          },
-          {
-            "properties": {
-              "metadata": {
-                "properties": {
-                  "gate_5_approved": {
-                    "const": true
-                  }
-                }
+              "gate_5_approved": {
+                "const": true
               }
             }
           }
-        ]
+        }
       },
       "then": {
         "properties": {
@@ -1248,7 +1267,9 @@
                         "baseline_run_id",
                         "negative_run_id",
                         "evidence",
-                        "method"
+                        "method",
+                        "receipt",
+                        "receipt_sha256"
                       ],
                       "properties": {
                         "status": {
@@ -1296,8 +1317,60 @@
                 }
               }
             }
+          },
+          "metadata": {
+            "required": [
+              "quality_policy_version",
+              "approved_at",
+              "approved_evidence_sha256"
+            ],
+            "properties": {
+              "approved_at": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "sim_summary": {
+            "required": [
+              "tc_results"
+            ],
+            "properties": {
+              "fail": {
+                "const": 0
+              },
+              "timeout": {
+                "const": 0
+              },
+              "sva_violations": {
+                "const": 0
+              },
+              "tc_results": {
+                "minItems": 10,
+                "items": {
+                  "required": [
+                    "tc_id",
+                    "status",
+                    "receipt",
+                    "receipt_sha256",
+                    "sva_violations"
+                  ],
+                  "properties": {
+                    "status": {
+                      "const": "pass"
+                    },
+                    "sva_violations": {
+                      "const": 0
+                    }
+                  }
+                }
+              }
+            }
           }
-        }
+        },
+        "required": [
+          "testcase_quality"
+        ]
       }
     }
   ]

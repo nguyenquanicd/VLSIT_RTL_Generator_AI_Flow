@@ -4,7 +4,7 @@ After Gate 5 sign-off, create final IP documentation from approved artifacts and
 
 ## Preconditions and sources
 
-Require schemas/verification_report.json with gate_5_approved=true. Read the approved specification, schemas/final_config.json, schemas/structured_spec.json, schemas/verification_contract.json, schemas/rtm.json, schemas/selected_testplan.json, actual verification report, optional schemas/synth_report.json, and src/rtl/filelist.f. Keep source revisions and measured results traceable. Never invent a missing value or convert an unrun check into a pass.
+Require a successful current python <flow-repo>/scripts/check_verification_gate.py delivery --root <design-root> check, with explicit Gate 5 approval in the verification report and RTM. Legacy reports are historical evidence and cannot authorize a new delivery. Read the approved specification, schemas/final_config.json, schemas/structured_spec.json, schemas/verification_contract.json, schemas/rtm.json, schemas/selected_testplan.json, actual verification report, optional schemas/synth_report.json, and src/rtl/filelist.f. Keep source revisions and measured results traceable. Never invent a missing value or convert an unrun check into a pass.
 
 ## Document
 

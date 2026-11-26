@@ -19,6 +19,8 @@ AXI_DOWNSCALER là IP chuyển đổi độ rộng dữ liệu (data width downs
 
 ## 4. Interface
 
+**Normative protocol:** [Arm IHI 0051B, Issue B, ID040921 (2021-04-09), AXI4-Stream](https://documentation-service.arm.com/static/64819f1516f0f201aa6b963c). AXI5-Stream extensions are outside this profile.
+
 ### 4.1 Clock & Reset
 | Signal      | Direction | Description |
 |-------------|-----------|-------------|
@@ -47,7 +49,7 @@ AXI_DOWNSCALER là IP chuyển đổi độ rộng dữ liệu (data width downs
 | Signal          | Direction | Width | Description |
 |-----------------|-----------|-------|-------------|
 | o_err_fifo      | output    | 1     | Báo lỗi liên quan FIFO nội bộ (ví dụ FIFO overflow/underflow) |
-| o_err_protocol  | output    | 1     | Báo lỗi liên quan protocol/data (tkeep=0 khi tvalid=1) |
+| o_err_protocol | output | 1 | IP-specific warning at an accepted TKEEP=0 beat. See REQ-006. |
 
 > Ghi chú naming: Port dùng prefix `i_`/`o_` theo `rtl_rule.md` §1.1, kết hợp `s_`/`m_` để phân biệt slave/master AXI4-Stream side (ví dụ `i_s_axis_tdata`, `o_m_axis_tdata`).
 
@@ -81,7 +83,8 @@ Không có CSR/register map — IP hoạt động thuần streaming, không có 
 ## 9. Error Handling
 - IP xuất 2 loại lỗi ra 2 output port riêng biệt (xem mục 4.4), cả hai đều là **pulse 1 chu kỳ clock** (không sticky, không cần clear — IP không có CSR):
   - `o_err_fifo`: pulse khi xảy ra FIFO overflow (ghi khi đầy) hoặc underflow (đọc khi rỗng).
-  - `o_err_protocol`: pulse khi phát hiện i_s_axis_tkeep == 0 trong khi i_s_axis_tvalid == 1 (beat rỗng nhưng được đánh dấu valid).
+  - **REQ-006: Accepted empty input.** Accept an input beat with TKEEP=0 on TVALID && TREADY. Emit exactly WIDTH_IN / WIDTH_OUT output beats, all with TKEEP=0 (two at 64 to 32 bits). Preserve the input TLAST on the final slice only. Assert o_err_protocol for the accepting cycle only, including one event per beat for consecutive handshakes. Do not warn during a stall or idle cycle. A warning does not drop or modify the transfer.
+    Sample the warning at the accepting rising clock edge. No data payload is defined for byte lanes with TKEEP=0. Arm IHI 0051B sections 2.5.1 and 2.6.1 permit empty beats, including an empty packet terminator. The count of output slices and the warning are DOWNSCALER requirements.
 - **Note (không phải RTL check)**: WIDTH_IN phải là bội số nguyên của WIDTH_OUT theo giả định thiết kế (xem mục 3). RTL **không** implement compile-time/elaboration check cho ràng buộc này — đây là trách nhiệm của **DV team**: testplan/testcase phải cover các cặp WIDTH_IN/WIDTH_OUT hợp lệ (bội số đúng) và có thể thêm negative-check ở testbench/scoreboard nếu cần verify config invalid bị reject ở môi trường tích hợp.
 
 ## 10. Notes / TBD

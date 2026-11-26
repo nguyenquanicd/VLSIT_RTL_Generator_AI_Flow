@@ -29,3 +29,4 @@ logic                        tb_err_protocol;
 
 int unsigned                 tb_pass_count;
 int unsigned                 tb_fail_count;
+int unsigned                 tb_unchecked_count;

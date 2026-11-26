@@ -108,13 +108,14 @@
     {
       "req_id": "REQ-006",
       "category": "functional",
-      "text": "o_err_protocol phát pulse 1 chu kỳ clock khi phát hiện i_s_axis_tkeep == 0 trong khi i_s_axis_tvalid == 1 (beat rỗng nhưng được đánh dấu valid). Không sticky, không cần clear.",
+      "text": "Accept an input beat with TKEEP=0 on TVALID && TREADY. Emit exactly WIDTH_IN / WIDTH_OUT output beats, all with TKEEP=0 (two at 64 to 32 bits). Preserve the input TLAST on the final slice only. Assert o_err_protocol for the accepting cycle only, including one event per beat for consecutive handshakes. Do not warn during a stall or idle cycle. A warning does not drop or modify the transfer.",
       "ambiguity_score": 0.1,
-      "needs_review": false,
+      "needs_review": true,
       "needs_human_decision": false,
       "sva_hint": "property",
       "parameters_affected": [
-        "WIDTH_IN"
+        "WIDTH_IN",
+        "WIDTH_OUT"
       ],
       "rtl_modules": [
         "U02"
@@ -124,8 +125,15 @@
           "round": 1,
           "question": "Điều kiện trigger err_protocol_o cụ thể là gì?",
           "answer": "A: chỉ check tkeep=0 khi tvalid=1"
+        },
+        {
+          "round": 2,
+          "question": "When is an empty-beat warning asserted and what is forwarded?",
+          "answer": "2026-11-26: supersedes round 1. Accept and forward all slices, preserve TLAST, warn once per input handshake."
         }
-      ]
+      ],
+      "protocol_reference": "Arm IHI 0051B, Issue B, ID040921 (2021-04-09), AXI4-Stream sections 2.2, 2.5.1 and 2.6.1",
+      "decision_note": "Designer decision 2026-11-26. Revised baseline awaits review."
     },
     {
       "req_id": "REQ-007",
@@ -147,7 +155,8 @@
           "question": "Requirement suy ra từ chuẩn AXI4-Stream (không viết tường minh trong spec) — giữ, xoá, hay tách?",
           "answer": "Giữ, xác nhận theo tài liệu chính thức AMBA AXI4-Stream Protocol Specification (ARM IHI 0051)"
         }
-      ]
+      ],
+      "protocol_reference": "Arm IHI 0051B, Issue B, ID040921 (2021-04-09), AXI4-Stream section 2.2"
     },
     {
       "req_id": "REQ-008",

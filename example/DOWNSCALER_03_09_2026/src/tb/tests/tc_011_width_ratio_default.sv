@@ -7,6 +7,6 @@
 //              separate parameterized regression build outside this
 //              single-configuration testplan.
 task automatic tc_011_width_ratio_default();
-  $display("[PASS] TC-011 width_ratio_default (N=2, WIDTH_IN=64/WIDTH_OUT=32 — covered functionally by TC-002/TC-003; other ratios need separate regression)");
-  tb_pass_count++;
+  $display("[INFO] TC-011: default ratio exercised by TC-002/TC-003; no independent runtime check or other ratio coverage");
+  tb_unchecked_count++;
 endtask

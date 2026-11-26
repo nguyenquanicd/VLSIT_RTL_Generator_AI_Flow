@@ -1,0 +1,666 @@
+{
+  "metadata": {
+    "ip_name": "axi_downscaler",
+    "contract_revision": "gate-policy-v2-draft-2",
+    "spec_revision": "558d8b95c031db6aaa9d036bbdcfc8cd0b4db8cb4f5b6f77e8e3506d45fe68b3",
+    "config_revision": "19b6199c46302e191285852c3f2df3654d11f89eccf111b3ebca6ac1a145782a",
+    "status": "approved"
+  },
+  "primary_functions": [
+    "beat_order",
+    "buffer_backpressure",
+    "byte_qualifiers",
+    "error_signaling",
+    "handshake",
+    "packet_boundary",
+    "reset",
+    "width_conversion"
+  ],
+  "golden_sources": [
+    {
+      "kind": "design_spec",
+      "document": "spec/axi_downscaler_spec.md",
+      "revision": "repository snapshot",
+      "sha256": "558d8b95c031db6aaa9d036bbdcfc8cd0b4db8cb4f5b6f77e8e3506d45fe68b3"
+    },
+    {
+      "kind": "approved_config",
+      "document": "schemas/final_config.json",
+      "revision": "repository snapshot",
+      "sha256": "19b6199c46302e191285852c3f2df3654d11f89eccf111b3ebca6ac1a145782a"
+    },
+    {
+      "kind": "user_decision",
+      "document": "schemas/structured_spec.json",
+      "revision": "repository snapshot",
+      "sha256": "edb15e9e6b830ab58df3c4d6408a45e901fa9b05d99884b33616ee0151d96c08"
+    },
+    {
+      "kind": "protocol_standard",
+      "document": "Arm IHI 0051B, Issue B, ID040921 (2021-04-09), AXI4-Stream",
+      "revision": "B / ID040921 / 2021-04-09",
+      "sha256": null,
+      "clauses": [
+        "2.2-2.2.3",
+        "2.4.1-2.4.3",
+        "2.5.1",
+        "2.6-2.6.1",
+        "2.8.2",
+        "3.1-3.1.2",
+        "4.2",
+        "Appendix B"
+      ],
+      "errata": [],
+      "profile": "AXI4-Stream",
+      "url": "https://documentation-service.arm.com/static/64819f1516f0f201aa6b963c",
+      "errata_note": "No applicable public standalone errata identified."
+    }
+  ],
+  "interface_contract": {
+    "interface_name": "AXI4-Stream downscaler",
+    "clocks_resets": [
+      {
+        "name": "i_clk",
+        "role": "clock",
+        "polarity": "rising",
+        "sources": [
+          "HDS 4.1"
+        ]
+      },
+      {
+        "name": "i_resetn",
+        "role": "reset",
+        "polarity": "active low",
+        "sources": [
+          "HDS 4.1"
+        ]
+      }
+    ],
+    "signals": [
+      {
+        "name": "i_clk",
+        "direction": "input",
+        "width": "1",
+        "sources": [
+          "HDS 4"
+        ]
+      },
+      {
+        "name": "i_resetn",
+        "direction": "input",
+        "width": "1",
+        "sources": [
+          "HDS 4"
+        ]
+      },
+      {
+        "name": "i_s_axis_tdata",
+        "direction": "input",
+        "width": "WIDTH_IN",
+        "sources": [
+          "HDS 4"
+        ]
+      },
+      {
+        "name": "i_s_axis_tvalid",
+        "direction": "input",
+        "width": "1",
+        "sources": [
+          "HDS 4"
+        ]
+      },
+      {
+        "name": "o_s_axis_tready",
+        "direction": "output",
+        "width": "1",
+        "sources": [
+          "HDS 4"
+        ]
+      },
+      {
+        "name": "i_s_axis_tlast",
+        "direction": "input",
+        "width": "1",
+        "sources": [
+          "HDS 4"
+        ]
+      },
+      {
+        "name": "i_s_axis_tkeep",
+        "direction": "input",
+        "width": "WIDTH_IN/8",
+        "sources": [
+          "HDS 4"
+        ]
+      },
+      {
+        "name": "o_m_axis_tdata",
+        "direction": "output",
+        "width": "WIDTH_OUT",
+        "sources": [
+          "HDS 4"
+        ]
+      },
+      {
+        "name": "o_m_axis_tvalid",
+        "direction": "output",
+        "width": "1",
+        "sources": [
+          "HDS 4"
+        ]
+      },
+      {
+        "name": "i_m_axis_tready",
+        "direction": "input",
+        "width": "1",
+        "sources": [
+          "HDS 4"
+        ]
+      },
+      {
+        "name": "o_m_axis_tlast",
+        "direction": "output",
+        "width": "1",
+        "sources": [
+          "HDS 4"
+        ]
+      },
+      {
+        "name": "o_m_axis_tkeep",
+        "direction": "output",
+        "width": "WIDTH_OUT/8",
+        "sources": [
+          "HDS 4"
+        ]
+      },
+      {
+        "name": "o_err_fifo",
+        "direction": "output",
+        "width": "1",
+        "sources": [
+          "HDS 4"
+        ]
+      },
+      {
+        "name": "o_err_protocol",
+        "direction": "output",
+        "width": "1",
+        "sources": [
+          "HDS 4"
+        ]
+      }
+    ],
+    "parameters": [
+      {
+        "name": "WIDTH_IN",
+        "value": "64",
+        "sources": [
+          "HDS 3",
+          "final_config.json"
+        ]
+      },
+      {
+        "name": "WIDTH_OUT",
+        "value": "32",
+        "sources": [
+          "HDS 3",
+          "final_config.json"
+        ]
+      },
+      {
+        "name": "FIFO_DEPTH",
+        "value": "16",
+        "sources": [
+          "HDS 3",
+          "final_config.json"
+        ]
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "req_id": "REQ-001",
+      "sources": [
+        "spec/axi_downscaler_spec.md",
+        "schemas/structured_spec.json#REQ-001",
+        "IHI 0051B 2.4.3"
+      ],
+      "preconditions": [
+        "Approved default configuration"
+      ],
+      "stimulus": [
+        "See testcase check triggers where applicable"
+      ],
+      "observable_behavior": "IP chuyển đổi 1 transaction WIDTH_IN-bit ở S_AXIS thành N = WIDTH_IN / WIDTH_OUT beat WIDTH_OUT-bit tuần tự ở M_AXIS.",
+      "timing": "Per cited requirement; testcase watchdog is not a product limit.",
+      "test_ids": [
+        "INT-001",
+        "INT-002",
+        "INT-003",
+        "INT-004",
+        "INT-005",
+        "INT-006",
+        "INT-007",
+        "INT-008",
+        "INT-009",
+        "INT-010"
+      ],
+      "property_ids": [],
+      "coverage_points": [],
+      "method": "simulation",
+      "status": "reviewed"
+    },
+    {
+      "req_id": "REQ-002",
+      "sources": [
+        "spec/axi_downscaler_spec.md",
+        "schemas/structured_spec.json#REQ-002",
+        "IHI 0051B 2.4.1",
+        "IHI 0051B 2.4.3",
+        "IHI 0051B 4.2"
+      ],
+      "preconditions": [
+        "Approved default configuration"
+      ],
+      "stimulus": [
+        "See testcase check triggers where applicable"
+      ],
+      "observable_behavior": "Thứ tự phát output beat khi split là LSB-first: byte/bit thấp nhất của s_axis_tdata phát ở output beat đầu tiên, byte/bit cao nhất phát ở beat cuối cùng.",
+      "timing": "Per cited requirement; testcase watchdog is not a product limit.",
+      "test_ids": [
+        "INT-001",
+        "INT-002",
+        "INT-003",
+        "INT-004",
+        "INT-005",
+        "INT-006",
+        "INT-007",
+        "INT-008",
+        "INT-009",
+        "INT-010"
+      ],
+      "property_ids": [],
+      "coverage_points": [],
+      "method": "simulation",
+      "status": "reviewed"
+    },
+    {
+      "req_id": "REQ-003",
+      "sources": [
+        "spec/axi_downscaler_spec.md",
+        "schemas/structured_spec.json#REQ-003",
+        "IHI 0051B 2.4.3",
+        "IHI 0051B 2.6",
+        "IHI 0051B 2.6.1"
+      ],
+      "preconditions": [
+        "Approved default configuration"
+      ],
+      "stimulus": [
+        "See testcase check triggers where applicable"
+      ],
+      "observable_behavior": "TLAST của input beat cuối cùng của 1 transaction được gán vào output beat cuối cùng tương ứng (beat thứ N) của transaction đó.",
+      "timing": "Per cited requirement; testcase watchdog is not a product limit.",
+      "test_ids": [
+        "INT-001",
+        "INT-002",
+        "INT-003",
+        "INT-004",
+        "INT-005",
+        "INT-006",
+        "INT-007",
+        "INT-008",
+        "INT-009",
+        "INT-010"
+      ],
+      "property_ids": [],
+      "coverage_points": [],
+      "method": "simulation",
+      "status": "reviewed"
+    },
+    {
+      "req_id": "REQ-004",
+      "sources": [
+        "spec/axi_downscaler_spec.md",
+        "schemas/structured_spec.json#REQ-004"
+      ],
+      "preconditions": [
+        "Approved default configuration"
+      ],
+      "stimulus": [
+        "See testcase check triggers where applicable"
+      ],
+      "observable_behavior": "IP có FIFO nội bộ (độ sâu FIFO_DEPTH) để buffer dữ liệu phía output. Khi FIFO đầy, s_axis_tready phải deassert (backpressure) để dừng nhận dữ liệu mới ở phía slave.",
+      "timing": "Per cited requirement; testcase watchdog is not a product limit.",
+      "test_ids": [
+        "INT-006",
+        "INT-010"
+      ],
+      "property_ids": [],
+      "coverage_points": [],
+      "method": "simulation",
+      "status": "reviewed"
+    },
+    {
+      "req_id": "REQ-005",
+      "sources": [
+        "spec/axi_downscaler_spec.md",
+        "schemas/structured_spec.json#REQ-005"
+      ],
+      "preconditions": [
+        "Approved default configuration"
+      ],
+      "stimulus": [
+        "See testcase check triggers where applicable"
+      ],
+      "observable_behavior": "o_err_fifo phát pulse 1 chu kỳ clock khi xảy ra FIFO overflow (ghi khi FIFO đầy) hoặc FIFO underflow (đọc khi FIFO rỗng). Không sticky, không cần clear.",
+      "timing": "Per cited requirement; testcase watchdog is not a product limit.",
+      "test_ids": [
+        "INT-001",
+        "INT-002",
+        "INT-003",
+        "INT-004",
+        "INT-005",
+        "INT-006",
+        "INT-007",
+        "INT-008",
+        "INT-009",
+        "INT-010"
+      ],
+      "property_ids": [],
+      "coverage_points": [],
+      "method": "simulation",
+      "status": "needs_clarification"
+    },
+    {
+      "req_id": "REQ-006",
+      "sources": [
+        "spec/axi_downscaler_spec.md",
+        "schemas/structured_spec.json#REQ-006",
+        "IHI 0051B 2.2",
+        "IHI 0051B 2.5.1",
+        "IHI 0051B 2.6.1"
+      ],
+      "preconditions": [
+        "Input holds valid and payload while stalled."
+      ],
+      "stimulus": [
+        "Empty beats with TLAST low and high, including a stalled empty beat, then nonempty traffic."
+      ],
+      "observable_behavior": "Accept an input beat with TKEEP=0 on TVALID && TREADY. Emit exactly WIDTH_IN / WIDTH_OUT output beats, all with TKEEP=0 (two at 64 to 32 bits). Preserve the input TLAST on the final slice only. Assert o_err_protocol for the accepting cycle only, including one event per beat for consecutive handshakes. Do not warn during a stall or idle cycle. A warning does not drop or modify the transfer.",
+      "timing": "Warning is sampled only on the rising edge that accepts the empty beat.",
+      "test_ids": [
+        "INT-001",
+        "INT-002",
+        "INT-003",
+        "INT-004",
+        "INT-005",
+        "INT-006",
+        "INT-007",
+        "INT-008",
+        "INT-009",
+        "INT-010"
+      ],
+      "property_ids": [],
+      "coverage_points": [
+        "empty nonfinal beat",
+        "empty terminator",
+        "empty held with READY low",
+        "one warning per acceptance"
+      ],
+      "method": "simulation",
+      "status": "reviewed",
+      "failure_modes": [
+        {
+          "id": "FM-006",
+          "description": "Warning during stall or absent at handshake",
+          "test_ids": [
+            "INT-010"
+          ]
+        },
+        {
+          "id": "FM-017",
+          "description": "Accepted empty beat dropped or packet boundary lost",
+          "test_ids": [
+            "INT-010"
+          ]
+        }
+      ]
+    },
+    {
+      "req_id": "REQ-007",
+      "sources": [
+        "spec/axi_downscaler_spec.md",
+        "schemas/structured_spec.json#REQ-007",
+        "IHI 0051B 2.2-2.2.3"
+      ],
+      "preconditions": [
+        "Approved default configuration"
+      ],
+      "stimulus": [
+        "See testcase check triggers where applicable"
+      ],
+      "observable_behavior": "IP tuân thủ chuẩn AMBA AXI4-Stream handshake (ARM IHI 0051) trên cả S_AXIS (i_s_axis_*) và M_AXIS (o_m_axis_*/i_m_axis_tready): (1) tdata/tkeep/tlast phải giữ ổn định kể từ khi tvalid được assert cho tới khi handshake xảy ra (tvalid=1 & tready=1); (2) tvalid không được assert phụ thuộc tổ hợp vào tready (không chờ tready mới assert valid); (3) một khi tvalid đã assert, phải giữ nguyên cho tới khi handshake hoàn tất.",
+      "timing": "Per cited requirement; testcase watchdog is not a product limit.",
+      "test_ids": [
+        "INT-004",
+        "INT-005",
+        "INT-006",
+        "INT-007",
+        "INT-010"
+      ],
+      "property_ids": [],
+      "coverage_points": [],
+      "method": "simulation",
+      "status": "needs_clarification"
+    },
+    {
+      "req_id": "REQ-008",
+      "sources": [
+        "spec/axi_downscaler_spec.md",
+        "schemas/structured_spec.json#REQ-008"
+      ],
+      "preconditions": [
+        "Approved default configuration"
+      ],
+      "stimulus": [
+        "See testcase check triggers where applicable"
+      ],
+      "observable_behavior": "S_AXIS port set: i_s_axis_tdata[WIDTH_IN-1:0] (in), i_s_axis_tvalid (in), o_s_axis_tready (out), i_s_axis_tlast (in), i_s_axis_tkeep[WIDTH_IN/8-1:0] (in). Naming theo rtl_rule.md §1.1 (i_/o_ prefix + s_ cho slave side).",
+      "timing": "Per cited requirement; testcase watchdog is not a product limit.",
+      "test_ids": [],
+      "property_ids": [],
+      "coverage_points": [],
+      "method": "review",
+      "status": "reviewed"
+    },
+    {
+      "req_id": "REQ-009",
+      "sources": [
+        "spec/axi_downscaler_spec.md",
+        "schemas/structured_spec.json#REQ-009"
+      ],
+      "preconditions": [
+        "Approved default configuration"
+      ],
+      "stimulus": [
+        "See testcase check triggers where applicable"
+      ],
+      "observable_behavior": "M_AXIS port set: o_m_axis_tdata[WIDTH_OUT-1:0] (out), o_m_axis_tvalid (out), i_m_axis_tready (in), o_m_axis_tlast (out), o_m_axis_tkeep[WIDTH_OUT/8-1:0] (out). Naming theo rtl_rule.md §1.1 (i_/o_ prefix + m_ cho master side).",
+      "timing": "Per cited requirement; testcase watchdog is not a product limit.",
+      "test_ids": [],
+      "property_ids": [],
+      "coverage_points": [],
+      "method": "review",
+      "status": "reviewed"
+    },
+    {
+      "req_id": "REQ-010",
+      "sources": [
+        "spec/axi_downscaler_spec.md",
+        "schemas/structured_spec.json#REQ-010"
+      ],
+      "preconditions": [
+        "Approved default configuration"
+      ],
+      "stimulus": [
+        "See testcase check triggers where applicable"
+      ],
+      "observable_behavior": "Error port set: o_err_fifo (out, 1-bit), o_err_protocol (out, 1-bit).",
+      "timing": "Per cited requirement; testcase watchdog is not a product limit.",
+      "test_ids": [],
+      "property_ids": [],
+      "coverage_points": [],
+      "method": "review",
+      "status": "reviewed"
+    },
+    {
+      "req_id": "REQ-011",
+      "sources": [
+        "spec/axi_downscaler_spec.md",
+        "schemas/structured_spec.json#REQ-011",
+        "IHI 0051B 2.8.2"
+      ],
+      "preconditions": [
+        "Approved default configuration"
+      ],
+      "stimulus": [
+        "See testcase check triggers where applicable"
+      ],
+      "observable_behavior": "Clock & reset: 1 clock domain duy nhất (i_clk) dùng chung cho S_AXIS và M_AXIS (không cần CDC); i_resetn active-low, asynchronous assert / synchronous deassert theo rtl_rule.md §4.2.",
+      "timing": "Per cited requirement; testcase watchdog is not a product limit.",
+      "test_ids": [
+        "INT-001",
+        "INT-002",
+        "INT-003",
+        "INT-004",
+        "INT-005",
+        "INT-006",
+        "INT-007",
+        "INT-008",
+        "INT-009",
+        "INT-010"
+      ],
+      "property_ids": [],
+      "coverage_points": [],
+      "method": "simulation",
+      "status": "reviewed"
+    },
+    {
+      "req_id": "REQ-012",
+      "sources": [
+        "spec/axi_downscaler_spec.md",
+        "schemas/structured_spec.json#REQ-012",
+        "IHI 0051B 3.1.2",
+        "IHI 0051B Appendix B"
+      ],
+      "preconditions": [
+        "Approved default configuration"
+      ],
+      "stimulus": [
+        "See testcase check triggers where applicable"
+      ],
+      "observable_behavior": "IP không implement các sideband signal TSTRB, TUSER, TID, TDEST của AXI4-Stream — chỉ dùng bộ tín hiệu cơ bản (TDATA/TVALID/TREADY/TLAST/TKEEP).",
+      "timing": "Per cited requirement; testcase watchdog is not a product limit.",
+      "test_ids": [],
+      "property_ids": [],
+      "coverage_points": [],
+      "method": "review",
+      "status": "reviewed"
+    },
+    {
+      "req_id": "REQ-013",
+      "sources": [
+        "spec/axi_downscaler_spec.md",
+        "schemas/structured_spec.json#REQ-013"
+      ],
+      "preconditions": [
+        "Approved default configuration"
+      ],
+      "stimulus": [
+        "See testcase check triggers where applicable"
+      ],
+      "observable_behavior": "Target clock frequency: 800-1000 MHz. 2000 MHz là stretch goal, không phải giá trị committed.",
+      "timing": "Per cited requirement; testcase watchdog is not a product limit.",
+      "test_ids": [],
+      "property_ids": [],
+      "coverage_points": [],
+      "method": "review",
+      "status": "needs_clarification"
+    },
+    {
+      "req_id": "REQ-014",
+      "sources": [
+        "spec/axi_downscaler_spec.md",
+        "schemas/structured_spec.json#REQ-014"
+      ],
+      "preconditions": [
+        "Approved default configuration"
+      ],
+      "stimulus": [
+        "See testcase check triggers where applicable"
+      ],
+      "observable_behavior": "Throughput: sustained 1 output beat/cycle khi m_axis_tready luôn high và input liên tục (không backpressure) — full-rate streaming, không giới hạn nhân tạo.",
+      "timing": "Per cited requirement; testcase watchdog is not a product limit.",
+      "test_ids": [
+        "INT-008"
+      ],
+      "property_ids": [],
+      "coverage_points": [],
+      "method": "simulation",
+      "status": "reviewed"
+    },
+    {
+      "req_id": "REQ-015",
+      "sources": [
+        "spec/axi_downscaler_spec.md",
+        "schemas/structured_spec.json#REQ-015"
+      ],
+      "preconditions": [
+        "Approved default configuration"
+      ],
+      "stimulus": [
+        "See testcase check triggers where applicable"
+      ],
+      "observable_behavior": "Latency mục tiêu (guideline mềm, không phải hard-check): ~2-4 cycle từ khi nhận beat input đầu tiên của transaction đến khi phát beat output đầu tiên tương ứng.",
+      "timing": "Per cited requirement; testcase watchdog is not a product limit.",
+      "test_ids": [],
+      "property_ids": [],
+      "coverage_points": [],
+      "method": "review",
+      "status": "reviewed"
+    },
+    {
+      "req_id": "REQ-016",
+      "sources": [
+        "spec/axi_downscaler_spec.md",
+        "schemas/structured_spec.json#REQ-016"
+      ],
+      "preconditions": [
+        "Approved default configuration"
+      ],
+      "stimulus": [
+        "See testcase check triggers where applicable"
+      ],
+      "observable_behavior": "WIDTH_IN phải bằng N × WIDTH_OUT (N là số nguyên dương). RTL KHÔNG implement compile-time/elaboration check cho ràng buộc này theo quyết định thiết kế — đây là trách nhiệm của DV team: testplan/testcase phải cover các cặp WIDTH_IN/WIDTH_OUT hợp lệ.",
+      "timing": "Per cited requirement; testcase watchdog is not a product limit.",
+      "test_ids": [],
+      "property_ids": [],
+      "coverage_points": [],
+      "method": "review",
+      "status": "needs_clarification"
+    }
+  ],
+  "unresolved_issues": [
+    "REQ-005 tests absence of spurious FIFO error in legal traffic only. Reachability of actual overflow or underflow is unresolved.",
+    "REQ-008 to REQ-010 and REQ-012 require interface review, including absence of optional sidebands.",
+    "REQ-013 needs static timing analysis. REQ-015 is advisory. REQ-016 needs additional width configurations.",
+    "Gate 3a contract, Gate 3b properties and Gate 4 plan require review. These simulations are diagnostic.",
+    "Reset deassertion timing and reset with an outstanding packet still need a dedicated compliant testcase."
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_at": "2026-11-26T00:34:39+07:00",
+    "decision_note": "Designer explicitly approved Gate 3a in the conversation. Arm IHI 0051B AXI4-Stream and the revised REQ-006 define this baseline. Outstanding coverage items remain tracked."
+  }
+}

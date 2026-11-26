@@ -75,3 +75,6 @@ ucli.key
 
 # Local-only IP folder (not versioned)
 /common_rtl/013_MKV_Block_Cipher/
+
+# Locally retained DOWNSCALER verification evidence
+/example/DOWNSCALER_03_09_2026/work/
