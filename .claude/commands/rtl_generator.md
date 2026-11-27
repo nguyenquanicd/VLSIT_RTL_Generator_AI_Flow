@@ -9,7 +9,7 @@ Require Gate 1 and Gate 2 approval. Read the approved specification, schemas/str
 ## Generation
 
 1. Derive the module list and compile order from the approved specification. Historical RV32IM module counts and names are examples, not universal requirements.
-2. Put one module in each matching file under src/rtl/. Follow the selected RTL rules for naming, module structure, types, comments, width handling, clock/reset behavior, and synthesis restrictions. Tag implementing blocks with their REQ-IDs.
+2. Put one module in each matching file under src/rtl/. Follow the selected RTL rules for naming, module structure, types, comments, width handling, clock/reset behavior, and synthesis restrictions. Tag implementing blocks with their REQ-IDs. Apply ARI-05 in spec_template/VLSIT_RTL_Design_Rule.md even when an external rule file is selected. Reject remainder operators `%` and `%=` in design source. Inspect the generated RTL or use a checker that reports ARI-05 and record the replacement rationale.
 3. Generate each module in dependency order. Lint immediately after each module; repair issues before proceeding. Preserve actual tool output and distinguish unavailable tools from passing checks.
 4. Create src/rtl/filelist.f in compile order. Check the complete design hierarchy and top module.
 5. Use one design-root Makefile shared by all phases. Put tool checks, lint, and synthesis commands in documented recipes. Provide make help and allow command inspection with make -n. Save logs, tool versions, and exit codes; do not hide EDA invocations in helper scripts.
