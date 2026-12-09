@@ -57,8 +57,11 @@
           ]
         },
         "quality_policy_version": {
-          "const": 2,
-          "description": "Required by Phase 5 for new reports. Historical reports may omit this marker."
+          "enum": [
+            2,
+            3
+          ],
+          "description": "Required by Phase 5 for new reports; new runs use 3 (bug-fix records, regression rounds and formal run records of VER-26 to VER-29). Historical reports may omit this marker or use 2."
         },
         "approved_baseline_sha256": {
           "type": "string",
@@ -430,6 +433,126 @@
             "string",
             "null"
           ]
+        },
+        "regression_round": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Final regression round (VER-28) whose coverage database is reported."
+        },
+        "metrics": {
+          "type": "array",
+          "description": "One row per metric the simulator supports, never averaged together (VER-35).",
+          "items": {
+            "type": "object",
+            "required": [
+              "metric",
+              "covered",
+              "coverable",
+              "pct"
+            ],
+            "properties": {
+              "metric": {
+                "type": "string"
+              },
+              "covered": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "coverable": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "scope": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "uncovered_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "item",
+              "metric",
+              "analysis"
+            ],
+            "properties": {
+              "item": {
+                "type": "string",
+                "description": "file:line, signal, state or transition"
+              },
+              "metric": {
+                "type": "string"
+              },
+              "analysis": {
+                "enum": [
+                  "reachable_test_needed",
+                  "unreachable",
+                  "excluded"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              },
+              "planned_test": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reviewer": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "engineer_review": {
+          "type": "object",
+          "description": "Decision of the human verification engineer on the coverage level; never filled in by the agent.",
+          "required": [
+            "decision",
+            "reviewer",
+            "reviewed_at"
+          ],
+          "properties": {
+            "decision": {
+              "enum": [
+                "accepted",
+                "more_tests_required"
+              ]
+            },
+            "reviewer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reviewed_at": {
+              "type": "string",
+              "minLength": 1
+            },
+            "comment": {
+              "type": "string"
+            },
+            "items_to_cover": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     },
@@ -614,6 +737,54 @@
         "corner": {
           "type": "string",
           "description": "Liberty corner used, for example 'tt_025C_1v80'."
+        },
+        "logic_depth": {
+          "type": "array",
+          "description": "Combinational logic depth per clock domain against the specification limit (PPA-001a).",
+          "items": {
+            "type": "object",
+            "required": [
+              "clock",
+              "target_mhz",
+              "max_levels",
+              "measured_levels",
+              "tool",
+              "log"
+            ],
+            "properties": {
+              "clock": {
+                "type": "string"
+              },
+              "target_mhz": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "max_levels": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "measured_levels": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "deepest_path": {
+                "type": "string",
+                "description": "Start and end point of the deepest path."
+              },
+              "tool": {
+                "type": "string"
+              },
+              "command": {
+                "type": "string"
+              },
+              "log": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     },
@@ -669,9 +840,52 @@
                   "string",
                   "null"
                 ]
+              },
+              "cover_status": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "reached",
+                  "unreachable",
+                  "not_run",
+                  null
+                ],
+                "description": "Result of the covers of the property; a proof whose covers are unreachable is vacuous (VER-24)."
+              },
+              "run_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "regression_round": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "Round of the final regression that produced this result; null for a per-property run."
               }
             }
           }
+        },
+        "plan": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Path of docs/formal_test_plan.md approved at Gate 3c."
+        },
+        "plan_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "gate_3c_approved": {
+          "type": "boolean"
         }
       }
     },
@@ -886,6 +1100,177 @@
           "minItems": 0,
           "items": {
             "$ref": "#/definitions/qualityIncident"
+          }
+        }
+      }
+    },
+    "bug_fixes": {
+      "type": "array",
+      "description": "One record per bug (VER-32).",
+      "items": {
+        "type": "object",
+        "required": [
+          "bug_id",
+          "found_by",
+          "found_run_id",
+          "category",
+          "root_cause",
+          "fix",
+          "fixed_utc",
+          "retest_run_ids",
+          "retest_result",
+          "status"
+        ],
+        "properties": {
+          "bug_id": {
+            "type": "string",
+            "pattern": "^BUG-[0-9]+$"
+          },
+          "found_by": {
+            "type": "string",
+            "description": "TC-ID or formal property ID that exposed the bug."
+          },
+          "found_run_id": {
+            "type": "string"
+          },
+          "seed": {
+            "type": [
+              "integer",
+              "string",
+              "null"
+            ]
+          },
+          "configuration": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "first_failure": {
+            "type": "string",
+            "description": "First failing check with time and values."
+          },
+          "requirement": {
+            "type": "string",
+            "description": "REQ-ID or specification/standard clause."
+          },
+          "category": {
+            "enum": [
+              "dut",
+              "testbench",
+              "specification",
+              "environment",
+              "tool"
+            ]
+          },
+          "root_cause": {
+            "type": "string",
+            "description": "Cause with file:line of the RTL, test or property."
+          },
+          "fix": {
+            "type": "string",
+            "description": "Changed files and lines and why the change is correct."
+          },
+          "changed_files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fixed_utc": {
+            "type": "string",
+            "description": "ISO-8601 UTC time of the fix."
+          },
+          "retest_run_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Runs of only the failing tests or properties after the fix (VER-26)."
+          },
+          "retest_result": {
+            "enum": [
+              "pass",
+              "fail",
+              "not_run"
+            ]
+          },
+          "confirmed_round": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Regression round that confirmed the fix."
+          },
+          "ai_hypothesis": {
+            "type": "boolean",
+            "description": "True while the root cause is an AI hypothesis not confirmed by a human."
+          },
+          "status": {
+            "enum": [
+              "open",
+              "fixed_retested",
+              "closed"
+            ]
+          }
+        }
+      }
+    },
+    "regression_rounds": {
+      "type": "array",
+      "description": "Full regression rounds (VER-28, VER-29); Gate 5 uses the last round only.",
+      "items": {
+        "type": "object",
+        "required": [
+          "round",
+          "started_utc",
+          "finished_utc",
+          "tc_run_ids",
+          "property_run_ids",
+          "result"
+        ],
+        "properties": {
+          "round": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "started_utc": {
+            "type": "string"
+          },
+          "finished_utc": {
+            "type": "string"
+          },
+          "command": {
+            "type": "string",
+            "description": "Make targets that ran the round."
+          },
+          "tc_run_ids": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "TC-ID to run ID of this round."
+          },
+          "property_run_ids": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Formal property ID to run ID of this round."
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail",
+              "incomplete"
+            ]
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "TC-IDs, property IDs or bug IDs that failed in this round."
           }
         }
       }
@@ -1198,7 +1583,10 @@
             ],
             "properties": {
               "quality_policy_version": {
-                "const": 2
+                "enum": [
+                  2,
+                  3
+                ]
               }
             }
           }
@@ -1371,6 +1759,50 @@
         "required": [
           "testcase_quality"
         ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metadata": {
+            "required": [
+              "quality_policy_version"
+            ],
+            "properties": {
+              "quality_policy_version": {
+                "const": 3
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "testcase_quality",
+          "bug_fixes",
+          "regression_rounds",
+          "code_coverage"
+        ],
+        "properties": {
+          "code_coverage": {
+            "required": [
+              "status",
+              "metrics",
+              "report_file",
+              "regression_round",
+              "engineer_review"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "baseline_only",
+                  "target_met",
+                  "target_unmet"
+                ]
+              }
+            }
+          }
+        }
       }
     }
   ]

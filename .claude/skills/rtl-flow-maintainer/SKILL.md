@@ -5,7 +5,7 @@ description: Maintain and adapt the VLSIT RTL flow's Claude Code commands, JSON 
 
 # RTL Flow Maintainer
 
-Use this skill when the user asks to create, adapt, or update a Claude Code phase command or its output schema. The runnable phase prompts are the 11 files in `.claude/commands/`. There is one canonical copy of each command; do not recreate a separate command-template tree.
+Use this skill when the user asks to create, adapt, or update a Claude Code phase command or its output schema. The runnable phase prompts are the 13 files in `.claude/commands/` (12 phases plus `/autoflow`; the README there is not a prompt). There is one canonical copy of each command; do not recreate a separate command-template tree.
 
 ## Procedure
 

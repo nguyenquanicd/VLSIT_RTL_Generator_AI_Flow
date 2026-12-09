@@ -18,11 +18,11 @@
 
 ## Files
 
-- VLSIT_ASIC_IP_Design_Specification_Template.md — cấu trúc đặc tả IP / IP specification structure.
+- VLSIT_ASIC_IP_Design_Specification_Template.md — cấu trúc đặc tả IP; mục 13 bắt buộc tần số mục tiêu và độ sâu logic tổ hợp tối đa theo clock domain (PPA-001, PPA-001a) / IP specification structure; section 13 requires the target frequency and the maximum combinational logic depth per clock domain (PPA-001, PPA-001a).
 - VLSIT_Commercial_HDS_Section_Guide.md — hướng dẫn song ngữ về các mục HDS cho IP thương mại / bilingual section guide for commercial IP HDS.
 - VLSIT_CSR_Specification_Template.xlsx — register map và field definitions / bản đồ thanh ghi và định nghĩa field.
 - VLSIT_RTL_Design_Rule.md — coding rules cho RTL ASIC / ASIC RTL coding rules.
-- VLSIT_Verification_Rule.md — rule cho chất lượng testcase, bằng chứng thực thi, review và lưu giữ kết quả / rules for testcase quality, runtime evidence, review and retention.
+- VLSIT_Verification_Rule.md (v3) — rule cho chất lượng testcase, bằng chứng thực thi, formal verification song song với simulation, sửa bug chỉ chạy lại test lỗi rồi một vòng regression đầy đủ khi xong plan, tài liệu cho chuyên gia review, báo cáo coverage do kỹ sư duyệt, tính trung thực, và lưu giữ kết quả / rules for testcase quality, runtime evidence, formal verification in parallel with simulation, targeted retest after each fix and one full regression when the plan is complete, documents for expert review, a coverage report accepted by an engineer, honesty, and retention.
 
 **VI:** CSR RTL được sinh bằng công cụ riêng APB-CSR-Generator; kiểm tra RTL đầu ra theo rule trước khi dùng.
 

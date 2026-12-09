@@ -81,6 +81,7 @@ flowchart TD
         A4["rtl_generator\nPhase 3R\n──────────────────\nRTL · lint · synthesis\nSpec/config/RTL rules"]
         A5["tb_generator\nPhase 4\n──────────────────\nTests from contract\nInterface-shell compile"]
         A6["sva_generator\nPhase 3V\n──────────────────\nSVA from contract\nInterface-shell compile"]
+        A10["formal_verification\nPhase 3F\n──────────────────\nFormal plan từ spec\nTool do user cung cấp"]
     end
 
     FORK --> PAR
@@ -88,14 +89,21 @@ flowchart TD
     A4 --> JOIN
     A5 --> G4
     A6 --> G3b
+    A10 --> G3c
 
     G3b{"⏸ GATE 3b\nProperty Review"}
     G3b -->|"yes"| JOIN
     G3b -->|"no"| STOP3(["Stop"])
     G4(["✓ GATE 4\nPlan review/approval"]) --> JOIN
+    G3c{"⏸ GATE 3c\nFormal Plan Review"}
+    G3c -->|"yes"| JOIN
+    G3c -->|"no"| STOP3c(["Stop"])
 
     JOIN --> A7
-    A7["verification\nDUT integration + simulation\nAdapter checks compatibility\nGolden oracle remains fixed"] --> G5
+    JOIN --> A11
+    A7["verification\nDUT integration\nMô phỏng từng test\nSửa bug: chỉ chạy lại test lỗi"] --> REG
+    A11["formal_verification\nFormal từng property\nSửa bug: chỉ chạy lại property lỗi"] --> REG
+    REG["Một vòng regression đầy đủ\nMọi test + mọi property\nLỗi: sửa, retest, vòng mới"] --> G5
 
     G5{"⏸ GATE 5\nHuman Review"}
     G5 -->|"yes\n0 TC FAIL"| A8
@@ -120,18 +128,18 @@ flowchart TD
     classDef neutral  fill:#1e293b,stroke:#334155,color:#cbd5e1
 
     class A1 opt
-    class A2,A3,A6,A7,A8,A9 skill
-    class A4,A5 par
-    class G1,G3a,G3b,G5 gateH
+    class A2,A3,A6,A7,A8,A9,A11,REG skill
+    class A4,A5,A10 par
+    class G1,G3a,G3b,G3c,G5 gateH
     class G2,G4 gateA
-    class STOP1,STOP3,STOP5 stop
+    class STOP1,STOP3,STOP3c,STOP5 stop
     class DONE done
     class START,PRE,MODE neutral
 </div>
 
 <div class="note">
   <strong>Ghi chú:</strong><br>
-  Hai nhánh độc lập về dữ liệu; autoflow hiện thực thi tuần tự trong một session, không có parallel scheduler.<br>
+  Các nhánh độc lập về dữ liệu; autoflow chạy tuần tự trong một session, trừ simulation và formal chạy song song sau khi tích hợp DUT (background job hoặc sub-agent khi có, nếu không thì xen kẽ). Sau mỗi lần sửa bug chỉ chạy lại test hoặc property lỗi; regression đầy đủ chạy một lần khi xong plan.<br>
   Gates ⏸ là điểm dừng hoàn toàn — flow không tiếp tục cho đến khi user gõ <code>yes</code>.<br>
   Verification contract, testbench và SVA lấy oracle từ spec/config/standards; chỉ bước DUT integration mới đọc RTL để kiểm tra tương thích.
 </div>

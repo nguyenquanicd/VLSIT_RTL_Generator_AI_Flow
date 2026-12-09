@@ -15,8 +15,9 @@ For an HDS authored in this flow, check section 11.2 against the template before
 3. Preserve exact source references, protocol standard revisions and clauses, legal parameter values, observable effects, timing, and error cases. Record RTL module and parameter mappings separately from verification intent.
 4. If the Markdown HDS contains TeX equations, preserve the formula in its original TeX form in any extracted requirement and cite its section/equation location. Do not calculate a numeric requirement from a formula unless all operands, units, and applicability conditions are specified.
 5. Score ambiguity from 0 to 1. Scores above 0.3 require user review. After three unsuccessful clarification attempts, mark needs_human_decision=true and ambiguity_score=0.35; block Gate 1 until the user resolves, retains, or removes the requirement.
-6. Provide an sva_hint such as property, static, or cover where the source supports it. Do not infer an assertion from implementation details.
-7. Show the requirement table, ambiguity analysis, proposed splits/merges, and mappings. Use .agents/skills/decision_prompt_standard.md for decisions and approval.
+6. Extract the target frequency and the maximum combinational logic depth of every clock domain (HDS section 13, PPA-001 and PPA-001a; clock IDs of section 17.1.1) into `timing_targets` and as `constraint` requirements. If either is missing for a clock domain, list it as a Gate 1 blocker and ask the user; do not invent a value.
+7. Provide an sva_hint such as property, static, or cover where the source supports it. Do not infer an assertion from implementation details.
+8. Show the requirement table, the timing targets, ambiguity analysis, proposed splits/merges, and mappings. Use .agents/skills/decision_prompt_standard.md for decisions and approval.
 
 ## Output and gate
 

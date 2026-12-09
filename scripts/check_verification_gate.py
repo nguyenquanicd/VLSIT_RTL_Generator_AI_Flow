@@ -2,6 +2,7 @@
 """Fail closed on incomplete, contradictory or stale Gate 4/5 evidence."""
 
 import argparse
+from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
@@ -148,11 +149,102 @@ def receipt(root, row):
     return read(artifact(root, row["receipt"], row["receipt_sha256"]))
 
 
+def utc(value, label):
+    require(isinstance(value, str) and value.strip(), f"{label} has no UTC time")
+    try:
+        return datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError as error:
+        raise GateError(f"{label} time {value!r} is not ISO-8601") from error
+
+
+def check_regression(report, planned_tcs):
+    """Quality policy 3 (VER-26 to VER-29): Gate 5 evidence comes from the last full regression round,
+    which starts after the last bug fix and passes completely; every bug has a passing retest.
+    Returns (tc_run_ids, property_run_ids, round) of the last round."""
+    rounds = report["regression_rounds"]
+    require(isinstance(rounds, list) and rounds, "no full regression round is recorded (VER-28)")
+    numbers = [r["round"] for r in rounds]
+    require(len(set(numbers)) == len(numbers), "regression round numbers repeat")
+    last = max(rounds, key=lambda r: r["round"])
+    require(last["result"] == "pass" and not last.get("failures"),
+            f"last regression round {last['round']} did not pass completely (VER-29)")
+    started = utc(last["started_utc"], f"regression round {last['round']}")
+    require(utc(last["finished_utc"], f"regression round {last['round']}") >= started,
+            f"regression round {last['round']} finishes before it starts")
+    tc_runs = last["tc_run_ids"]
+    require(isinstance(tc_runs, dict) and set(tc_runs) == set(planned_tcs),
+            f"regression round {last['round']} does not run exactly the planned testcases")
+    prop_runs = last["property_run_ids"]
+    require(isinstance(prop_runs, dict), "property_run_ids must be an object")
+    run_ids = list(tc_runs.values()) + list(prop_runs.values())
+    require(all(isinstance(r, str) and r.strip() for r in run_ids) and len(set(run_ids)) == len(run_ids),
+            f"regression round {last['round']} has empty or repeated run IDs")
+    for bug in report["bug_fixes"]:
+        label = bug["bug_id"]
+        require(bug["status"] == "closed", f"{label} is not closed")
+        require(bug["retest_result"] == "pass" and strings(bug["retest_run_ids"], label + " retest runs"),
+                f"{label} has no passing targeted retest (VER-26)")
+        require(utc(bug["fixed_utc"], label) < started,
+                f"{label} was fixed after regression round {last['round']} started; run a new round (VER-29)")
+        require(not set(bug["retest_run_ids"]) & set(run_ids),
+                f"{label}: a targeted retest run is reused as regression evidence")
+        require(bug.get("ai_hypothesis") is not True, f"{label}: root cause is still an unconfirmed AI hypothesis")
+    formal = report.get("formal_summary") or {}
+    props = formal.get("properties") or []
+    if props or prop_runs:
+        require(formal.get("gate_3c_approved") is True, "formal properties ran without Gate 3c approval")
+        ids = index(props, "property_id", "formal properties")
+        require(set(ids) == set(prop_runs), f"regression round {last['round']} does not run exactly the formal properties")
+        for pid, prop in ids.items():
+            require(prop["status"] in ("proven", "bounded"), f"formal property {pid} is {prop['status']}")
+            require(prop["status"] != "bounded" or (isinstance(prop.get("depth"), int) and prop["depth"] > 0),
+                    f"formal property {pid} is bounded without a depth")
+            require(prop.get("cover_status") == "reached", f"formal property {pid} has no reached cover (vacuous)")
+            require(prop.get("run_id") == prop_runs[pid] and prop.get("regression_round") == last["round"],
+                    f"formal property {pid} result is not from the last regression round")
+    return tc_runs, prop_runs, last["round"]
+
+
+def check_coverage(root, report, last_round):
+    """Quality policy 3 (VER-35): a code-coverage report of the last regression round, every uncovered item
+    analyzed, and the coverage level accepted by a human verification engineer."""
+    cov = report.get("code_coverage") or {}
+    require(cov.get("status") in ("baseline_only", "target_met"),
+            f"code coverage status is {cov.get('status')!r}; a measured report is required (VER-35)")
+    require(cov.get("regression_round") == last_round,
+            f"code coverage is not from the last regression round {last_round}")
+    artifact(root, cov.get("report_file") or "")
+    metrics = cov.get("metrics") or []
+    require(metrics, "code coverage report has no metric table")
+    for row in metrics:
+        covered, coverable = row["covered"], row["coverable"]
+        require(0 <= covered <= coverable, f"coverage metric {row['metric']} has covered > coverable")
+        require(coverable == 0 or abs(row["pct"] - 100.0 * covered / coverable) < 0.01,
+                f"coverage metric {row['metric']} percentage does not match its counts")
+    for item in cov.get("uncovered_items") or []:
+        require(item["analysis"] == "reachable_test_needed" or (item.get("reason") or "").strip(),
+                f"uncovered item {item['item']} is {item['analysis']} without a reason")
+    review = cov.get("engineer_review") or {}
+    require(review.get("decision") == "accepted" and (review.get("reviewer") or "").strip()
+            and (review.get("reviewed_at") or "").strip(),
+            "a human verification engineer has not accepted the coverage level (VER-35)")
+
+
+def check_logic_depth(report):
+    """Every measured combinational depth is within the specification limit (PPA-001a)."""
+    for row in (report.get("synth_sign_off") or {}).get("logic_depth") or []:
+        measured = row.get("measured_levels")
+        require(measured is not None, f"logic depth of clock {row['clock']} was not measured")
+        require(measured <= row["max_levels"],
+                f"clock {row['clock']}: logic depth {measured} exceeds the limit {row['max_levels']}")
+
+
 def check_gate5(root, final):
     plan, cases = load_plan(root, approved=True)
     report = read(artifact(root, "schemas/verification_report.json"))
     meta = report["metadata"]
-    require(meta.get("quality_policy_version") == 2, "legacy report cannot authorize Gate 5; quality_policy_version=2 is required")
+    version = meta.get("quality_policy_version")
+    require(version in (2, 3), "legacy report cannot authorize Gate 5; quality_policy_version 2 or 3 is required")
     require(meta["approved_baseline_sha256"] == plan["metadata"]["approved_baseline_sha256"],
             "report has a different Gate 4 baseline")
     quality = report["testcase_quality"]
@@ -176,6 +268,11 @@ def check_gate5(root, final):
     results = index(sim["tc_results"], "tc_id", "simulation results")
     require(cases.keys() == checked.keys() == results.keys(),
             "planned, executed and reviewed testcase IDs differ")
+    final_runs = None
+    if version == 3:
+        final_runs, _, last_round = check_regression(report, cases)
+        check_coverage(root, report, last_round)
+        check_logic_depth(report)
     require(sim["total_tc"] == sim["pass"] == len(cases) and all(
         sim[field] == 0 for field in ("fail", "timeout", "sva_violations")),
         "simulation totals disagree with a clean full run")
@@ -196,6 +293,8 @@ def check_gate5(root, final):
         baseline = receipt(root, result)
         run = baseline["run_id"]
         require(run and run not in used_runs, f"{tc}: duplicate or empty baseline run ID")
+        require(final_runs is None or run == final_runs[tc],
+                f"{tc}: baseline receipt is not from the last full regression round (VER-29)")
         used_runs.add(run)
         require(baseline["tc_id"] == tc and type(baseline["exit_code"]) is int
                 and baseline["exit_code"] == 0 and baseline["source_sha256"] == planned["source_sha256"]

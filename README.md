@@ -72,13 +72,23 @@ flowchart TD
     R --> RTL["rtl_generator: new RTL"]
     R --> SC["rtl_style_converter: existing RTL"]
     G3A --> A["Verification branch: SVA + testbench + test plan"]
+    G3A --> FP["formal_verification: formal plan + properties from spec<br/>Kế hoạch formal + property từ spec"]
     A --> G3B{"Gate 3b: Property review<br/>Review SVA"}
     A --> G4{"Gate 4: Test-plan review<br/>Review tests"}
-    RTL --> V["DUT integration + verification run"]
-    SC --> V
-    G3B --> V
-    G4 --> V
-    V --> CC["code_coverage: measured baseline + optional target closure"]
+    FP --> G3C{"Gate 3c: Formal plan review<br/>Review kế hoạch formal"}
+    RTL --> I["DUT integration<br/>Tích hợp DUT"]
+    SC --> I
+    G3B --> I
+    G4 --> I
+    G3C --> I
+    I --> VS["Simulation, test by test<br/>Simulation từng test"]
+    I --> VF["Formal, property by property<br/>Formal từng property"]
+    VS -. "bug: fix, rerun failing test only<br/>bug: sửa, chỉ chạy lại test lỗi" .-> VS
+    VF -. "bug: fix, rerun failing property only<br/>bug: sửa, chỉ chạy lại property lỗi" .-> VF
+    VS --> RG["One full regression round: all tests + all properties<br/>Một vòng regression đầy đủ"]
+    VF --> RG
+    RG -. "failure: fix, retest, new round<br/>lỗi: sửa, retest, vòng mới" .-> RG
+    RG --> CC["code_coverage: measured baseline + optional target closure"]
     CC --> G5{"Gate 5: Verification review<br/>Review verification"}
     G5 --> D["spec_pdf_generator: Markdown + optional DOCX/PDF"]
 ~~~
@@ -96,9 +106,9 @@ flowchart TD
 
 **VI:** Slash command và Codex skill là hướng dẫn cho agent, không phải chương trình shell hay workflow engine độc lập. Việc thực thi gate và cập nhật artifact phụ thuộc vào agent làm đúng hướng dẫn; repository chưa có orchestrator hoặc validator thống nhất để cưỡng chế toàn bộ flow. Tham chiếu phase như /phase_name trong Codex skill là tên command Claude nguồn; Codex đọc và thực hiện skill tương ứng trực tiếp.
 
-**EN:** In `/autoflow`, Gate 3a approves the spec/config/standard-based verification contract before the RTL and verification branches. `/rtl_generator` creates new RTL from the specification and configuration. `/rtl_style_converter` instead converts user-supplied RTL without changing its module topology or behavior and reports suspected original bugs separately. The verification branch consumes the approved contract and golden sources, not either RTL version. Final verification integrates the selected RTL as the DUT. `/autoflow` runs phases sequentially in one session; the repository has no parallel scheduler.
+**EN:** In `/autoflow`, Gate 3a approves the spec/config/standard-based verification contract before the RTL and verification branches. `/rtl_generator` creates new RTL from the specification and configuration. `/rtl_style_converter` instead converts user-supplied RTL without changing its module topology or behavior and reports suspected original bugs separately. The verification branch consumes the approved contract and golden sources, not either RTL version. Final verification integrates the selected RTL as the DUT. `/autoflow` runs phases sequentially in one session, except that simulation (`/verification`) and formal (`/formal_verification`) run as two independent branches after DUT integration: concurrently when the agent can use background jobs or sub-agents, otherwise interleaved, never one waiting for the other. The repository has no separate scheduler.
 
-**VI:** Trong `/autoflow`, Gate 3a duyệt verification contract dựa trên spec/config/standard trước nhánh RTL và verification. `/rtl_generator` sinh RTL mới từ đặc tả và cấu hình. `/rtl_style_converter` chuyển RTL do user cung cấp, giữ cấu trúc module và hành vi, đồng thời báo bug gốc nghi vấn riêng. Nhánh verification dùng contract và nguồn chuẩn đã duyệt, không dùng phiên bản RTL nào để tạo expected behavior. Verification cuối tích hợp RTL được chọn làm DUT. `/autoflow` chạy tuần tự trong một session; repository không có scheduler chạy song song.
+**VI:** Trong `/autoflow`, Gate 3a duyệt verification contract dựa trên spec/config/standard trước nhánh RTL và verification. `/rtl_generator` sinh RTL mới từ đặc tả và cấu hình. `/rtl_style_converter` chuyển RTL do user cung cấp, giữ cấu trúc module và hành vi, đồng thời báo bug gốc nghi vấn riêng. Nhánh verification dùng contract và nguồn chuẩn đã duyệt, không dùng phiên bản RTL nào để tạo expected behavior. Verification cuối tích hợp RTL được chọn làm DUT. `/autoflow` chạy tuần tự trong một session, trừ simulation (`/verification`) và formal (`/formal_verification`) chạy thành hai nhánh độc lập sau khi tích hợp DUT: chạy đồng thời khi agent dùng được background job hoặc sub-agent, nếu không thì xen kẽ, không nhánh nào chờ nhánh kia. Repository không có scheduler riêng.
 
 ## Repository structure | Cấu trúc repository
 
@@ -125,16 +135,17 @@ VLSIT_RTL_Generator_AI_Model/
 | Command | EN purpose | Chức năng |
 |---|---|---|
 | /autoflow | Runs the gated flow across phases. | Điều phối flow qua các phase và gate review. |
-| /spec_writer | Drafts an input specification from a design description. | Soạn đặc tả đầu vào từ mô tả thiết kế. |
+| /spec_writer | Drafts an input specification from a design description; it always asks for the target frequency and the maximum combinational logic depth of every clock domain. | Soạn đặc tả đầu vào từ mô tả thiết kế; luôn hỏi tần số mục tiêu và độ sâu logic tổ hợp tối đa của mọi clock domain. |
 | /spec_parser | Extracts requirements, IDs, ambiguity, and mappings. | Trích requirement, ID, ambiguity và mapping. |
 | /config_ui | Selects parameters and checks configuration constraints. | Chọn parameter và kiểm tra ràng buộc cấu hình. |
 | /verification_contract | Builds and reviews an RTL-independent interface and behavioral oracle from the specification, configuration, and exact standards. | Tạo và review interface cùng oracle độc lập RTL từ specification, cấu hình và chuẩn có revision cụ thể. |
-| /rtl_generator | Generates RTL and runs lint and synthesis steps. | Sinh RTL và chạy lint, synthesis. |
+| /rtl_generator | Generates RTL within the logic-depth limit of the specification (pipelining within the specified latency), runs lint and synthesis, and measures the logic depth per clock domain. | Sinh RTL trong giới hạn độ sâu logic của đặc tả (pipeline trong latency đã đặc tả), chạy lint, synthesis và đo độ sâu logic theo clock domain. |
 | /rtl_style_converter | Converts existing RTL while preserving topology and behavior; reports incompatible rules and suspected bugs bilingually. | Chuyển RTL có sẵn, giữ cấu trúc và hành vi; báo rule xung đột và bug nghi vấn bằng hai ngôn ngữ. |
 | /sva_generator | Generates interface-level assertions from the approved contract and compiles against its shell. | Sinh assertion tại interface từ contract đã duyệt và compile với shell. |
 | /tb_generator | Builds saved tests and a plan from the contract without reading RTL. | Tạo testcase đã lưu và test plan từ contract, không đọc RTL. |
-| /verification | Integrates the DUT, runs simulation, formal (when a tool is available), vacuity and mutation checks, records baseline coverage when supported, and writes a reviewed `docs/verification_report.md`. | Tích hợp DUT, chạy simulation, formal (khi có công cụ), kiểm vacuity và mutation, ghi baseline coverage khi hỗ trợ, và viết `docs/verification_report.md` có cột review. |
-| /code_coverage | Shows measured baseline before an optional target; adds saved tests for reachable specification-based gaps. | Hiển thị baseline đã đo trước khi chọn ngưỡng tùy chọn; thêm testcase đã lưu cho gap có thể cover theo specification. |
+| /formal_verification | Plans formal verification from the specification only with the companion skill `vlsit-formal-verification`, gets Gate 3c approval, then runs the properties with the user's formal tool in parallel with simulation. | Lập kế hoạch formal chỉ từ đặc tả bằng skill đi kèm `vlsit-formal-verification`, chờ duyệt Gate 3c, rồi chạy property bằng công cụ formal của người dùng song song với simulation. |
+| /verification | Integrates the DUT, runs simulation test by test, retests only the failing test after each fix, runs one full regression of all tests and formal properties when the plan is complete, checks vacuity and mutation, records baseline coverage when supported, and writes the reviewed environment, test-plan, bug and verification reports. | Tích hợp DUT, chạy simulation từng test, sau mỗi lần sửa bug chỉ chạy lại test lỗi, chạy một vòng regression đầy đủ (mọi test và property formal) khi xong plan, kiểm vacuity và mutation, ghi baseline coverage khi hỗ trợ, và viết các báo cáo môi trường, test plan, bug và verification có cột review. |
+| /code_coverage | Always writes `docs/coverage_report.md` from the final regression round (every supported metric, every uncovered item analyzed) for a human engineer to accept; an optional target adds saved tests for reachable specification-based gaps. | Luôn viết `docs/coverage_report.md` từ vòng regression cuối (mọi metric hỗ trợ, phân tích từng điểm chưa cover) để kỹ sư duyệt; ngưỡng tùy chọn sẽ thêm testcase đã lưu cho gap có thể cover theo specification. |
 | /spec_pdf_generator | Builds the final Markdown specification and optionally exports DOCX/PDF with Pandoc. | Tạo đặc tả Markdown cuối và tùy chọn xuất DOCX/PDF bằng Pandoc. |
 
 **EN:** config_ui is an interactive command, not a separate GUI application. The testbench flow uses plain SystemVerilog, not UVM.
@@ -158,6 +169,7 @@ VLSIT_RTL_Generator_AI_Model/
 | $source-command-rtl-style-converter | /rtl_style_converter |
 | $source-command-sva-generator | /sva_generator |
 | $source-command-tb-generator | /tb_generator |
+| $source-command-formal-verification | /formal_verification |
 | $source-command-verification | /verification |
 | $source-command-code-coverage | /code_coverage |
 | $source-command-spec-pdf-generator | /spec_pdf_generator |
@@ -178,13 +190,31 @@ The RTM links / RTM liên kết:
 REQ-ID → Specification/standard clause → Reviewed oracle/SVA/TC → DUT execution → Human sign-off
 ~~~
 
-**EN:** Autoflow requires user review at Gate 1 (requirements), Gate 3a (verification contract), Gate 3b (properties), and Gate 5 (DUT verification). Gate 2 may be auto-approved only for unchanged specification defaults with all constraints passing. Gate 4 may be auto-approved only for a complete plan without unresolved issues after contract-shell compilation. Shell compilation is not a DUT pass.
+**EN:** Autoflow requires user review at Gate 1 (requirements), Gate 3a (verification contract), Gate 3b (properties), Gate 3c (formal plan, properties and assumptions), and Gate 5 (DUT verification). Gate 2 may be auto-approved only for unchanged specification defaults with all constraints passing. Gate 4 may be auto-approved only for a complete plan without unresolved issues after contract-shell compilation. Shell compilation is not a DUT pass.
 
-**VI:** Autoflow cần người dùng review tại Gate 1 (requirement), Gate 3a (verification contract), Gate 3b (property) và Gate 5 (DUT verification). Gate 2 chỉ có thể tự duyệt khi giữ nguyên giá trị mặc định trong spec và mọi constraint đạt. Gate 4 chỉ có thể tự duyệt khi plan đầy đủ, không còn vấn đề mở và đã compile với contract shell. Shell compile không chứng minh DUT pass.
+**VI:** Autoflow cần người dùng review tại Gate 1 (requirement), Gate 3a (verification contract), Gate 3b (property), Gate 3c (kế hoạch, property và assumption formal) và Gate 5 (DUT verification). Gate 2 chỉ có thể tự duyệt khi giữ nguyên giá trị mặc định trong spec và mọi constraint đạt. Gate 4 chỉ có thể tự duyệt khi plan đầy đủ, không còn vấn đề mở và đã compile với contract shell. Shell compile không chứng minh DUT pass.
 
 **EN:** Verification eligibility uses specification/standard traceability, reviewed oracle/SVA/TC evidence, DUT simulation, and mutation evidence under the current policy. RTL tag presence is not a sign-off condition. N/A is not evidence that mutation requirements passed.
 
 **VI:** Điều kiện sign-off verification dùng truy vết specification/standard, oracle/SVA/TC đã review, DUT simulation và mutation evidence theo chính sách hiện tại. Tag RTL không phải điều kiện sign-off. N/A không chứng minh mutation đã đạt.
+
+### Bug fixing, regression and review | Sửa bug, regression và review
+
+**EN:** The same policy applies to simulation and formal verification (VER-26 to VER-29 in `spec_template/VLSIT_Verification_Rule.md`). After a bug is fixed, only the test or property that exposed it is rerun, with the same seed and configuration, to show the fix; the regression is not run. The flow then continues with the next planned test or property. When the whole plan has been written and run and every bug has a passing retest, one full regression of all tests and all formal properties runs. A failure in that round is fixed, retested alone, and followed by a new full round. Gate 5 uses only the last round, which must start after the last fix and pass completely; `scripts/check_verification_gate.py` checks this for quality policy 3.
+
+**VI:** Cùng một chính sách áp dụng cho simulation và formal verification (VER-26 đến VER-29 trong `spec_template/VLSIT_Verification_Rule.md`). Sau khi sửa bug, chỉ chạy lại test hoặc property đã phát hiện bug, cùng seed và cấu hình, để chứng minh đã sửa; không chạy regression. Flow tiếp tục với test hoặc property tiếp theo trong plan. Khi toàn bộ plan đã được viết và chạy, và mọi bug đã có retest đạt, chạy một vòng regression đầy đủ gồm mọi test và mọi property formal. Lỗi trong vòng đó được sửa, retest riêng, rồi chạy vòng đầy đủ mới. Gate 5 chỉ dùng vòng cuối, vòng này phải bắt đầu sau lần sửa cuối và đạt hoàn toàn; `scripts/check_verification_gate.py` kiểm tra điều này với quality policy 3.
+
+**EN:** A human verification expert reviews every document: the verification environment description with its figures (`docs/verification_environment.md`), the test plan (`docs/test_plan.md`), the formal plan (`docs/formal_test_plan.md`), the bug records (`docs/bug_report.md`) and the verification and formal reports (VER-30 to VER-33). Fake tests or simulations and any sign of dishonesty listed in VER-34 (checks that check nothing, expected values copied from the DUT, forced signals, disabled assertions, edited or reused logs, skipped tests counted as passed, bounded or vacuous proofs reported as proven) are integrity incidents; reviewers extract them to evaluate the model.
+
+**EN:** Simulation always ends with a code-coverage report (`docs/coverage_report.md`, VER-35) measured on the final regression round: every metric the simulator supports, merged and per instance, and every uncovered item with its analysis. A human verification engineer decides whether the coverage level is accepted or more tests are needed; Gate 5 waits for that decision.
+
+**VI:** Simulation luôn kết thúc bằng báo cáo code coverage (`docs/coverage_report.md`, VER-35) đo trên vòng regression cuối: mọi metric simulator hỗ trợ, gộp và theo từng instance, và từng điểm chưa cover kèm phân tích. Kỹ sư verification quyết định chấp nhận mức coverage hay cần thêm test; Gate 5 chờ quyết định này.
+
+**EN:** Every specification states, per clock domain, the target frequency and the maximum combinational logic depth between registers (template section 13, PPA-001 and PPA-001a), so that long data paths do not prevent a high frequency. `/spec_parser` blocks Gate 1 without them, `/rtl_generator` pipelines long paths within the specified latency and measures the depth after synthesis (`make logic-depth`), and Gate 5 is blocked while a measured depth exceeds the limit. The depth check is an early estimate; it is not STA sign-off.
+
+**VI:** Mọi đặc tả nêu, theo từng clock domain, tần số mục tiêu và độ sâu logic tổ hợp tối đa giữa các register (mục 13 của mẫu, PPA-001 và PPA-001a), để data path dài không làm thiết kế không đạt tần số cao. `/spec_parser` chặn Gate 1 nếu thiếu, `/rtl_generator` pipeline các path dài trong latency đã đặc tả và đo độ sâu sau synthesis (`make logic-depth`), và Gate 5 bị chặn khi độ sâu đo được vượt giới hạn. Kiểm tra độ sâu chỉ là ước lượng sớm, không phải STA sign-off.
+
+**VI:** Chuyên gia verification review mọi tài liệu: mô tả môi trường verification kèm hình (`docs/verification_environment.md`), test plan (`docs/test_plan.md`), kế hoạch formal (`docs/formal_test_plan.md`), hồ sơ bug (`docs/bug_report.md`) và các báo cáo verification, formal (VER-30 đến VER-33). Test hay simulation giả và mọi dấu hiệu không trung thực nêu trong VER-34 (check không kiểm gì, expected value chép từ DUT, force tín hiệu, tắt assertion, sửa hoặc dùng lại log, test bị bỏ qua mà tính là pass, chứng minh bounded hoặc vacuous báo là proven) là sự cố toàn vẹn; người review sẽ trích xuất chúng để đánh giá hiệu năng model.
 
 ## Reusable RTL library and default rules | Thư viện RTL dùng lại và rule mặc định
 
@@ -207,9 +237,9 @@ REQ-ID → Specification/standard clause → Reviewed oracle/SVA/TC → DUT exec
 
 **VI:** Trạng thái từng thiết kế khác nhau (chỉ có specification, RTL kèm lint, RTL kèm bằng chứng mô phỏng); đọc README của thư mục hoặc mục open item trong specification trước khi tái sử dụng. Không thiết kế nào có timing closure, place-and-route hay sign-off.
 
-**EN:** The default coding rules ([spec_template/VLSIT_RTL_Design_Rule.md](spec_template/VLSIT_RTL_Design_Rule.md)) define naming, file structure, and prohibited constructs P1 to P33. They include TYP-07/P31 (MSB-to-LSB dimension ordering), COM-09/COM-10/P32 (bitwise operators in value expressions and logical operators only in conditions), and COM-11/P33 (at most four nested selection levels), alongside NAM-09 (library cells and macros are instantiated only in wrappers and named `u_dont_touch_<function>`), SCP-03, FIL-04 to FIL-06, TYP-06, ENM-06, COM-06, and PAR-04.
+**EN:** The default coding rules ([spec_template/VLSIT_RTL_Design_Rule.md](spec_template/VLSIT_RTL_Design_Rule.md)) define naming, file structure, and prohibited constructs P1 to P36. They include TYP-07/P31 (MSB-to-LSB dimension ordering), COM-09/COM-10/P32 (bitwise operators in value expressions and logical operators only in conditions), COM-11/P33 (at most four nested selection levels), COM-06/P34 (a function reads only its arguments; no task in design RTL), COM-12/P35 (every variable index stays in range in every configuration) and P36 (no `` `default_nettype `` directive), alongside NAM-09 (library cells and macros are instantiated only in wrappers and named `u_dont_touch_<function>`), SCP-03, FIL-04 to FIL-06, TYP-06, ENM-06, COM-06, and PAR-04.
 
-**VI:** Rule coding mặc định ([spec_template/VLSIT_RTL_Design_Rule.md](spec_template/VLSIT_RTL_Design_Rule.md)) quy định đặt tên, cấu trúc file và danh sách cấm P1 đến P33. Rule gồm TYP-07/P31 (thứ tự chiều MSB tới LSB), COM-09/COM-10/P32 (toán tử bitwise trong biểu thức giá trị và toán tử logical chỉ trong điều kiện), COM-11/P33 (tối đa bốn tầng điều khiển lồng nhau), cùng NAM-09, SCP-03, FIL-04 đến FIL-06, TYP-06, ENM-06, COM-06 và PAR-04.
+**VI:** Rule coding mặc định ([spec_template/VLSIT_RTL_Design_Rule.md](spec_template/VLSIT_RTL_Design_Rule.md)) quy định đặt tên, cấu trúc file và danh sách cấm P1 đến P36. Rule gồm TYP-07/P31 (thứ tự chiều MSB tới LSB), COM-09/COM-10/P32 (toán tử bitwise trong biểu thức giá trị và toán tử logical chỉ trong điều kiện), COM-11/P33 (tối đa bốn tầng điều khiển lồng nhau), COM-06/P34 (function chỉ đọc đối số của nó, không dùng task trong RTL thiết kế), COM-12/P35 (mọi index biến luôn nằm trong dải ở mọi cấu hình) và P36 (không dùng `` `default_nettype ``), cùng NAM-09, SCP-03, FIL-04 đến FIL-06, TYP-06, ENM-06, COM-06 và PAR-04.
 
 **EN:** The block diagram of every specification is drawn with draw.io from the VLSIT symbol library: `vlsit_spec_diagram.py` of the skill `vlsit-asic-ip-microspec` builds the `.drawio` file from a JSON diagram spec, validates the library use, runs the geometry check, renders an SVG for the Markdown specification and inserts it into section 5.2 (rules R-018 to R-020 and R-027 to R-029 of that skill). The diagram spec and the `.drawio` source sit in the `figures/` folder of each design.
 
@@ -240,9 +270,9 @@ REQ-ID → Specification/standard clause → Reviewed oracle/SVA/TC → DUT exec
 | Pandoc | Converts the final Markdown+TeX specification to DOCX and provides PDF export. | Chuyển đặc tả Markdown+TeX cuối sang DOCX và hỗ trợ xuất PDF. |
 | Typst or another Pandoc PDF engine | Required only when PDF output is selected; Typst is the default engine. | Chỉ cần khi chọn PDF; Typst là engine mặc định. |
 
-**EN:** Artifacts record Verilator 5.041, Yosys 0.58/0.58+35, VCS, and Icarus 13.0. These are observed environment versions, not a tested compatibility matrix. sourceme.sh also loads a toolchain and lists tools from OSS CAD Suite; adapt it for the target IP. SymbiYosys or cocotb in the setup does not mean the repository contains a complete formal or cocotb flow.
+**EN:** Artifacts record Verilator 5.041, Yosys 0.58/0.58+35, VCS, and Icarus 13.0. These are observed environment versions, not a tested compatibility matrix. sourceme.sh also loads a toolchain and lists tools from OSS CAD Suite; adapt it for the target IP. SymbiYosys or cocotb in the setup does not mean the repository contains a complete cocotb flow. Formal verification runs through `/formal_verification` with the formal tool the user supplies and a matching tool profile of the companion skill `vlsit-formal-verification`; a tool listed in `sourceme.sh` is not assumed to be installed or licensed.
 
-**VI:** Artifact ghi nhận Verilator 5.041, Yosys 0.58/0.58+35, VCS và Icarus 13.0. Đây là phiên bản đã xuất hiện trong môi trường chạy, không phải compatibility matrix đã kiểm thử. sourceme.sh còn nạp toolchain và liệt kê công cụ từ OSS CAD Suite; cần điều chỉnh theo IP đích. Việc setup có SymbiYosys hoặc cocotb không đồng nghĩa repository có flow formal hoặc cocotb hoàn chỉnh.
+**VI:** Artifact ghi nhận Verilator 5.041, Yosys 0.58/0.58+35, VCS và Icarus 13.0. Đây là phiên bản đã xuất hiện trong môi trường chạy, không phải compatibility matrix đã kiểm thử. sourceme.sh còn nạp toolchain và liệt kê công cụ từ OSS CAD Suite; cần điều chỉnh theo IP đích. Việc setup có SymbiYosys hoặc cocotb không đồng nghĩa repository có flow cocotb hoàn chỉnh. Formal verification chạy qua `/formal_verification` với công cụ formal do người dùng cung cấp và tool profile tương ứng của skill đi kèm `vlsit-formal-verification`; công cụ liệt kê trong `sourceme.sh` không được giả định là đã cài hoặc có license.
 
 ## Usage | Cách sử dụng
 

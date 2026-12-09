@@ -174,6 +174,61 @@
       "items": {
         "type": "string"
       }
+    },
+    "timing_targets": {
+      "type": "array",
+      "description": "Target frequency and maximum combinational logic depth per clock domain (HDS section 13, PPA-001 and PPA-001a). Gate 1 is blocked while a clock domain has no entry.",
+      "items": {
+        "type": "object",
+        "required": [
+          "clock",
+          "target_mhz",
+          "max_logic_levels",
+          "depth_unit",
+          "source"
+        ],
+        "properties": {
+          "clock": {
+            "type": "string",
+            "description": "Clock ID of HDS section 17.1.1."
+          },
+          "target_mhz": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "max_logic_levels": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "depth_unit": {
+            "type": "string",
+            "description": "For example gate levels of the mapped netlist."
+          },
+          "technology": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pipeline_policy": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Which latencies may grow by pipelining."
+          },
+          "req_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "description": "HDS section or table row."
+          }
+        }
+      }
     }
   }
 }

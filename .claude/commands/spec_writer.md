@@ -4,7 +4,7 @@ Create a reviewable hardware IP specification from the user's design description
 
 ## Inputs and decisions
 
-1. Inspect the user's description and existing specification files. Ask only for missing facts that affect behavior or interface: IP purpose, ports and protocols, clocks and resets, parameters and legal values, functional behavior, timing, errors, and optional features.
+1. Inspect the user's description and existing specification files. Ask only for missing facts that affect behavior or interface: IP purpose, ports and protocols, clocks and resets, parameters and legal values, functional behavior, timing, errors, and optional features. Always ask for the target frequency of every clock domain and the maximum combinational logic depth between registers (PPA-001 and PPA-001a of the template), the target technology or library, and which latencies may grow by pipelining; if the user does not know the depth, propose one derived from the frequency and library as shown in template section 13, with the calculation, for the user to confirm.
 2. For each user decision, follow .agents/skills/decision_prompt_standard.md. Explain terms, supported options, effects, a concrete example, and a reasoned recommendation. Do not invent missing requirements.
 3. Separate normative requirements from assumptions, examples, implementation suggestions, and unresolved decisions. Record each requirement's source. Identify the exact revision and errata of any applicable protocol standard.
 
@@ -24,4 +24,4 @@ Write equations as TeX math in Markdown: `$...$` for inline equations and `$$...
 
 Before presenting the HDS for approval, reconcile the numbered 11.2 subsections with the feature/profile tables and CSR workbook. Verify that each table has six columns, each supplied action is supported, and overview step IDs and optional branches agree with the Mermaid flowchart. Identify DMA, interrupt and other platform-owned actions separately. Record unsupported paths, designer-approved mode shortfalls and unresolved behavior explicitly. The bundled example illustrates structure and cannot substitute for another IP specification.
 
-Review the draft with the user, apply corrections, and obtain explicit approval before Gate 1 parsing. Report the path and unresolved items. Do not create RTL, SVA, or a testbench in this phase.
+Do not present the HDS for approval while PPA-001 or PPA-001a is missing for any clock domain. Review the draft with the user, apply corrections, and obtain explicit approval before Gate 1 parsing. Report the path and unresolved items. Do not create RTL, SVA, or a testbench in this phase.

@@ -11,7 +11,7 @@ from pathlib import Path
 
 PHASES = {
     "rtl-hierarchy-diagram": {"rtl", "build"},
-    "source-command-autoflow": {"spec", "config", "rtl", "rtl_rules", "contract", "sva", "tb", "trace", "build", "coverage", "docs"},
+    "source-command-autoflow": {"spec", "config", "rtl", "rtl_rules", "contract", "sva", "tb", "formal", "trace", "build", "coverage", "docs"},
     "source-command-spec-writer": {"spec"},
     "source-command-spec-parser": {"spec", "config"},
     "source-command-config-ui": {"spec", "config"},
@@ -21,7 +21,9 @@ PHASES = {
     "source-command-sva-generator": {"spec", "config", "contract", "sva", "trace", "makefile"},
     "source-command-tb-generator": {"spec", "config", "contract", "tb", "trace", "makefile"},
     # RTL is included only when it is the DUT or a structural coverage diagnostic.
-    "source-command-verification": {"spec", "config", "contract", "rtl", "sva", "tb", "trace", "build", "coverage"},
+    "source-command-verification": {"spec", "config", "contract", "rtl", "sva", "tb", "trace", "build", "coverage", "formal"},
+    # Formal planning is specification-based; RTL is indexed only to bind the wrapper and diagnose counterexamples.
+    "source-command-formal-verification": {"spec", "config", "contract", "rtl", "formal", "trace", "build", "makefile"},
     "source-command-code-coverage": {"config", "contract", "rtl", "tb", "trace", "build", "coverage"},
     "source-command-spec-pdf-generator": {"spec", "config", "contract", "sva", "tb", "trace", "build", "coverage", "docs"},
 }
@@ -40,7 +42,7 @@ def categories(path: Path) -> set[str]:
         result.add("config")
     if "rtm" in name or "verification_report" in name:
         result.add("trace")
-    verification_source = bool(parts & {"tb", "testbench", "sva", "verification"})
+    verification_source = bool(parts & {"tb", "testbench", "sva", "verification", "formal"})
     is_rtl_rule = "rtl_rule" in name or "coding_rule" in name or ("rtl" in name and "rule" in name)
     is_design_rtl = not is_rtl_rule and (
         "rtl" in parts or (path.suffix.lower() in RTL_EXTENSIONS and not verification_source)
@@ -55,6 +57,8 @@ def categories(path: Path) -> set[str]:
         result.add("sva")
     if "tb" in parts or "testbench" in parts or "testplan" in name or "tests" in parts:
         result.add("tb")
+    if "formal" in parts or "formal" in name:
+        result.add("formal")
     if "coverage" in name or "coverage" in parts:
         result.add("coverage")
     if (

@@ -81,6 +81,7 @@ flowchart TD
         A4["rtl_generator\nPhase 3R\n──────────────────\nRTL · lint · synthesis\nSpec/config/RTL rules"]
         A5["tb_generator\nPhase 4\n──────────────────\nTests from contract\nInterface-shell compile"]
         A6["sva_generator\nPhase 3V\n──────────────────\nSVA from contract\nInterface-shell compile"]
+        A10["formal_verification\nPhase 3F\n──────────────────\nFormal plan from spec\nUser-supplied tool"]
     end
 
     FORK --> PAR
@@ -88,14 +89,21 @@ flowchart TD
     A4 --> JOIN
     A5 --> G4
     A6 --> G3b
+    A10 --> G3c
 
     G3b{"⏸ GATE 3b\nProperty Review"}
     G3b -->|"yes"| JOIN
     G3b -->|"no"| STOP3(["Stop"])
     G4(["✓ GATE 4\nPlan review/approval"]) --> JOIN
+    G3c{"⏸ GATE 3c\nFormal Plan Review"}
+    G3c -->|"yes"| JOIN
+    G3c -->|"no"| STOP3c(["Stop"])
 
     JOIN --> A7
-    A7["verification\nDUT integration + simulation\nAdapter checks compatibility\nGolden oracle remains fixed"] --> G5
+    JOIN --> A11
+    A7["verification\nDUT integration\nSimulation test by test\nFix: rerun failing test only"] --> REG
+    A11["formal_verification\nFormal property by property\nFix: rerun failing property only"] --> REG
+    REG["One full regression round\nAll tests + all properties\nFailure: fix, retest, new round"] --> G5
 
     G5{"⏸ GATE 5\nHuman Review"}
     G5 -->|"yes\n0 TC FAIL"| A8
@@ -120,18 +128,18 @@ flowchart TD
     classDef neutral  fill:#1e293b,stroke:#334155,color:#cbd5e1
 
     class A1 opt
-    class A2,A3,A6,A7,A8,A9 skill
-    class A4,A5 par
-    class G1,G3a,G3b,G5 gateH
+    class A2,A3,A6,A7,A8,A9,A11,REG skill
+    class A4,A5,A10 par
+    class G1,G3a,G3b,G3c,G5 gateH
     class G2,G4 gateA
-    class STOP1,STOP3,STOP5 stop
+    class STOP1,STOP3,STOP3c,STOP5 stop
     class DONE done
     class START,PRE,MODE neutral
 </div>
 
 <div class="note">
   <strong>Notes:</strong><br>
-  The branches are independent in their inputs; autoflow currently executes sequentially in one session without a parallel scheduler.<br>
+  The branches are independent in their inputs; autoflow runs sequentially in one session, except that simulation and formal run in parallel after DUT integration (background jobs or sub-agents when available, otherwise interleaved). After each bug fix only the failing test or property is rerun; the full regression runs once when the plan is complete.<br>
   Gates ⏸ are hard stops — the flow does not continue until the user types <code>yes</code>.<br>
   The verification contract, testbench, and SVA use the spec/config/standards oracle; only DUT integration reads RTL to check interface compatibility.
 </div>

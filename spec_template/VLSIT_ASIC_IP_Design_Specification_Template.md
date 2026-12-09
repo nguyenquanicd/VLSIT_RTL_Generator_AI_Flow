@@ -392,12 +392,15 @@ Separate hard requirements from estimates/goals. Record configuration, process/l
 
 | Metric ID | Metric | Target / limit | Conditions | Measurement method | Hard / goal |
 |---|---|---|---|---|---|
-| PPA-001 | Maximum frequency | <...> | <corner, voltage, config> | STA with named constraints | <...> |
+| PPA-001 | Target frequency, per clock domain (mandatory) | <MHz per clock ID of section 17.1.1> | <corner, voltage, config> | STA with named constraints; RTL synthesis gives an early estimate only | Hard |
+| PPA-001a | Maximum combinational logic depth, per clock domain (mandatory) | <N levels between two registers, or register and port> | <technology or library, unit: gate levels of the mapped netlist> | Longest register-to-register path in levels after synthesis (`ltp`/timing report) | Hard |
 | PPA-002 | Area | <...> | <library, utilization> | Cell area / placed area | <...> |
 | PPA-003 | Dynamic/leakage power | <...> | <activity and corner> | <tool/method> | <...> |
 | PERF-001 | Latency / throughput | <...> | <traffic> | Simulation / analysis | <...> |
 
 Do not claim timing closure from RTL synthesis alone. Link the SDC and analysis flow for clocks, I/O delays, uncertainty, exceptions, and corners.
+
+PPA-001 and PPA-001a are mandatory for every clock domain; a specification without them is not approved at Gate 1. Derive the logic-depth limit from the target frequency and the library: the clock period minus clock-to-Q, setup time and uncertainty, divided by the delay of a typical gate of the target library, with a margin for wiring. Example: 500 MHz (2 ns), 0.25 ns of register overhead and 0.06 ns per gate level give at most about 25 levels; with a 30% wiring margin, set 18 levels. State the pipeline policy: which data paths are pipelined, the number of stages, the resulting latency, and which latencies may change if a path exceeds the limit (any change of latency visible at a port is a specification change). Paths that are not single-cycle (multicycle) are listed with their SDC exception in section 17.1.3.
 
 ## 14. RTL implementation contract
 

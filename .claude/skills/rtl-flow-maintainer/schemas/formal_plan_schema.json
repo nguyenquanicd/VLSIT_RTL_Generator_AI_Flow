@@ -1,0 +1,168 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Formal verification plan (Gate 3c)",
+  "description": "Written by /formal_verification from the approved specification only (VER-21, VER-22). Nothing runs on the DUT before gate_3c_approved is true.",
+  "type": "object",
+  "required": [
+    "metadata",
+    "properties",
+    "simulation_only"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": [
+        "ip_name",
+        "tool",
+        "tool_version",
+        "tool_profile",
+        "plan_path",
+        "plan_sha256",
+        "gate_3c_approved"
+      ],
+      "properties": {
+        "ip_name": {
+          "type": "string"
+        },
+        "spec_revision": {
+          "type": "string"
+        },
+        "verification_contract_revision": {
+          "type": "string"
+        },
+        "tool": {
+          "type": "string",
+          "description": "Formal tool supplied by the user."
+        },
+        "tool_version": {
+          "type": "string"
+        },
+        "tool_profile": {
+          "type": "string",
+          "description": "Keyword profile of the companion skill vlsit-formal-verification, for example q3aformal."
+        },
+        "plan_path": {
+          "type": "string"
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "property_files": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          },
+          "description": "Property, assumption and wrapper files to SHA-256."
+        },
+        "compile_log": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gate_3c_approved": {
+          "type": "boolean"
+        },
+        "approved_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approved_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "property_id",
+          "req_id",
+          "kind",
+          "file",
+          "expected"
+        ],
+        "properties": {
+          "property_id": {
+            "type": "string"
+          },
+          "req_id": {
+            "type": "string"
+          },
+          "clause": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "assert",
+              "assume",
+              "cover"
+            ]
+          },
+          "file": {
+            "type": "string"
+          },
+          "claim": {
+            "type": "string"
+          },
+          "expected": {
+            "enum": [
+              "proof",
+              "bounded"
+            ]
+          },
+          "depth": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "depth_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Required when expected is bounded."
+          },
+          "assumption_source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Specification or standard clause of an assumption."
+          }
+        }
+      }
+    },
+    "simulation_only": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "req_id",
+          "reason"
+        ],
+        "properties": {
+          "req_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
