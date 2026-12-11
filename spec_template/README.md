@@ -6,9 +6,9 @@
 
 ## Specification filename
 
-**VI:** Khi tạo hoặc sửa design HDS trong flow này, lưu file theo dạng `VLSIT_<DESIGN_FUNCTION>_HDS.md`. Viết tên chức năng in hoa và thay khoảng trắng hoặc dấu gạch nối bằng dấu gạch dưới, ví dụ `VLSIT_TIMER_HDS.md`.
+**VI:** Thư mục `spec/` của thiết kế là thư mục đặc tả: file TOP và, trong `modules/`, mỗi module viết cho IP có một file đặc tả, được link từ mục 14.2 của HDS. Khi tạo hoặc sửa design HDS trong flow này, lưu file theo dạng `VLSIT_<DESIGN_FUNCTION>_HDS.md`. Viết tên chức năng in hoa và thay khoảng trắng hoặc dấu gạch nối bằng dấu gạch dưới, ví dụ `VLSIT_TIMER_HDS.md`.
 
-**EN:** When creating or revising a design HDS in this flow, name the file `VLSIT_<DESIGN_FUNCTION>_HDS.md`. Use an uppercase function name and replace spaces or hyphens with underscores; for example, `VLSIT_TIMER_HDS.md`.
+**EN:** The design's `spec/` directory is the specification folder: the TOP file and, under `modules/`, one module specification per module written for the IP, linked from HDS section 14.2. When creating or revising a design HDS in this flow, name the file `VLSIT_<DESIGN_FUNCTION>_HDS.md`. Use an uppercase function name and replace spaces or hyphens with underscores; for example, `VLSIT_TIMER_HDS.md`.
 
 ## Source format and exports
 
@@ -20,6 +20,7 @@
 
 - VLSIT_ASIC_IP_Design_Specification_Template.md — cấu trúc đặc tả IP; mục 13 bắt buộc tần số mục tiêu và độ sâu logic tổ hợp tối đa theo clock domain (PPA-001, PPA-001a) / IP specification structure; section 13 requires the target frequency and the maximum combinational logic depth per clock domain (PPA-001, PPA-001a).
 - VLSIT_Commercial_HDS_Section_Guide.md — hướng dẫn song ngữ về các mục HDS cho IP thương mại / bilingual section guide for commercial IP HDS.
+- VLSIT_Module_Specification_Template.md — mẫu đặc tả từng module (13 mục, gọn hơn TOP, block function nét đứt ở mục 4.2), lưu tại `spec/modules/M<NN>_<module>.md` / module specification template (13 sections, shorter than the TOP file, dashed function blocks in section 4.2), saved as `spec/modules/M<NN>_<module>.md`.
 - VLSIT_CSR_Specification_Template.xlsx — register map và field definitions / bản đồ thanh ghi và định nghĩa field.
 - VLSIT_RTL_Design_Rule.md — coding rules cho RTL ASIC / ASIC RTL coding rules.
 - VLSIT_Verification_Rule.md (v3) — rule cho chất lượng testcase, bằng chứng thực thi, formal verification song song với simulation, sửa bug chỉ chạy lại test lỗi rồi một vòng regression đầy đủ khi xong plan, tài liệu cho chuyên gia review, báo cáo coverage do kỹ sư duyệt, tính trung thực, và lưu giữ kết quả / rules for testcase quality, runtime evidence, formal verification in parallel with simulation, targeted retest after each fix and one full regression when the plan is complete, documents for expert review, a coverage report accepted by an engineer, honesty, and retention.

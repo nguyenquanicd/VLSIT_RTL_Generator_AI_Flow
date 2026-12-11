@@ -8,7 +8,7 @@ Use the supplied specification path. In this repository flow, an HDS created or 
 
 ## Requirement extraction
 
-For an HDS authored in this flow, check section 11.2 against the template before Gate 1. Preserve sequence IDs, applicability, ordering, external dependencies and observable results as traceable inputs. Flag unsupported or unconfirmed paths explicitly. Examples and software driver choices become design requirements only where the approved HDS makes them normative.
+When the specification is a folder, read the TOP file and every module specification linked in HDS section 14.2 (`spec/modules/M<NN>_<module>.md`); extract module features, functions, function blocks, ports, FSMs, waveforms and PPA as requirements traced to their module file and section, and list a `new` or `structural` module without a module file as a Gate 1 blocker. For an HDS authored in this flow, check section 11.2 against the template before Gate 1. Preserve sequence IDs, applicability, ordering, external dependencies and observable results as traceable inputs. Flag unsupported or unconfirmed paths explicitly. Examples and software driver choices become design requirements only where the approved HDS makes them normative.
 
 1. Read every section. Assign unique, zero-padded REQ-IDs starting with REQ-001. Classify functional, interface, timing, and constraint requirements. Mark optional behavior explicitly.
 2. Split behaviors that can fail independently or require separate checks. Do not create requirements for rationale, out-of-scope statements, or illustrative waveforms.

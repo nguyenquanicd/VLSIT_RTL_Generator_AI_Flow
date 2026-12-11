@@ -415,11 +415,11 @@ Declare overridable parameters as parameter logic [31:0] PARA_<NAME>, with exact
 Use statically bounded, zero-based generate loops and declare genvar in the generate-for header. Use named port and parameter connections. Prefer clock enables; any ICG must use an approved dedicated module with a scan test-enable. Do not use signed/two-state hardware types, packages/imports, interfaces, RTL macros, initial blocks, simulation delays, casex, plain always, latches, multiple drivers, positional/wildcard connections, or unsupported constructs. Each RTL file header shall contain Project, Author: <USER_NAME> (user), AI Flow, AI Flow Page, Date, and Description. Indent with spaces only, do not use the default_nettype directive (lint/elaboration checking finds undeclared identifiers), comment each logic section, and keep RTL comment lines at or below 100 characters. REF-003 is the detailed authority.
 ### 14.2 RTL hierarchy
 
-| Module | Responsibility | Parent / instance | Clock/reset domains | Interface |
-|---|---|---|---|---|
-| m_<function> | <single function> | <parent/u_instance> | <...> | <...> |
+| Module | Responsibility | Parent / instance | Clock/reset domains | Interface | Source | Module specification |
+|---|---|---|---|---|---|---|
+| m_<function> | <single function> | <parent/u_instance> | <...> | <...> | <top / new / structural / reused / generated> | <[M01](modules/M01_m_<function>.md) or N/A: reason> |
 
-Identify structural top, state owners, and placement of protocol adapters, decode, arithmetic, and register logic. Keep functional logic in child modules.
+Identify structural top, state owners, and placement of protocol adapters, decode, arithmetic, and register logic. Keep functional logic in child modules. Source is `top` for the IP top (described by this file), `new` or `structural` for a module written for this IP, `reused` for a library module with its own specification, and `generated` for generated RTL such as the CSR block. Every `new` and `structural` module has its own module specification `modules/M<NN>_<module>.md` beside this file, written from `VLSIT_Module_Specification_Template.md` and linked in the last column; a `reused` or `generated` module links its own document or the CSR workbook.
 
 ### 14.3 Synthesis assumptions
 
