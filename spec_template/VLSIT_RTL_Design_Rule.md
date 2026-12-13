@@ -217,6 +217,24 @@ end
 - **COM-10** `[NEW]` The logical operators `&&`, `||`, and `!` are used only in a condition: the condition of `if` / `else if`, the condition of `? :`, and the condition of a `for` or `while` loop. They are never used where a value is produced (COM-09). Use `~` for bitwise inversion, `&` for bitwise AND, and `|` for bitwise OR in a value expression. The relational operators (`==`, `!=`, `<`, `<=`, `>`, `>=`) are not logical operators and are allowed in both contexts.
 - **COM-11** `[NEW]` Procedural control nesting MUST NOT exceed four levels in one `always_comb`, `always_ff`, or function. Count each `if` / `else if` / `else` chain and each `case` / `casez` statement as one level; an `else if` continues the level of its `if`, and a `begin` / `end` block does not add a level. A `case` or `if` inside a `case` item, and a `case` inside an `if`, adds one level. `for` and `while` bodies do not add a level under this rule, and the reset test that opens a sequential process is not counted (COM-08). When a function needs more than four levels, restructure it with a `case`, a helper function, or a submodule.
 - **COM-12** `[NEW]` A variable index or part-select base into a vector or array MUST be in range for every value it can take in every parameter configuration. When the index can exceed the declared range (for example a 5-bit index into a vector of `PARA_X_MAX` bits, or a 9-bit index into a 287-entry history), the access is guarded so that an out-of-range index never reaches the select, either by `(w_idx < LEN) ? vec[w_idx] : '0` or by sizing the vector to the full index range. An out-of-range read returns X in simulation and an arbitrary value in synthesis, and an out-of-range write is dropped in simulation, so equivalence tools report a mismatch (P35).
+- **COM-13** `[NEW]` In one `always_ff` or `always_comb`, all assignments to one signal MUST belong to a single selection statement: one `if` / `else if` / `else` chain or one `case` / `casez` (with any nesting inside its branches), plus the reset branch that opens a sequential process and, in an `always_comb`, the default assignment at its top (COM-02). Two or more independent top-level statements that each assign the same signal (for example `if (a) x <= 0; if (b) x <= 1;`), or an unconditional assignment after a selection that assigns it, MUST NOT be written: the priority is then hidden in statement order (the last executed assignment wins), a reader must simulate every statement to know the next value, and a later edit reorders the priority silently. The signal is counted by its name, so the elements and bits of a vector or array count as the same signal; a group of bits with its own function is declared as a signal of its own. Write the priority explicitly: list the conditions from the highest priority (the statement that came last) to the lowest in one chain, as a `casez` on the concatenated condition bits when there are three or more (COM-08), and compute a complex next value in an `always_comb` (`w_<name>_nxt`) that the `always_ff` loads (SEQ rules). For example:
+
+```systemverilog
+// Wrong: reg_dpid_i is assigned by four independent if statements; the last true one wins.
+if (w_edge_i[19]) reg_dpid_i[gen_ep] <= 1'b0;
+if (w_edge_i[20]) reg_dpid_i[gen_ep] <= 1'b1;
+if (w_hit_setup[gen_ep] & (gen_ep == 0)) reg_dpid_i[0] <= 1'b1;
+if (w_hit_i_commit[gen_ep]) reg_dpid_i[gen_ep] <= ~reg_dpid_i[gen_ep];
+
+// Right: one casez, highest priority first.
+casez ({w_hit_i_commit[gen_ep], w_hit_setup[gen_ep] & (gen_ep == 0), w_edge_i[20], w_edge_i[19]})
+  4'b1???: reg_dpid_i[gen_ep] <= ~reg_dpid_i[gen_ep];
+  4'b01??: reg_dpid_i[gen_ep] <= 1'b1;
+  4'b001?: reg_dpid_i[gen_ep] <= 1'b1;
+  4'b0001: reg_dpid_i[gen_ep] <= 1'b0;
+  default: reg_dpid_i[gen_ep] <= reg_dpid_i[gen_ep];
+endcase
+```
 
 ## 5. Arithmetic and widths
 
@@ -474,6 +492,7 @@ endmodule
 | P34 | `[NEW]` A function that reads a module signal (port, `w_*`, `reg_*`) by name; any `task` in design RTL | Pass the signal as an `input` argument (COM-06) |
 | P35 | `[NEW]` An unguarded variable index or part-select that can fall outside the declared range | Range guard or full-range sizing (COM-12) |
 | P36 | `[NEW]` A `` `default_nettype `` directive, with any value, in design RTL | Explicit declarations; lint finds undeclared identifiers (TYP-03) |
+| P37 | `[NEW]` One signal assigned by two or more independent top-level statements of the same process (`if (a) x <= 0; if (b) x <= 1;`) | One `if` / `else if` chain or one `case` / `casez` per signal, priority written explicitly (COM-13) |
 
 ## 11. Tapeout readiness checklist
 
