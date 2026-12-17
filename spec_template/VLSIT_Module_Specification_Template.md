@@ -34,6 +34,8 @@ This file is one section of the IP specification (rules R-081 to R-084). The TOP
 
 ### 4.1 Function blocks and child instances
 
+Name each function block for the RTL group comment. Describe its responsibility and relevant update, hold, reset and priority behavior.
+
 List the function blocks (logic written directly in the RTL of this module, drawn with a dashed outline) and the child module instances (solid outline). At most 10 function blocks.
 
 | Block | Type | Function | State elements | Inputs (from) | Outputs (to) |

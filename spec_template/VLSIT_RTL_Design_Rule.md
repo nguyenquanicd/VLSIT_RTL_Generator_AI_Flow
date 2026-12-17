@@ -287,7 +287,7 @@ end
 ## 7. Hierarchy, instances, generate, memories
 
 - **HIE-01** One synthesizable module per `.sv` file; the file name equals the module name.
-- **HIE-02** The design top is a structural wrapper: interface, parameters, interconnect declarations, and submodule instances only. Any logic goes in a named child module.
+- **HIE-02** Implement the hierarchy in the specification. A top designated as a structural wrapper contains interface, parameters, interconnect declarations and named instances only. A functional top may contain its specified logic and child instances. Keep required library and integration boundaries. For fixes, modifications and rework, preserve the existing module hierarchy unless the user explicitly requests a hierarchy change.
 - **HIE-03** Connect all ports and parameter overrides by name. Keep bus and its valid/ready/sideband order stable. The grouping and the layout of the module ports follow FIL-06 and FIL-05.
 - **HIE-04** Repeated explicit instances of one module get zero-based suffixes. Generate replication starts at index 0 with a descriptive block name; the elaborated hierarchy carries the index (`gen_lane[0].u_lane`).
 - **HIE-05** Use compile-time parameters and statically bounded generate loops for structural variation. The `genvar` is declared in the generate-`for` header (`for (genvar gen_idx = 0; ...)`), never separately outside it. Keep elaboration choices separate from run-time behavior.
@@ -510,7 +510,7 @@ Confirm before accepting an RTL handoff:
 
 ## 12. Comments and assertions
 
-- **CMT-01** Add a concise functional comment before each distinct logic section: each continuous-assignment group, each combinational or sequential process, and each related group of submodule instances. State the behavior, assumptions, reset/validity conditions, and recovery behavior.
+- **CMT-01** Add a concise functional comment before each distinct logic section: each continuous-assignment group, each combinational or sequential process, and each related group of submodule instances. State the behavior, assumptions, reset/validity conditions, and recovery behavior. Start each named function group with a concise comment tied to its specification function block. Describe its purpose and, where relevant, update or hold conditions, reset, priority, data transformation or error handling.
 - **CMT-02** Also explain design intent, protocol assumptions, non-obvious sizing, resetless-state conditions, and synthesis-sensitive structures. Describe behavior or rationale, not statement-by-statement paraphrase.
 - **CMT-03** Keep comments synchronized with the implementation.
 - **CMT-05** `[NEW]` A comment line MUST NOT exceed 100 characters. Split a longer comment into several `//` lines, each a readable phrase, so it does not overflow the screen. The parameter comment structure is defined by PAR-02.

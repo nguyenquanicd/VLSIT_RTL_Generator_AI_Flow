@@ -9,6 +9,8 @@ Use this skill when the user requests this phase of the repository's hardware RT
 
 ## Execution rules
 
+- Implement the approved hierarchy and label the specified function groups under CMT-01. Preserve the existing hierarchy on fixes, modifications and rework unless the user explicitly requests a hierarchy change.
+
 - Inspect the current specification, approvals, configuration, and artifacts before acting. Read other phase skills only when this phase requires them.
 - For an existing design, use scripts/prepare_skill_context.py with --phase source-command-rtl-generator and --root <design-root> as a navigation aid. Inspect original evidence before reporting results. Use scripts/summarize_eda_log.py for large logs when useful; summaries are not verification evidence.
 - Follow .agents/skills/decision_prompt_standard.md for every user choice or gate review. Explain terms, supported options, effects, a concrete example, and a reasoned recommendation. Do not repeat a decision already supplied.
