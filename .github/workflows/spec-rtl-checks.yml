@@ -1,0 +1,31 @@
+name: Spec, hierarchy, and RTL rules
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out the companion validators and smoke tests
+        uses: actions/checkout@v4
+        with:
+          repository: nguyenquanicd/VLSIT_ASIC_SOC_AI_SKILLS
+          ref: 781b50556c7b6c91a5538fd007f460bc5f87d05b
+          path: companion-skills
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check this repo's spec template, hierarchy, and RTL rules
+        run: python -B companion-skills/.github/scripts/check_spec_rtl.py --templates spec_template
