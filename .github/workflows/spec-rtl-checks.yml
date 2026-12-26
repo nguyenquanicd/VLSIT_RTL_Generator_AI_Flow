@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: nguyenquanicd/VLSIT_ASIC_SOC_AI_SKILLS
-          ref: 781b50556c7b6c91a5538fd007f460bc5f87d05b
+          ref: e66a26de95146b1cc1c463f534f44edba437f37c
           path: companion-skills
           persist-credentials: false
       - uses: actions/setup-python@v5
