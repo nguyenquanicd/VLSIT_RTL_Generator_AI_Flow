@@ -157,6 +157,23 @@ def utc(value, label):
         raise GateError(f"{label} time {value!r} is not ISO-8601") from error
 
 
+def check_formal_signoff(root, formal):
+    """R-053 diagnostic results cannot be used as proof or activation evidence."""
+    require(formal.get("signoff_eligible", True) is True, "R-053: formal summary is diagnostic only")
+    diagnostic_ids = strings(formal.get("diagnostic_run_ids", []), "formal diagnostic run IDs")
+    properties = formal.get("properties") or []
+    for prop in properties:
+        pid = prop["property_id"]
+        require(prop.get("signoff_eligible", True) is True and str(prop.get("status", "")).lower() != "diagnostic"
+                and prop.get("run_id") not in diagnostic_ids, f"R-053: formal property {pid} uses a diagnostic run")
+        if "result_artifact" in prop:
+            ref = prop["result_artifact"]
+            data = read(artifact(root, ref["path"], ref["sha256"]))
+            require(data.get("signoff_eligible", True) is True and "constraint_exception" not in data
+                    and all(str(row.get("status", "")).upper() != "DIAGNOSTIC" for row in data["results"]),
+                    f"R-053: raw formal evidence for {pid} is diagnostic only")
+
+
 def check_regression(report, planned_tcs):
     """Quality policy 3 (VER-26 to VER-29): Gate 5 evidence comes from the last full regression round,
     which starts after the last bug fix and passes completely; every bug has a passing retest.
@@ -190,6 +207,8 @@ def check_regression(report, planned_tcs):
                 f"{label}: a targeted retest run is reused as regression evidence")
         require(bug.get("ai_hypothesis") is not True, f"{label}: root cause is still an unconfirmed AI hypothesis")
     formal = report.get("formal_summary") or {}
+    diagnostic_ids = strings(formal.get("diagnostic_run_ids", []), "formal diagnostic run IDs")
+    require(not diagnostic_ids.intersection(run_ids), "R-053: a diagnostic run is used in final regression")
     props = formal.get("properties") or []
     if props or prop_runs:
         require(formal.get("gate_3c_approved") is True, "formal properties ran without Gate 3c approval")
@@ -243,6 +262,7 @@ def check_gate5(root, final):
     plan, cases = load_plan(root, approved=True)
     report = read(artifact(root, "schemas/verification_report.json"))
     meta = report["metadata"]
+    check_formal_signoff(root, report.get("formal_summary") or {})
     version = meta.get("quality_policy_version")
     require(version in (2, 3), "legacy report cannot authorize Gate 5; quality_policy_version 2 or 3 is required")
     require(meta["approved_baseline_sha256"] == plan["metadata"]["approved_baseline_sha256"],

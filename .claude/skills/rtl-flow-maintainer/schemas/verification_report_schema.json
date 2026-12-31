@@ -791,6 +791,12 @@
     "formal_summary": {
       "type": "object",
       "properties": {
+        "diagnostic_run_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1},
+          "description": "R-053 diagnostics. These IDs must be absent from final regression and proof or activation evidence."
+        },
         "tool": {
           "type": [
             "string",
@@ -866,6 +872,15 @@
                   "null"
                 ],
                 "description": "Round of the final regression that produced this result; null for a per-property run."
+              },
+              "result_artifact": {
+                "type": "object",
+                "required": ["path", "sha256"],
+                "properties": {
+                  "path": {"type": "string", "minLength": 1},
+                  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+                },
+                "description": "Hash-bound raw formal result used for this property. A diagnostic result cannot supply Gate 5 evidence."
               }
             }
           }
