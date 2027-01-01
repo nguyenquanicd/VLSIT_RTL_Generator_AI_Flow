@@ -62,3 +62,11 @@ New reports use metadata.quality_policy_version = 3 (VER-26 to VER-29 of spec_te
 For new formal results, preserve the raw companion skill result file and set each selected property's `result_artifact` to its project-relative `path` and `sha256`. Record R-053 diagnostic IDs in `formal_summary.diagnostic_run_ids`. Gate 5 blocks diagnostic IDs in the selected evidence and blocks linked raw artifacts marked diagnostic even if a summary row claims proof. Historical artifacts without this link remain readable.
 
 Save the readiness hash as metadata.approved_evidence_sha256 only upon explicit sign-off, then run delivery. The checker compares records, paths, hashes and counts. It cannot establish whether evidence was deliberately fabricated, a checker is semantically correct or a reviewer actually inspected a waveform. Before sign-off the engineer verifies the original logs, waveform content and reported scope. A current report is mandatory for delivery. Historical reports remain readable as archives.
+
+When the approved HDS links a capability contract (R-093), include the linked
+CSR JSON and its SHA-256 in Gate 4 `baseline_inputs` and the compile check's
+matching baseline. At Gate 5 and delivery the checker uses the installed
+companion `vlsit-rtl-generator` skill to validate the approved contract and, for
+software-visible capabilities, `schemas/capability_results.json` (R-110). Gate 5
+approval binds the hash of those measurements. Keep the raw simulator logs and
+reproduction commands alongside the results.

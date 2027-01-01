@@ -30,6 +30,10 @@ Keep Gate 5 open while INTEGRITY_HOLD or a testcase quality gap remains. Every p
 
 Validate the v2 report against the maintainer verification-report schema. Before Gate 5, reconcile unique testcase and check IDs against the approved plan and coverage additions. Each waveform review must match the test source and every captured waveform by hash. Verify that the cited detecting checker is present in the matching baseline and negative evidence. Schema validity alone does not establish these cross-artifact checks.
 
+## Capability readback (R-110)
+
+For an applicable HDS capability contract, run the software bus read, full-access write probe and read again for the default build and legal overrides. Cover each listed option, range boundary, documented representative value, applicable runtime enable state and required combination. Use the wrapper bus for wrapper-owned fields and confirm that reads have no side effects. Record actual elaboration values, raw bus words and responses in `schemas/capability_results.json` in the companion skill's measured results format. Save the commands and actual logs. Run the companion `vlsit_capability_check.py <approved-csr-json> --results schemas/capability_results.json` before proposing Gate 5. Missing or failing evidence keeps the gate open. Include the result and evidence paths on the dashboard. For approved mode `none`, record the reason and approval.
+
 ## Gate 5 evidence check
 
 Use the record format in [Gate evidence](../../scripts/README.md#gate-4-and-gate-5-evidence). Before DUT work, run python <flow-repo>/scripts/check_verification_gate.py gate4-approved --root <design-root>. Before proposing Gate 5 approval run python <flow-repo>/scripts/check_verification_gate.py gate5 --root <design-root>. A failure or unavailable checker blocks approval. After explicit approval, record Gate 5 in both the report and RTM, save the readiness check hash as metadata.approved_evidence_sha256, and run the delivery check. Clear both approvals when the reviewed baseline, selected runs, evidence or integrity status changes. The script checks evidence consistency; the engineer still reviews correctness, logs and waveforms.

@@ -356,6 +356,13 @@ Repeat the subsection structure for each sequence. Replace the heading, scope, l
 
 ### 11.3 CSR connection to the design
 
+For R-093 link the source JSON using **Capability contract:** [CSR source](path/to/regs.json).
+Classify every section 8 parameter in the contract. Record RO field layouts at
+fixed nonzero offsets, software units, legal options, encodings and defaults.
+Identify the owner and instance for wrapper-owned fields. For an IP without a
+software consumer, record and link the approved mode-none contract. Describe
+the software discovery sequence in section 11.2.
+
 Name each register and field only as written in the workbook; do not repeat offsets, widths, types, or reset values.
 
 | Workbook register.field | Direction at the CSR | Design signal | Clock domain of the signal | Behavior notes |

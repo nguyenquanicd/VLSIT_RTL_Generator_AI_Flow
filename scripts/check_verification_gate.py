@@ -6,6 +6,8 @@ from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
+import re
+import subprocess
 import sys
 
 
@@ -42,6 +44,42 @@ def artifact(root, relative, expected=NO_HASH):
     if expected is not NO_HASH:
         require(digest(path) == expected, f"artifact hash mismatch: {relative}")
     return path
+
+
+def capability_source(root, spec_path):
+    spec = artifact(root, spec_path)
+    if spec.suffix.lower() != ".md":
+        return None
+    text = spec.read_text(encoding="utf-8-sig")
+    label = "**Capability contract:**"
+    declarations = [line.strip() for line in text.splitlines() if line.strip().startswith(label)]
+    if not declarations:
+        return None
+    require(len(declarations) == 1, "R-093: expected one Capability contract link")
+    match = re.fullmatch(r"\*\*Capability contract:\*\*\s*\[[^\]]+\]\(([^)]+)\)", declarations[0])
+    require(match is not None, "R-093: invalid Capability contract link")
+    relative = Path(spec_path).parent / match[1].strip()
+    require(not relative.is_absolute() and relative.suffix.lower() == ".json", "R-093: expected project CSR JSON")
+    return artifact(root, relative.as_posix())
+
+
+def check_capability_signoff(root, spec_path, checker=None):
+    source = capability_source(root, spec_path)
+    if source is None:
+        return None
+    if checker is None:
+        location = Path("vlsit-rtl-generator/scripts/vlsit_capability_check.py")
+        candidates = [Path.home() / folder / "skills" / location for folder in (".agents", ".claude", ".codex")]
+        checker = next((path for path in candidates if path.is_file()), None)
+    require(checker is not None and checker.is_file(), "R-110: install the companion vlsit-rtl-generator skill")
+    command = [sys.executable, "-B", str(checker), str(source)]
+    evidence = None
+    if read(source)["capabilities"]["mode"] != "none":
+        evidence = artifact(root, "schemas/capability_results.json")
+        command.extend(["--results", str(evidence)])
+    result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
+    require(result.returncode == 0, "R-093/R-110: " + (result.stderr or result.stdout).strip())
+    return digest(evidence) if evidence is not None else None
 
 
 def index(rows, key, label):
@@ -106,6 +144,9 @@ def load_plan(root, approved):
             <= set(inputs), "plan does not bind spec, configuration and contract")
     for path, sha in inputs.items():
         artifact(root, path, sha)
+    source = capability_source(root, meta["spec_path"])
+    if source is not None:
+        require(source.relative_to(root).as_posix() in inputs, "R-093: capability contract is missing from the Gate 4 baseline")
 
     rows = list(index(plan["test_cases"], "tc_id", "base test list").values())
     require(all(type(row.get("selected")) is bool for row in rows), "missing explicit testcase selection")
@@ -276,7 +317,9 @@ def check_gate5(root, final):
             artifact(root, path)
     reviewed_report = {**report, "metadata": {key: value for key, value in meta.items()
                        if key not in ("gate_5_approved", "approved_at", "approved_evidence_sha256")}}
-    approval_hash = json_hash(reviewed_report)
+    capability_hash = check_capability_signoff(root, plan["metadata"]["spec_path"])
+    approval_hash = json_hash({"report": reviewed_report, "capability_results_sha256": capability_hash}
+                              if capability_hash is not None else reviewed_report)
     if final:
         rtm = read(artifact(root, "schemas/rtm.json"))
         require(meta["gate_5_approved"] is True and meta["approved_at"]

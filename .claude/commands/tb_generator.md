@@ -21,4 +21,6 @@ Keep a project verification README with Make targets, environment variables and 
 
 ## Gate 4 evidence check
 
+If the HDS links an R-093 capability contract, include the linked CSR JSON in the hashed baseline and plan the default and legal override bus probes before Gate 4.
+
 Use the record format in [Gate evidence](../../scripts/README.md#gate-4-and-gate-5-evidence). Before approval run python <flow-repo>/scripts/check_verification_gate.py gate4 --root <design-root>. Record its baseline hash only upon Gate 4 approval. A failed or unavailable check blocks approval, including full autoflow. Keep the human or permitted autoflow review of actual testcase behavior and shell compilation.
