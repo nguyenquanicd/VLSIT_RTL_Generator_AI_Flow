@@ -19,6 +19,8 @@ Use this skill when the user requests this phase of the repository's hardware RT
 - For synthesizable RTL, use the approved configuration's explicit rule source. If none is supplied, use spec_template/VLSIT_RTL_Design_Rule.md. Do not apply design RTL rules to SVA or testbench code.
 - Adapt historical RV32IM and Linux/Bash examples to the requested IP and available environment.
 
+Apply ARI-06, COM-07 and COM-12/P35 even with a custom project rule file. Reject `===`, `!==`, `==?` and `!=?` in synthesizable code. Use sized binary comparison or an explicit mask. Inspect every read and write for the full vector or array bounds, including each dimension and each indexed slice. Require a guard or a proven bound for runtime indexes. Elaborate and lint the approved configuration matrix with every legal option and synthesis branch represented. Treat latch and confirmed out-of-range findings as errors, with no waiver. Keep per-configuration evidence.
+
 ## Reusable skill improvement
 
 At completion, assess whether evidence supports a high-impact improvement across typical designs. Follow .agents/skill_maintenance.md and scripts/propose_skill_update.py. Present an exact qualifying proposal and obtain the user's confirmation before editing skill instructions or support files. If none qualifies, say so briefly.
